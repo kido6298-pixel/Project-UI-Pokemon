@@ -3487,3 +3487,276 @@ The next operational step is document and source staging validation, not live ba
 
 Do not interpret diagnostic test success as production authorization.
 Do not replace the production AI at this checkpoint.
+
+## BI010-3-E-4-A - Special attack inventory integration
+
+### Scope and implementation
+
+Added:
+
+- src/strategic_special_attack_inventory.js
+- tests/strategic_special_attack_inventory_test.js
+
+The new diagnostic inventory uses the existing legal action
+inventory and shared strategic utility evaluation.
+
+Supported ordinary and special attacks are evaluated through
+gen4_special_attack_score without replacing the existing
+strategic_attack_inventory or production selection path.
+
+Supported special mechanics:
+
+- Gyro Ball
+- Grass Knot
+- Low Kick
+- Hidden Power, including typed names
+- Seismic Toss
+- Night Shade
+- Dragon Rage
+- Sonic Boom
+
+All four attack combinations are supported within the
+existing conditional attack exchange coverage:
+
+- simple_simple
+- simple_special
+- special_simple
+- special_special
+
+Legal action identity, slot, category, PP and ordering
+are preserved.
+
+Unsupported status moves, switches, team selection and
+unsupported complex attacks remain in the inventory.
+
+Positive-probability unresolved enemy scenarios prevent
+the affected attack from receiving an evaluated score.
+Zero-probability scenarios are excluded from evaluation.
+
+An incomplete inventory must not produce a diagnostic
+best action.
+
+### Diagnostic API
+
+evaluateSpecialAttackInventory(input)
+
+Input fields:
+
+- request
+- own: {species, config}
+- ownMoves
+- scenarios
+- weights (optional)
+
+The evaluator reuses the existing common strategic
+score and default weights.
+
+Attack metrics include expected own and enemy HP,
+HP loss, KO probabilities, firstChance, scenario count,
+attack combinations and residual modes.
+
+Scenario probabilities and state contexts are supplied
+by the caller. They are not automatically inferred.
+
+### Input binding
+
+BI010-3-E-4-A-2 introduced validation of:
+
+- Active Pokemon identity and species.
+- Level.
+- Current and maximum HP.
+- Move count and slot identity.
+- PP, maximum PP and disabled flags.
+- Scenario probability and allowed input fields.
+
+BI010-3-E-4-A-3 identified three additional binding gaps:
+
+- Request-only status differences.
+- Own-configuration-only status differences.
+- Side move list differences.
+
+BI010-3-E-4-A-4 added:
+
+- Exact major status agreement.
+- Validation of supported status identifiers.
+- Optional side move list agreement.
+- Move name and move ID agreement.
+- Generic and typed Hidden Power alias comparison
+  using IV-derived type.
+
+Contradictory inputs are rejected before supported
+attack evaluation.
+
+Invalid individual attack calculations remain isolated
+as failed inventory entries when appropriate.
+
+Optional side move metadata may be omitted in
+diagnostic fixtures. Transformed or otherwise changed
+move configurations may require a future dedicated
+binding policy.
+
+This binding does not establish move learnset legality,
+complete battle state validity or formal observation
+authority.
+
+### Verification history
+
+BI010-3-E-4-A-1:
+
+- Ordinary attack compatibility: 24/24 identical.
+- Move classification audit: 12 cases.
+- No source changes.
+
+BI010-3-E-4-A-2:
+
+- New integration module and test.
+- Syntax validation: 2/2.
+- Supported move names: 9/9.
+- Attack combinations: 4/4.
+- Legacy compatibility: 6/6.
+- Invalid inputs: 20/20.
+- Concurrent evaluations: 32/32.
+- Reproducibility: 200/200.
+- Existing regression suites: 21/21.
+- Protected files: 1982/1982.
+
+BI010-3-E-4-A-3:
+
+- Integrated scenario matrix: 48/48.
+- Individual attack evaluations: 160/160.
+- Attack combinations: 4/4.
+- Complete inventories: 16/16.
+- Incomplete inventories: 32/32.
+- Scenario uncertainty cases: 5/5.
+- Switch retention: PASS.
+- Deterministic tie break: PASS.
+- Matrix reproducibility: 48/48.
+- Mean matrix evaluation time: 1.303504 ms.
+- Protected files: 1984/1984.
+- Three input binding gaps identified.
+
+The timing value applies only to the tested diagnostic
+matrix and is not a full battle AI latency benchmark.
+
+BI010-3-E-4-A-4:
+
+- Binding rejection cases: 14/14.
+- Valid binding compatibility: 8/8.
+- Status binding: PASS.
+- Side move binding: PASS.
+- Move name and ID binding: PASS.
+- Hidden Power alias binding: PASS.
+- Failure recovery: PASS.
+- Existing integration test: PASS.
+- Targeted regression suites: 4/4.
+- Protected files: 1982/1982.
+
+### Safety boundary
+
+The integrated evaluation remains diagnostic-only.
+
+- diagnosticOnly: true
+- executionAuthorized: false
+- formalEvidenceAuthorized: false
+- productionSelectionAuthorized: false
+
+A successful diagnostic evaluation does not authorize
+battle execution or production action selection.
+
+Existing production agents, execution gateways,
+Dolphin input handling and persistent inference
+mechanisms have not been modified by this integration.
+
+### Remaining limitations
+
+The following remain outside the completed scope:
+
+- Explosion and Self-Destruct.
+- Recoil, drain and other HP-changing attack effects.
+- Conditional attack success and action dependencies.
+- Complete secondary effect and critical-hit resolution.
+- Complete status action prevention and residual timing.
+- Complete move legality and transient move-state binding.
+- Status and support action scoring.
+- Switch and position evaluation.
+- Automatically inferred opponent scenario probabilities.
+- Strategic utility weight calibration.
+- Production integration and controlled battle benchmarks.
+
+The special attack inventory integration is complete
+within its tested diagnostic scope, not the complete
+battle strategy AI.
+
+## ARCHIVE-06 - Additional Desktop cleanup
+
+Recorded from the previously completed ARCHIVE-06
+operation and its user-provided verification results.
+
+- Archived top-level items: 11/11.
+- Internal files: 96.
+- Internal directories: 11.
+- Original size: approximately 25.873 MiB.
+- Archived size: approximately 23.616 MiB.
+- Archive restoration and SHA256 verification: PASS.
+- Unrelated Desktop files preserved.
+- Repository HEAD and Git status unchanged.
+
+Archive root:
+
+Documents/Project-UI-Pokemon_Archive
+
+Archive:
+
+reports/Desktop_remaining_BI006E_BI009_20261129_220047.zip
+
+Manifest:
+
+manifests/ARCHIVE_06_20261129_220047.json
+
+This operation was completed after the previous Git
+checkpoint. This section records that earlier result;
+it does not represent a new archive operation.
+
+Future development reports must not be written to
+the Desktop.
+
+## Next development - BI010-3-E-4-B
+
+Audit and implement self-fainting attack mechanics,
+starting with Gen 4 Explosion and Self-Destruct.
+
+Required considerations:
+
+- Generation-specific damage mechanics.
+- Type and ability immunity.
+- Damp and move prevention.
+- Accuracy and action order.
+- Fainting of the attacker.
+- Opponent survival and fainting.
+- Remaining party counts.
+- Battle termination and residual processing.
+- Replacement requirements.
+- Compatibility with shared strategic utility.
+- Unsupported conditions and incomplete evaluation.
+
+Audit actual existing source and reference behavior
+before implementing new mechanics.
+
+Do not modify production selection or enable execution.
+
+### Development procedure
+
+- Minimize PowerShell paste operations.
+- Automate complete source changes and validation.
+- Do not require manual source replacements.
+- Preserve unrelated and previously approved files.
+- Validate exact patch anchors before writing.
+- Use byte backups for modified source files.
+- Check external command exit codes.
+- Verify syntax, regression and deterministic behavior.
+- Preserve all 16 knowledge generation history files.
+- Archive obsolete material only after restoration
+  and SHA256 verification.
+- Commit only explicitly approved paths.
+- Verify actual remote HEAD after pushing.
+- Do not use force push or broad destructive cleanup.
