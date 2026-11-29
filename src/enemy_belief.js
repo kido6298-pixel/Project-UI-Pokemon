@@ -1,6 +1,8 @@
-﻿const {
+const {
     estimateEnemyBuilds
 } = require('./enemy_builds');
+
+const {getCandidateId} = require('./enemy_candidate_identity');
 
 const {
     updateBuildsFromOrder
@@ -14,13 +16,39 @@ const {
     updateBuildsFromDealtDamage
 } = require('./enemy_defense_inference');
 
+const {getHPPercent}=require('./enemy_hp_percent');
+
+function historicalCurrentHP(build,hp){
+    const percent=getHPPercent(hp);
+
+    if(!Number.isFinite(percent) ||
+        percent<0 || percent>100){
+        return build.config.curHP;
+    }
+
+    return Math.ceil(build.maxHP*percent/100);
+}
+
 class EnemyBelief {
-    constructor() {
+    constructor({
+        buildEstimator=estimateEnemyBuilds,
+        compressionEnabled=false
+    }={}) {
+        if (typeof buildEstimator !== 'function') {
+            throw new TypeError('Invalid build estimator');
+        }
+
+        this.buildEstimator = buildEstimator;
+        this.compressionEnabled = compressionEnabled;
+
         this.records = new Map();
     }
 
     update(key, observed) {
-        let record = this.records.get(key);
+        const previous = this.records.get(key);
+        let record = previous
+            ? structuredClone(previous)
+            : null;
 
         if (!record) {
             record = {
@@ -31,7 +59,6 @@ class EnemyBelief {
                 contradictions: 0
             };
 
-            this.records.set(key, record);
         }
 
         record.observed = {
@@ -44,22 +71,115 @@ class EnemyBelief {
         };
 
         this.rebuild(record);
+        this.records.set(key, record);
 
         return this.get(key);
     }
 
+    evaluateEvidence(evidence, builds) {
+        const options = evidence.options;
+
+        const validatedHiddenPower =
+            evidence.type === 'damage' &&
+            options.resolveHiddenPower === true &&
+            /^Hidden Power(?: |$)/i.test(
+                options.enemyMove || ''
+            ) &&
+            builds.every(b =>
+                ['Zapdos','Bronzong','Heatran'].includes(
+                    b.config.species
+                ) &&
+                ['Pressure','Levitate','Flash Fire'].includes(
+                    b.config.ability
+                ) &&
+                ['', 'Leftovers', 'Choice Scarf'].includes(
+                    b.config.item || ''
+                ) &&
+                !b.config.status &&
+                Object.values(
+                    b.config.boosts || {}
+                ).every(v => v === 0)
+            ) &&
+            options.own?.species === 'Snorlax' &&
+            !Object.keys(options.field || {}).length &&
+            !Object.keys(options.moveOptions || {}).length;
+
+        if(this.compressionEnabled && validatedHiddenPower){
+            const {updateCompressedInference} =
+                require('./enemy_compressed_inference');
+
+            return updateCompressedInference({
+                type:evidence.type,
+                builds,
+                options
+            });
+        }
+
+        if(evidence.type === 'order'){
+            return updateBuildsFromOrder({
+                ...options, builds
+            });
+        }
+
+        if(evidence.type === 'dealtDamage'){
+            return updateBuildsFromDealtDamage({
+                ...options, builds
+            });
+        }
+
+        return updateBuildsFromDamage({
+            ...options, builds
+        });
+    }
+
     rebuild(record) {
-        let builds = estimateEnemyBuilds(
-            record.observed
+        let builds = this.buildEstimator(
+            structuredClone(record.observed)
+        ).map(build => ({
+            ...build,
+            candidateId: getCandidateId(build)
+        }));
+
+        if (!builds.length) {
+            throw new Error('No build candidates');
+        }
+
+        const ids = new Set();
+
+        for (const build of builds) {
+            if (ids.has(build.candidateId)) {
+                throw new Error(
+                    'Duplicate candidate ID: ' + build.candidateId
+                );
+            }
+
+            ids.add(build.candidateId);
+
+            if (!Number.isFinite(build.probability) ||
+                build.probability < 0) {
+                throw new Error('Invalid candidate probability');
+            }
+        }
+
+        const total = builds.reduce(
+            (sum, build) => sum + build.probability, 0
         );
 
+        if (Math.abs(total - 1) > 1e-9) {
+            throw new Error('Invalid candidate probability sum');
+        }
+
         let contradictions = 0;
+        const contradictionDetails = [];
 
         for (const evidence of record.evidence) {
             const historical = builds.map(build => ({
                 ...build,
                 config: {
                     ...build.config,
+                    curHP: historicalCurrentHP(
+                        build,evidence.context.hp
+                    ),
                     status: evidence.context.status,
                     boosts: evidence.context.boosts,
                     item: evidence.context.itemKnown
@@ -70,39 +190,44 @@ class EnemyBelief {
                 }
             }));
 
-            const result = evidence.type === 'order'
-                ? updateBuildsFromOrder({
-                    ...evidence.options,
-                    builds: historical
-                })
-                : evidence.type === 'dealtDamage'
-                    ? updateBuildsFromDealtDamage({
-                        ...evidence.options,
-                        builds: historical
-                    })
-                    : updateBuildsFromDamage({
-                        ...evidence.options,
-                        builds: historical
-                    });
+            const result = this.evaluateEvidence(
+                evidence, historical
+            );
 
             if (result.contradiction) {
                 contradictions++;
+
+                contradictionDetails.push({
+                    type: evidence.type,
+                    eventId: evidence.eventId,
+                    enemyMove: evidence.options.enemyMove || null,
+                    ownMove: evidence.options.ownMove || null
+                });
+
                 continue;
             }
 
             const probabilities = new Map(
                 result.builds.map(b => [
-                    b.name,
+                    getCandidateId(b),
                     b.probability
                 ])
             );
 
-            builds = builds.map(build => ({
-                ...build,
-                probability: probabilities.get(
-                    build.name
-                )
-            }));
+            builds = builds.map(build => {
+                const probability = probabilities.get(
+                    build.candidateId
+                );
+
+                if (probability === undefined) {
+                    throw new Error(
+                        'Candidate identity mismatch: ' +
+                        build.candidateId
+                    );
+                }
+
+                return {...build, probability};
+            });
         }
 
         record.builds = builds.sort(
@@ -110,10 +235,14 @@ class EnemyBelief {
         );
 
         record.contradictions = contradictions;
+        record.contradictionDetails = contradictionDetails;
     }
 
     addEvidence(key, type, options, eventId) {
-        const record = this.records.get(key);
+        const previous = this.records.get(key);
+        const record = previous
+            ? structuredClone(previous)
+            : null;
 
         if (!record) {
             throw new Error('Unknown enemy: ' + key);
@@ -123,7 +252,12 @@ class EnemyBelief {
             throw new Error('Missing evidence ID');
         }
 
+        if (!['order', 'damage', 'dealtDamage'].includes(type)) {
+            throw new Error('Unknown evidence type: ' + type);
+        }
+
         const context = {
+            hp: structuredClone(record.observed.hp ?? null),
             status: record.observed.status || '',
             boosts: {
                 ...(record.observed.boosts || {})
@@ -133,17 +267,7 @@ class EnemyBelief {
             ability: record.observed.ability || ''
         };
 
-        const signature = type === 'order'
-            ? JSON.stringify([
-                type,
-                options.own,
-                options.ownPriority || 0,
-                options.enemyPriority || 0,
-                options.ownFirst,
-                !!options.trickRoom,
-                context
-            ])
-            : type + ':' + eventId;
+        const signature = type + ':' + eventId;
 
         if (record.evidenceKeys.has(signature)) {
             return false;
@@ -159,6 +283,7 @@ class EnemyBelief {
         });
 
         this.rebuild(record);
+        this.records.set(key, record);
 
         return true;
     }
@@ -172,6 +297,7 @@ class EnemyBelief {
             observed: record.observed,
             builds: record.builds,
             evidenceCount: record.evidence.length,
+            contradictionDetails: record.contradictionDetails || [],
             contradictions: record.contradictions
         });
     }

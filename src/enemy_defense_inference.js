@@ -1,4 +1,4 @@
-﻿const { predictDamage } = require('./damage');
+const { predictDamage } = require('./damage');
 const {
     possibleHP,
     matchDamageRolls
@@ -126,7 +126,7 @@ function updateBuildsFromDealtDamage({
     }
 
     const contradiction = updated.every(
-        build => build.matchRate === 0
+        build => build.previousProbability === 0 || build.matchRate === 0
     );
 
     return {

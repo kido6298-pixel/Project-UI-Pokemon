@@ -1,4 +1,5 @@
-﻿const { predictDamage } = require('./damage');
+const { predictDamage } = require('./damage');
+const {resolveHiddenPowerMove} = require('./enemy_hidden_power_move');
 
 function updateBuildsFromDamage({
     builds,
@@ -8,7 +9,8 @@ function updateBuildsFromDamage({
     field = {},
     moveOptions = {},
     tolerance = 0,
-    reliability = 0.95
+    reliability = 0.95,
+    resolveHiddenPower = false
 }) {
     if (!builds?.length) {
         throw new Error('No enemy builds');
@@ -28,12 +30,38 @@ function updateBuildsFromDamage({
     }
 
     const updated = builds.map(build => {
+        const resolved = resolveHiddenPower
+            ? resolveHiddenPowerMove({
+                attacker: build.config,
+                move: enemyMove,
+                moveOptions
+            })
+            : {
+                move: enemyMove,
+                moveOptions,
+                compatible: true
+            };
+
+        if (!resolved.compatible) {
+            return {
+                ...build,
+                previousProbability: build.probability,
+                probability: 0,
+                predictedMin: null,
+                predictedMax: null,
+                matches: 0,
+                matchRate: 0,
+                likelihood: 0,
+                typeCompatible: false
+            };
+        }
+
         const prediction = predictDamage({
             attacker: build.config,
             defender: own,
-            move: enemyMove,
+            move: resolved.move,
             field,
-            moveOptions
+            moveOptions: resolved.moveOptions
         });
 
         if (!prediction.rolls?.length) {
@@ -58,6 +86,7 @@ function updateBuildsFromDamage({
             previousProbability: build.probability,
             probability:
                 build.probability * likelihood,
+            typeCompatible: true,
             predictedMin: prediction.min,
             predictedMax: prediction.max,
             matches,
@@ -72,11 +101,22 @@ function updateBuildsFromDamage({
     );
 
     if (evidence <= 0) {
+        if (resolveHiddenPower &&
+            updated.every(build => build.previousProbability === 0 || build.typeCompatible === false)) {
+            return {
+                contradiction: true,
+                evidence: 0,
+                observedDamage,
+                enemyMove,
+                builds: structuredClone(builds)
+            };
+        }
+
         throw new Error('Invalid evidence');
     }
 
     const contradiction = updated.every(
-        build => build.matches === 0
+        build => build.previousProbability === 0 || build.matches === 0
     );
 
     return {

@@ -1,4 +1,4 @@
-﻿
+
 ## Singles 6-to-3 verification
 - Custom Generation IV rules verified.
 - Six Pokemon registered per player.
@@ -1290,3 +1290,29 @@ opponent information or treating uncertainty as confirmed fact.
 - BI-006V: Independent Gen4 mechanics verification.
 
 No live execution integration is authorized by BI-006.
+
+<!-- BI-006B-COMPLETION -->
+## Latest handoff - BI-006B
+
+Implementation checkpoint: BI-006B-6J-10C.
+
+The expanded enemy inference foundation is implemented and
+the scoped 26-test regression suite passes.
+
+Read the BI-006B section of docs/BATTLE_INFORMATION_SPEC.md
+for architecture, benchmark results, known limitations,
+and deferred regression issues.
+
+Do not repeat candidate generation, Hidden Power exploration,
+compression, historical HP fixes or contradiction fallback
+unless a new regression is found.
+
+Resume by reviewing remaining BI-006 mechanics and evidence
+integration requirements before BI-007.
+
+The live AI still uses its existing inference path.
+Do not enable the new estimator or compression globally
+without an explicit integration validation step.
+
+Preserve the action ledger and historical battle.
+Do not resume the completed battle or send emulator inputs.

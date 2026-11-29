@@ -1,4 +1,6 @@
-﻿const { Dex } = require('pokemon-showdown');
+const {getHPPercent}=require('./enemy_hp_percent');
+
+const { Dex } = require('pokemon-showdown');
 const { Pokemon, Generations } = require('@smogon/calc');
 
 const dex = Dex.mod('gen4');
@@ -129,7 +131,7 @@ function estimateEnemyBuilds(observed) {
 
     const hpPercent = Math.max(
         0,
-        Math.min(100, observed.hp?.percent ?? 100)
+        Math.min(100, getHPPercent(observed.hp) ?? 100)
     );
 
     const ability = observed.ability ||

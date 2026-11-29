@@ -671,3 +671,171 @@ opponent information or treating uncertainty as confirmed fact.
 - BI-006V: Independent Gen4 mechanics verification.
 
 No live execution integration is authorized by BI-006.
+
+<!-- BI-006B-COMPLETION -->
+## BI-006B - Expanded enemy inference foundation
+
+### Completion status
+
+- Implementation and scoped regression validation completed.
+- Final checkpoint: BI-006B-6J-10C.
+- Regression tests: 26/26 PASS.
+- Runtime AI integration remains pending.
+- No emulator input or production database creation.
+
+### Candidate generation
+
+- Gen IV level-50 stat calculation and validation.
+- Individual IV/EV stat candidate enumeration.
+- Nature, IV, EV, ability, item and calculated-stat identities.
+- Stable candidate identity independent of dynamic battle state.
+- Legacy and expanded candidate generation coexist.
+- Legacy estimator remains the default EnemyBelief estimator.
+- Expanded estimators are explicitly injectable.
+- Role-based heuristic priors use species and observed moves.
+- Slow-role incentives include Trick Room, Gyro Ball and Payback.
+- Low Attack IV candidates for special attackers.
+- Mixed, bulky, fast and slow build templates.
+- Probability normalization and candidate identity validation.
+
+### Hidden Power inference
+
+- Gen IV IV-parity type and power calculation.
+- Explicit candidate-specific Hidden Power move type and base power.
+- Typed and untyped Hidden Power observations.
+- Contradictory known types are rejected.
+- Adaptive exploration stages:
+  - Stage 0: power 68-70.
+  - Stage 1: power 65-70.
+  - Stage 2: power 30-70.
+- Expansion occurs on relevant Hidden Power damage contradictions.
+- Ordinary move contradictions do not independently trigger expansion.
+- Stage expansion is monotonic within the tracked record.
+- Historical evidence is replayed after candidate regeneration.
+- Adaptive estimator rebuilds evidence in a single pass per stage.
+
+### Bayesian evidence handling
+
+- Damage, dealt damage and action-order evidence.
+- Evidence deduplication by type and event ID.
+- Transactional in-memory updates.
+- Invalid updates do not replace the previous valid record.
+- Contradictions are recorded with evidence identifiers.
+- Zero-prior candidates do not establish positive-mass compatibility.
+- Historical status, boosts, known item, known ability and HP retained.
+- Numeric and object HP percentage representations supported.
+- Known item removal and replacement tested.
+- Current battle configuration is restored after historical replay.
+
+### Candidate compression
+
+- Equivalent candidates grouped by calculated battle stats,
+  species, level, maximum HP, current HP, item, ability,
+  status, boosts and Hidden Power type/power.
+- Group probability mass evaluated through a representative.
+- Individual posterior probabilities restored proportionally.
+- Candidate identities and original configurations preserved.
+- Individual previousProbability and supported damage diagnostics
+  restored.
+- Contradictory compressed observations fall back to direct inference
+  to preserve exact direct-updater diagnostics.
+- Action-order inference remains direct.
+- Compression is opt-in at the belief-engine level.
+- Automatic belief-engine compression is restricted to tested
+  Hidden Power contexts.
+- Direct fallback is used outside the configured eligibility gate.
+
+### Final validation
+
+- 26 scoped JavaScript regression tests passed.
+- Historical HP tests passed for both numeric and object inputs.
+- Eruption reference damage: 154 at 100 percent HP,
+  40 at 25 percent HP.
+- Known item history test: Life Orb damage 124,
+  no-item damage 96.
+- Historical HP and known-item test posterior error: zero.
+- Diagnostic comparison: 480 candidates.
+- Diagnostic comparison maximum error: 4.163336342344337e-17.
+- Same-type and incompatible-type contradiction fallback:
+  exact direct-result equality.
+
+### Performance benchmark
+
+BI-006B-6J-10A measured nine species/stage scenarios,
+five alternating direct/compressed measurement pairs per scenario.
+Candidate generation was excluded from the timed interval.
+
+| Species | Stage | Candidates | Evaluated | Direct median ms | Compressed median ms |
+|---|---:|---:|---:|---:|---:|
+| Zapdos | 0 | 160 | 107 | 3.758 | 3.114 |
+| Zapdos | 1 | 320 | 221 | 7.018 | 5.446 |
+| Zapdos | 2 | 2560 | 1727 | 53.354 | 41.045 |
+| Bronzong | 0 | 160 | 102 | 3.307 | 2.364 |
+| Bronzong | 1 | 320 | 217 | 7.019 | 5.149 |
+| Bronzong | 2 | 2560 | 1664 | 52.084 | 39.299 |
+| Heatran | 0 | 200 | 106 | 4.120 | 2.358 |
+| Heatran | 1 | 400 | 224 | 8.132 | 5.192 |
+| Heatran | 2 | 3200 | 1722 | 66.112 | 41.092 |
+
+- Median speed ratio: 1.207-1.747.
+- Candidate evaluation reduction: 30.94-47.00 percent.
+- Candidate comparisons: 49,560 including contradiction audit.
+- Maximum posterior error: 2.636779683484747e-16.
+- Maximum measured compressed time: 42.330 ms.
+- Earlier adaptive rebuild benchmark: 7.637x versus the
+  earlier repeated-rebuild reference in its specific test scenario.
+- These are local component benchmarks, not end-to-end AI latency.
+- Final contradiction fallback adds direct reevaluation cost.
+- Performance benchmark preceded the final HP helper and
+  contradiction fallback changes.
+
+### Known limitations
+
+- Candidate templates are heuristic and not exhaustive legal
+  joint IV/EV enumeration.
+- Hidden Power stage 2 is not exhaustive across all IV assignments.
+- Priors are not calibrated competitive usage probabilities.
+- Soft likelihoods do not guarantee hard joint consistency.
+- Unknown historical HP may fall back to current candidate HP.
+- Missing current HP may be treated as full HP.
+- Displayed HP percentages use a point estimate, not a complete
+  possible-HP distribution.
+- Unknown historical item/ability transitions are not fully modeled.
+- Candidate regeneration after item/ability changes may change
+  candidate support and prior weights.
+- Compression equivalence is not established for every possible
+  Gen IV move, ability, item or field combination.
+- Public compression helper must not be treated as universally safe.
+- Independent cartridge-level mechanics validation remains pending.
+- New inference modules are not yet integrated into live AI decisions.
+- No autonomous emulator loop is authorized.
+
+### Deferred regression issues
+
+Five existing test failures were reproduced against baseline
+e8c8f4d1341a6b2a4eddd6c81a298497a2f4b68e:
+
+- enemy_build_selection_test.js
+- fast_attack_turn_test.js
+- parallel_equivalence_test.js
+- strategic_v03_test.js
+- v05_optimized_equivalence_test.js
+
+These are deferred to BI-010. The 26/26 result is scoped
+to the approved inference regression suite, not the entire repository.
+
+### Safety and next work
+
+- Existing action ledger SHA-256 unchanged.
+- No ledger WAL, SHM or journal sidecars.
+- Production battle information database not created.
+- No Dolphin operation performed.
+- Completed historical battle must not be resumed.
+- RECONCILED ledger state does not prove move execution.
+- Next: remaining BI-006 mechanics/evidence integration review,
+  followed by BI-007 HP ranges and damage decomposition.
+- BI-008: event recognition.
+- BI-009: read-only AI input integration.
+- BI-010: strategy and regression repair.
+- BI-011: persistence and documentation.
+- BI-012: separately authorized offline integration.

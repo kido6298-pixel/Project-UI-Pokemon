@@ -1,4 +1,4 @@
-﻿# Project Status
+# Project Status
 
 ## Phase 1 - Simulation foundation
 - [x] GitHub repository
@@ -801,3 +801,26 @@ opponent information or treating uncertainty as confirmed fact.
 - BI-006V: Independent Gen4 mechanics verification.
 
 No live execution integration is authorized by BI-006.
+
+<!-- BI-006B-COMPLETION -->
+## Latest status - BI-006B
+
+| Component | Status |
+|---|---|
+| Expanded candidate generation | Implemented |
+| Role-based priors | Implemented |
+| Hidden Power inference | Implemented |
+| Adaptive exploration | Implemented |
+| Historical evidence replay | Implemented |
+| Candidate compression | Implemented, restricted |
+| Contradiction diagnostics | Validated |
+| Numeric/object HP compatibility | Validated |
+| Scoped inference regression | 26/26 PASS |
+| Full repository regression | Five baseline failures deferred |
+| Live AI integration | Pending |
+| Exact HP range inference | Pending |
+| Independent mechanics validation | Pending |
+| Emulator operation | Not performed |
+
+Latest implementation checkpoint: BI-006B-6J-10C.
+Detailed specification: docs/BATTLE_INFORMATION_SPEC.md.

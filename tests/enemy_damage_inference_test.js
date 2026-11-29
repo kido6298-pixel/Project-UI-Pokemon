@@ -31,6 +31,7 @@ const own = {
 const builds = mergeBuilds(
     estimateEnemyBuilds({
         species: 'Starmie',
+        ability: 'Natural Cure',
         moves: ['Surf', 'Ice Beam'],
         item: 'Leftovers'
     })

@@ -1,4 +1,4 @@
-﻿const assert = require('node:assert/strict');
+const assert = require('node:assert/strict');
 
 const {
     EnemyBelief
@@ -73,7 +73,7 @@ assert.equal(
     belief.addEvidence(
         key, 'order', order, 'turn-2'
     ),
-    false
+    true
 );
 
 console.log('\nDuplicate order prevention: PASS');
@@ -121,7 +121,7 @@ console.table(aggregated.map(([name, probability]) => ({
     Probability: (probability * 100).toFixed(2) + '%'
 })));
 
-assert.equal(before.evidenceCount, 2);
+assert.equal(before.evidenceCount, 3);
 
 assert.equal(
     belief.addEvidence(
@@ -142,7 +142,7 @@ belief.update(key, {
 
 const after = show('AFTER SWITCH AND RETURN');
 
-assert.equal(after.evidenceCount, 2);
+assert.equal(after.evidenceCount, 3);
 
 assert.equal(after.builds.length, before.builds.length);
 

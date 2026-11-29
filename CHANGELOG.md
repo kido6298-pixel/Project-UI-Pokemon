@@ -1,4 +1,4 @@
-﻿- Verified custom Generation IV singles 6-to-3 rules.
+- Verified custom Generation IV singles 6-to-3 rules.
 - Completed automated 3v3 battle.
 - Verified forced switching and weather effects.
 - Added local battle log output.
@@ -557,3 +557,37 @@ Next development stage: BI-005.
 - Added historical importer regression tests.
 - Preserved original sources and execution safety boundaries.
 - Prepared BI-006 Bayesian inference requirements.
+
+<!-- BI-006B-COMPLETION -->
+## 2026-11-29 - BI-006B
+
+### Added
+
+- Expanded enemy build candidates and role-based priors.
+- Gen IV Hidden Power candidate generation and adaptive exploration.
+- Stable candidate identity and probability validation.
+- Equivalent candidate compression and diagnostic restoration.
+- Shared numeric/object HP percentage conversion.
+- Scoped inference regression tests.
+
+### Fixed
+
+- Historical evidence replay across HP and known item changes.
+- Zero-prior compatibility handling.
+- Transactional belief updates.
+- Contradiction diagnostic mismatch through direct fallback.
+
+### Validated
+
+- 26/26 scoped regression tests.
+- Nine benchmark scenarios and 45 measured pairs.
+- Maximum benchmark posterior error: 2.636779683484747e-16.
+- Action ledger unchanged; no production database or emulator input.
+
+### Deferred
+
+- Full HP range inference.
+- Unknown item and ability transitions.
+- Remaining mechanics coverage.
+- Live AI integration.
+- Five pre-existing regression failures.
