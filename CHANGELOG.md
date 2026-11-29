@@ -2659,3 +2659,82 @@ Dolphin operation: NONE for this milestone.
 Controller input: NONE for this milestone.
 
 The next operational step is document and source staging validation, not live battle execution.
+
+## BI010-3-E-3 / ARCHIVE CHECKPOINT
+
+### Checkpoint status
+
+- Development branch: develop.
+- Base commit: 1f698e64f7a62d6cbd29b8dc3ead1a62dd656d15.
+- BI010-3-E-3-D: PASS.
+- ARCHIVE-03-B-2: PASS.
+- ARCHIVE-04 regression verification: PASS.
+- Detailed specification: docs/BI010_STRATEGY_EVALUATION_SPEC.md.
+- Production strategy replacement: not performed.
+- Formal evidence authorization: false.
+- Execution authorization: false.
+- Dolphin/controller operation: not performed.
+
+### Completed development
+
+- Legal action inventory and diagnostic coverage tracking.
+- Common strategic utility score.
+- Conditional attack outcome scoring.
+- Explicit terminal/residual resolution.
+- Diagnostic attack inventory evaluation.
+- Generation IV special move profile and power resolution.
+- Variable-power and fixed-damage calculation.
+- Effective speed integration.
+- Conditional attack exchange prediction.
+- Weighted enemy scenario scoring.
+
+### Verified results
+
+- Special move modules: 5/5.
+- End-to-end integration cases: 320/320.
+- Weighted scenario groups: 10/10.
+- Deterministic integration replay: 3200/3200.
+- Integration regression suites: 21/21.
+- Post-archive regression suites: 21/21.
+- Post-archive protected files: 1924/1924.
+- Desktop archive verification: 20/20.
+- Repository archive verification: 9/9.
+
+### Archive policy
+
+- Archive root: Documents/Project-UI-Pokemon_Archive.
+- reports: historical source and audit reports.
+- benchmarks: historical benchmark and diagnostic outputs.
+- backups: historical checkpoints and pre-change backups.
+- retired: future confirmed retired artifacts.
+- manifests: archive records and SHA256 verification metadata.
+- Desktop output is prohibited for future development reports.
+- Do not remove dynamically referenced baseline logs.
+- Preserve knowledge generation history and active data.
+- Archive before removing any confirmed obsolete original.
+- Verify archive extraction and SHA256 before removal.
+- Preserve unrelated user files.
+
+### Archive records
+
+- manifests/ARCHIVE_02_20261129_214945.json
+- manifests/ARCHIVE_03A_Dependency_Audit_20261129_215056.json
+- manifests/ARCHIVE_03B_20261129_215305.json
+- reports/BI007_BI010_reports_20261129_214945.zip
+- benchmarks/BI007_BI010_benchmarks_20261129_214945.zip
+- backups/Repository_backups_20261129_215305.zip
+- benchmarks/Repository_benchmarks_20261129_215305.zip
+
+### Next development
+
+1. Integrate supported special attacks into the diagnostic action inventory.
+2. Extend complex attack mechanics.
+3. Implement status and support action evaluation.
+4. Implement switch and position evaluation.
+5. Calibrate common strategic score weights.
+6. Extend uncertainty and opponent action prediction.
+7. Run controlled battle benchmarks.
+8. Verify safety before any production integration.
+
+Do not interpret diagnostic test success as production authorization.
+Do not replace the production AI at this checkpoint.

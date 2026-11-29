@@ -1,4 +1,5 @@
-﻿const { evaluatePokemon } = require('./board_value');
+const { evaluatePokemon } = require('./board_value');
+const { resolveResidualHP } = require('./attack_residual_compat');
 
 function damageDistribution(rolls, accuracy = 1) {
     if (!Array.isArray(rolls) || !rolls.length ||
@@ -42,7 +43,8 @@ function evaluateAttackTurn({
     enemyRolls,
     ownAccuracy = 1,
     enemyAccuracy = 1,
-    firstChance = 1
+    firstChance = 1,
+    residualContext
 }) {
     if (!(firstChance >= 0 && firstChance <= 1)) {
         throw new Error('Invalid firstChance');
@@ -111,6 +113,14 @@ function evaluateAttackTurn({
                         );
                     }
                 }
+
+                const resolved = resolveResidualHP(
+                    own,enemy,ownHP,enemyHP,
+                    residualContext
+                );
+
+                ownHP = resolved.ownHP;
+                enemyHP = resolved.enemyHP;
 
                 const probability =
                     orderProbability *

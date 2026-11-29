@@ -1,18 +1,5 @@
-﻿const { evaluatePokemon } = require('./board_value');
-const { predictStatusResidual } = require('./status_residual');
-
-function applyBurn(pokemon,hp) {
-    if (hp === 0 || pokemon.status !== 'brn') {
-        return hp;
-    }
-
-    return predictStatusResidual({
-        currentHP:hp,
-        maxHP:pokemon.maxHP,
-        status:pokemon.status,
-        ability:pokemon.ability || ''
-    }).afterHP;
-}
+const { evaluatePokemon } = require('./board_value');
+const { resolveResidualHP } = require('./attack_residual_compat');
 
 const {
     damageDistribution,
@@ -26,7 +13,8 @@ function evaluateAttackTurn({
     enemyRolls,
     ownAccuracy = 1,
     enemyAccuracy = 1,
-    firstChance = 1
+    firstChance = 1,
+    residualContext
 }) {
     if (!(firstChance >= 0 && firstChance <= 1)) {
         throw new Error('Invalid firstChance');
@@ -59,7 +47,8 @@ function evaluateAttackTurn({
             enemyRolls,
             ownAccuracy,
             enemyAccuracy,
-            firstChance
+            firstChance,
+            residualContext
         });
     }
 
@@ -156,12 +145,12 @@ function evaluateAttackTurn({
                     attackProbability *
                     counter.probability;
 
-                const ownHP = applyBurn(
-                    own,ownBeforeResidual
-                );
-
-                const enemyHP = applyBurn(
-                    enemy,enemyBeforeResidual
+                const {ownHP,enemyHP} = resolveResidualHP(
+                    own,
+                    enemy,
+                    ownBeforeResidual,
+                    enemyBeforeResidual,
+                    residualContext
                 );
 
                 if (!ownValues.has(ownHP)) {
