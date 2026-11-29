@@ -2288,3 +2288,712 @@ Known gaps:
 - `tests/dolphin_hp_visibility_gate_test.py`
 - `tests/dolphin_hidden_hp_interval_test.py`
 - `tests/dolphin_message_hp_integration_test.py`
+
+## BI009 - Diagnostic Observation and Strategy Gateway
+
+### 1. Scope and development baseline
+
+- Date: 2026-11-29.
+- Branch: develop.
+- Base commit: 4c2bc13d61c840e30fa0f828e3f3f2a00052f40a.
+- Previous milestone: BI008 diagnostic message and HP observation foundation.
+- Target: Generation IV singles, six Pokemon presented, three selected, level 50.
+- BI009 adds a diagnostic observation boundary and an offline strategy evaluation gateway.
+- Existing strategic AI, battle execution, controller and persistence implementations are not modified.
+- Implementation files: 14.
+- Test files: 20.
+- Collected source files: 34.
+- Source lines: 12338.
+- Source bytes: 293293.
+- Final audit report bytes: 326691.
+- Existing unrelated Git entries: 16, excluded from BI009.
+- This milestone does not authorize autonomous battle execution.
+
+### 2. Architecture
+
+Diagnostic data flow:
+
+    Saved or supplied image
+        -> ObservationPipeline
+        -> ObservationIdentityTracker
+        -> ObservationSession
+        -> ObservationEventBridge
+        -> TransactionalObservationProcessor
+        -> Diagnostic observation envelope
+        -> Strict JSON transport
+        -> Strategy observation preparation
+        -> Offline HP scenario evaluation
+        -> Existing strategy AI
+        -> Strategy fallback
+        -> Strategy result guard
+        -> Guarded diagnostic strategy result
+
+This is a component architecture, not a continuously running live battle loop.
+
+The Python observation components and Node.js strategy components have been tested separately and through language-boundary regression tests.
+
+The offline strategy bridge invokes the existing AI evaluation interface using saved session and team fixtures.
+
+No existing runtime entry point is intentionally connected to the new gateway.
+
+### 3. Implementation inventory
+
+#### Python observation layer
+
+- dolphin_adapter/observation_envelope.py
+  - Defines the common observation schema.
+  - Validates required fields, types, HP ranges and authorization metadata.
+  - Separates current observations from historical references.
+
+- dolphin_adapter/observation_pipeline.py
+  - Combines existing screen, species, HP and message recognition.
+  - Produces diagnostic observation envelopes.
+  - Protects against treating message-obscured HP as current HP.
+  - Generates image fingerprints.
+
+- dolphin_adapter/observation_session.py
+  - Maintains bounded observation history.
+  - Validates battle, stream and sequence consistency.
+  - Manages historical HP references and reference age.
+  - Prevents stale references from becoming current observations.
+
+- dolphin_adapter/observation_identity_tracker.py
+  - Tracks diagnostic enemy appearance episodes.
+  - Maintains identity candidates only under supported continuity conditions.
+  - Resets or withholds identity when continuity cannot be maintained.
+  - Does not establish formal individual identity.
+
+- dolphin_adapter/observation_event_bridge.py
+  - Connects diagnostic message observations and HP transitions.
+  - Maintains bounded hidden-HP intervals.
+  - Separates message candidates, boundaries and HP associations.
+  - Does not authorize formal damage evidence.
+
+- dolphin_adapter/observation_transaction.py
+  - Provides transactional observation processing.
+  - Uses locking and state checkpoints.
+  - Restores tracker and event state on processing failure.
+  - Does not implement persistent database transactions.
+
+#### Node.js validation and strategy layer
+
+- dolphin_adapter/observation_input.cjs
+  - Validates the common observation schema in Node.js.
+  - Provides parsing and copying interfaces.
+  - Rejects unauthorized evidence and invalid safety metadata.
+
+- dolphin_adapter/observation_transport.cjs
+  - Implements strict JSON transport validation.
+  - Rejects duplicate keys, prohibited properties and malformed UTF-8.
+  - Enforces input size, depth and node-count limits.
+
+- dolphin_adapter/observation_strategy_input.cjs
+  - Prepares diagnostic strategy inputs.
+  - Rejects unsupported screens and unavailable current HP.
+  - Separates observation availability from execution readiness.
+
+- dolphin_adapter/observation_hp_strategy.cjs
+  - Builds bounded HP scenarios.
+  - Evaluates sampled HP assumptions.
+  - Withholds a candidate when sampled actions disagree.
+
+- dolphin_adapter/observation_strategy_bridge.cjs
+  - Connects diagnostic inputs to existing offline AI evaluation.
+  - Copies saved session and team context.
+  - Validates context and scenario compatibility.
+  - Does not invoke the existing command-line execution entry point.
+
+- dolphin_adapter/observation_strategy_fallback.cjs
+  - Determines diagnostic hold and review requirements.
+  - Performs capture-context checks before offline evaluation.
+  - Does not automatically retry, recapture or execute an action.
+
+- dolphin_adapter/observation_strategy_result_guard.cjs
+  - Validates strategy result structure and consistency.
+  - Checks scenario counts, sampled action agreement and candidate scores.
+  - Rejects unauthorized result metadata.
+
+- dolphin_adapter/observation_strategy_gateway.cjs
+  - Exposes the guarded diagnostic strategy interface.
+  - Copies input and context before asynchronous evaluation.
+  - Validates fallback results.
+  - Projects approved diagnostic fields only.
+  - Returns safe-stop results on detected failures.
+
+### 4. Observation schema
+
+Schema version: 1.
+
+Observation mode: diagnostic_observation.
+
+Primary groups:
+
+- capture
+- screen
+- own
+- enemy
+- message
+- diagnostics
+- diagnostic_only
+- formal_evidence
+- safety flags
+
+Capture fields:
+
+- battle_id
+- stream_id
+- sequence
+- image_sha256
+- continuity_confirmed
+
+The image fingerprint identifies supplied image content.
+
+It does not authenticate the image source or prove live Dolphin capture provenance.
+
+Own Pokemon fields:
+
+- species
+- current_hp
+- max_hp
+
+Enemy Pokemon fields:
+
+- species
+- subject_id
+- appearance_id
+- current_hp_range
+- last_available_reference
+- reference_is_stale
+
+Message fields:
+
+- actor_candidate
+- move_candidate
+- message_candidate
+
+Diagnostic fields:
+
+- hp_change
+- temporal_association
+
+The envelope is diagnostic only.
+
+Formal evidence must remain null.
+
+### 5. Observation safety contract
+
+The following flags remain false:
+
+- capture_provenance_verified
+- continuity_verified
+- identity_verified
+- recognition_calibrated
+- hp_calibrated
+- event_coverage_confirmed
+- formal_evidence_authorized
+- probability_update_authorized
+- formal_candidate_elimination_authorized
+- usable_for_inference
+- execution_authorized
+- ready_for_execution
+
+Diagnostic metadata must not be interpreted as verified battle evidence.
+
+Caller-supplied continuity is not proof of actual continuity.
+
+Matching species names do not prove individual identity.
+
+Image recognition candidates do not establish formal event coverage.
+
+### 6. HP observation rules
+
+Current HP and historical HP references are distinct.
+
+A historical reference must not be substituted for current enemy HP.
+
+Supported HP observation screens include battle_command and battle_move.
+
+Message recognition and unsupported screen states can prevent current HP availability.
+
+Own HP requires valid numerical observations.
+
+Enemy HP is represented as a diagnostic percentage range.
+
+The percentage range is not a calibrated actual HP measurement.
+
+A range that does not exclude zero HP is not suitable for ordinary strategy evaluation.
+
+The current HP range must be available before a diagnostic action candidate can be produced.
+
+### 7. Temporal observation management
+
+Observation records are associated with a battle and stream.
+
+Sequence values must increase.
+
+Adjacent records may be linked only under the configured continuity and identity conditions.
+
+Reference age and history size are bounded.
+
+Identity candidates can be reset after discontinuity or unsupported observations.
+
+A diagnostic appearance episode is not a verified persistent Pokemon identifier.
+
+Hidden HP intervals may produce diagnostic transition information.
+
+No formal damage attribution is authorized by BI009.
+
+Saved image regression data is not treated as a continuous live capture stream.
+
+### 8. Transaction behavior
+
+Transactional observation processing protects tracker and event state.
+
+Processing uses in-memory checkpoints and locking.
+
+If a processing operation fails, affected in-memory state is restored.
+
+The implementation does not guarantee recovery after process termination or power loss.
+
+Persistent transaction durability is outside BI009.
+
+### 9. Python and Node.js transport contract
+
+The Node.js transport boundary accepts JSON text or Buffer input.
+
+Configured limits:
+
+- Maximum input bytes: 65536.
+- Maximum JSON nesting depth: 16.
+- Maximum JSON nodes: 4096.
+- Maximum safe integer: 9007199254740991.
+
+Strict transport rejects:
+
+- Invalid JSON.
+- Duplicate decoded property names.
+- Invalid UTF-8.
+- Prohibited prototype-related properties.
+- Invalid integer representations for integer fields.
+- Unsafe integer values.
+- Non-finite numerical values.
+- Resource limit violations.
+- Invalid observation schema.
+- Unauthorized safety metadata.
+
+Direct object validation and strict serialized transport are different interfaces.
+
+Untrusted serialized observations should use the strict transport boundary.
+
+Cross-language compatibility has been tested with synthetic cases and saved image observations.
+
+This does not prove compatibility for every possible floating-point or Unicode edge case.
+
+### 10. Offline strategy context
+
+The supported strategy evaluation context is:
+
+    offline_diagnostic_fixture
+
+The context contains saved session data, team data and capture metadata.
+
+The capture metadata used for evaluation includes:
+
+- battle_id
+- stream_id
+- sequence
+- image_sha256
+
+The fallback performs a capture-context precheck before invoking offline evaluation.
+
+Missing or mismatched required capture fields result in a held diagnostic response.
+
+The existing bridge also checks context compatibility.
+
+Matching metadata does not establish actual live capture provenance.
+
+Live execution and formal inference contexts are not authorized.
+
+### 11. HP scenario evaluation
+
+Maximum scenarios: 3.
+
+The evaluator samples the lower bound, midpoint and upper bound of the diagnostic HP range.
+
+Sampled percentages are converted to effective integer HP percentages.
+
+Duplicate effective percentages are merged.
+
+Each scenario uses a copied offline evaluation context.
+
+The existing AI evaluates legal action candidates using the scenario assumption.
+
+The result records diagnostic action information and finite scores.
+
+A diagnostic candidate is available only when the required sampled actions agree.
+
+Agreement includes action identity and action name.
+
+Candidate score bounds describe sampled scores only.
+
+Three-point sampling does not establish full-range robustness or optimality.
+
+Integer rounding can affect boundary behavior.
+
+### 12. Strategy fallback requirements
+
+The fallback distinguishes diagnostic requirements including:
+
+- safe_stop
+- review_offline_context
+- review_replacement_state
+- wait_for_stable_screen
+- review_screen_state
+- revalidate_identity
+- request_fresh_observation
+- request_more_precise_hp_observation
+- review_diagnostic_candidate
+
+These requirements describe review or observation needs.
+
+They are not commands to capture an image, retry evaluation or operate Dolphin.
+
+Unsupported or invalid inputs are held.
+
+HP-sensitive evaluation results do not authorize a candidate.
+
+Exceptions and unsafe results are rejected or held.
+
+### 13. Guarded strategy gateway
+
+Public interface:
+
+    resolveGuardedStrategy(input, context)
+
+The gateway accepts a diagnostic observation and offline context.
+
+Input Buffer and context are copied before asynchronous processing.
+
+The gateway validates the prepared observation and fallback result.
+
+Returned diagnostic candidates contain only approved action information:
+
+- action
+- name
+- minimum_sampled_score
+- maximum_sampled_score
+
+Internal evaluation details, session and team objects are not exported as action commands.
+
+A result_guard_passed value of true indicates the applicable result validation succeeded.
+
+It is not an execution authorization.
+
+A validated held evaluation may also pass the result guard.
+
+All execution and formal inference authorization flags remain false.
+
+### 14. Additional strategy safety metadata
+
+The strategy layer retains false values for applicable flags including:
+
+- posterior_update_authorized
+- strategy_evaluation_authorized
+- ready_for_ai
+- recapture_authorized
+- retry_authorized
+- automatic_retry
+- controller_operation_authorized
+- live_context_verified
+- context_binding_verified
+
+Offline diagnostic evaluation is intentionally distinguished from authorization for production strategy execution.
+
+No formal posterior update or candidate elimination is authorized.
+
+### 15. Failure isolation
+
+The gateway and its tests cover:
+
+- Invalid observation input.
+- Invalid offline context.
+- Capture metadata mismatch.
+- Evaluation exceptions.
+- Malformed evaluation results.
+- Unauthorized result flags.
+- Partial scenario evaluation failure.
+- HP-sensitive sampled actions.
+- Asynchronous input mutation.
+- Concurrent request isolation.
+- Recovery after rejected requests.
+- Repeated malformed and held inputs.
+
+The context precheck prevents evaluator calls for tested invalid capture contexts.
+
+The result guard prevents invalid results from becoming diagnostic action candidates.
+
+Module mocking and instrumentation are restored after tests.
+
+Saved session and team fixture contents are checked for preservation.
+
+### 16. Test inventory
+
+Python:
+
+- tests/dolphin_observation_envelope_test.py
+- tests/dolphin_observation_pipeline_test.py
+- tests/dolphin_observation_session_test.py
+- tests/dolphin_observation_identity_tracker_test.py
+- tests/dolphin_observation_event_bridge_test.py
+- tests/dolphin_observation_transaction_test.py
+- tests/dolphin_observation_cross_language_test.py
+- tests/dolphin_observation_transport_integration_test.py
+
+Node.js:
+
+- tests/dolphin_observation_input_test.cjs
+- tests/dolphin_observation_transport_test.cjs
+- tests/dolphin_observation_strategy_input_test.cjs
+- tests/dolphin_observation_hp_strategy_test.cjs
+- tests/dolphin_observation_strategy_bridge_test.cjs
+- tests/dolphin_observation_strategy_fallback_test.cjs
+- tests/dolphin_observation_strategy_integration_test.cjs
+- tests/dolphin_observation_strategy_result_guard_test.cjs
+- tests/dolphin_observation_strategy_gateway_test.cjs
+- tests/dolphin_observation_execution_isolation_test.cjs
+- tests/dolphin_observation_context_precheck_test.cjs
+- tests/dolphin_observation_failure_isolation_test.cjs
+
+### 17. Confirmed regression history
+
+Results below are based on operator-provided execution logs.
+
+BI009-2 through BI009-4:
+
+- Saved image observations: 460.
+- Cross-language synthetic cases: 115.
+- Combined cross-language cases: 575.
+- Accepted cases: 466.
+- Rejected cases: 109.
+- Validation disagreements: 0.
+- Enemy current HP candidates: 89.
+- Message image protection: 10/10.
+- Strict transport deterministic round trips: 10000/10000.
+- Strict transport assertions: 40092.
+
+BI009-5:
+
+- Real existing strategy AI connected in offline diagnostic mode.
+- Sampled action agreement and disagreement paths tested.
+- Held input evaluator bypass tested.
+- Session and team fixture preservation tested.
+- Automatic retry and recapture remain disabled.
+
+BI009-6:
+
+- Result guard structural mutation tests: 38.
+- Result guard assertions: 10494.
+- Gateway assertions: 12872.
+- Execution isolation assertions: 11395.
+- Monitored API entries: 88.
+- Forbidden API attempts: 0 in the monitored test.
+- Context precheck assertions: 14009.
+- Invalid context cases: 16.
+- Invalid context evaluator calls: 0.
+- Concurrent context requests: 64.
+- Invalid context stress repetitions: 10000.
+- Failure isolation assertions: 356492.
+- Exception recovery cycles: 100/100.
+- Malformed result recovery cases: 10/10.
+- Concurrent failure isolation requests: 64/64.
+- Mixed malformed and held requests: 20000.
+- Asynchronous input mutation isolation: PASS.
+- Final real AI recovery: PASS.
+- Module restoration: PASS.
+- Session and team integrity: PASS.
+
+BI009-6-D-FINAL:
+
+- Regression suites: 12/12 PASS.
+- Existing files preserved: 528/528.
+- Elapsed seconds: 13.9071089.
+
+BI009-7-A and BI009-7-A-R1:
+
+- Python syntax checks: 14/14 PASS.
+- Node.js syntax checks: 20/20 PASS.
+- Node.js regression: 12/12 PASS.
+- Initial Python test launch failed due to missing PYTHONPATH.
+- Temporary PYTHONPATH correction resolved the launch failure.
+- Python regression retry: 8/8 PASS.
+- Combined regression: 20/20 PASS across two runs.
+- Python retry elapsed seconds: 166.8349825.
+- Protected files preserved: 532/532.
+- Integrity failures: 0.
+- Temporary environment restored.
+- No implementation changes were required for the Python retry.
+
+### 18. Final source audit
+
+Audit report:
+
+    BI009_7B_Final_Source_Audit_20261129_183728.txt
+
+Collection results:
+
+- Implementation files: 14/14.
+- Test files: 20/20.
+- Collected files: 34/34.
+- Safety-related scan matches: 264.
+- External reference scan matches: 0.
+- Protected files preserved: 532/532.
+- Unrelated Git entries preserved: 16.
+
+The external reference scan covered the configured source directories and patterns.
+
+Zero matches do not prove that every possible dynamic or external integration is absent.
+
+Source collection and targeted review are complete for the recorded checks.
+
+Exhaustive independent line-by-line review has not been completed.
+
+The assistant has not independently rerun the complete local test environment.
+
+Do not describe the audit as a formal security certification.
+
+### 19. Known limitations
+
+1. Live capture provenance is not authenticated.
+2. Actual Pokemon identity continuity is not verified.
+3. HP recognition and percentage ranges are not formally calibrated.
+4. Diagnostic message recognition is not complete battle event coverage.
+5. Three sampled HP points do not cover the full uncertainty range.
+6. Offline fixture compatibility does not establish live battle state compatibility.
+7. Strategy evaluation has no implemented cancellation or timeout guarantee.
+8. A permanently pending evaluation may prevent a response.
+9. API instrumentation is not an operating-system sandbox.
+10. Native code and unmonitored APIs are outside the demonstrated isolation coverage.
+11. In-memory transaction rollback does not provide crash durability.
+12. Concurrent mock tests do not establish unrestricted real parallel AI safety.
+13. Direct object validation is not a complete hostile-object security boundary.
+14. Additional capture properties may require downstream validation.
+15. Formal posterior inference remains disconnected.
+16. Diagnostic action candidates must not be executed automatically.
+17. Saved image tests do not establish continuous live recognition accuracy.
+18. Existing battle AI performance and win rate are not established by BI009.
+19. Full autonomous battle execution remains unverified.
+20. Independent exhaustive source audit remains incomplete.
+
+### 20. Operational restrictions
+
+Until separately authorized and validated:
+
+- Do not enable controller input from the diagnostic gateway.
+- Do not automatically recapture or retry based on diagnostic requirements.
+- Do not update production posterior state using diagnostic HP.
+- Do not eliminate formal enemy build candidates using diagnostic observations.
+- Do not treat sampled agreement as proof of the best action.
+- Do not resume a completed battle using stale saved session data.
+- Do not change production databases during diagnostic regression.
+- Do not stage unrelated Pokemon knowledge history files.
+- Do not use git add -A for the BI009 commit.
+
+### 21. Reproduction environment
+
+Repository:
+
+    %USERPROFILE%\Documents\Project-UI-Pokemon
+
+Branch:
+
+    develop
+
+Required runtime:
+
+- Windows PowerShell.
+- Existing Python environment with project dependencies.
+- Existing Node.js environment with project dependencies.
+
+Required saved fixtures:
+
+    data/dolphin/live/next_turn_session.json
+    data/dolphin/team_ai_input.json
+
+Required saved image audit:
+
+    Desktop\BI008_Message_Audit\integrated_observation_audit.json
+
+Python regression requires the repository root on PYTHONPATH.
+
+Set BI009_AUDIT_PATH to the saved image audit.
+
+Set PYTHONDONTWRITEBYTECODE=1 during read-only regression.
+
+Restore temporary environment variables after execution.
+
+Do not invoke production battle operation entry points during regression.
+
+### 22. Next development milestone
+
+BI009-8-B:
+
+- Validate the 34 approved source files.
+- Validate the four updated management documents.
+- Stage only those 38 approved files.
+- Run staged diff validation.
+- Confirm unrelated files remain unstaged.
+- Commit the diagnostic observation and strategy gateway milestone.
+- Push develop.
+- Verify local and remote commit equality.
+
+BI010 proposed scope:
+
+- Integrate diagnostic observation contracts with strategic AI development.
+- Review state compatibility and context binding.
+- Add broader strategy fixtures and matchup coverage.
+- Compare decision quality against existing AI baselines.
+- Evaluate uncertainty-sensitive strategy decisions.
+- Address evaluation timeout and cancellation requirements.
+- Maintain separation between diagnostic and formal inference paths.
+
+BI011 proposed scope:
+
+- Persistence and documentation integration.
+- Reproducible research records.
+- Explicit evidence and authorization boundaries.
+
+BI012 proposed scope:
+
+- Separately guarded offline runtime integration.
+- Live capture provenance and continuity validation.
+- Controlled integration with existing battle execution safety gates.
+
+These later milestones are planned work, not completed features.
+
+### 23. Current handoff state
+
+BI009 implementation: complete for the defined diagnostic scope.
+
+BI009 regression: 20/20 PASS according to local execution records.
+
+BI009 final source collection: complete.
+
+BI009 exhaustive independent source review: incomplete.
+
+BI009 documentation: updated by BI009-8-A, subject to successful document validation.
+
+BI009 GitHub publication: pending BI009-8-B.
+
+Real strategy AI: CONNECTED_OFFLINE.
+
+Formal inference authorized: FALSE.
+
+Posterior update authorized: FALSE.
+
+Execution authorized: FALSE.
+
+Dolphin operation: NONE for this milestone.
+
+Controller input: NONE for this milestone.
+
+The next operational step is document and source staging validation, not live battle execution.
