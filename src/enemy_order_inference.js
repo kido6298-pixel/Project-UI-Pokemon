@@ -7,7 +7,10 @@ function updateBuildsFromOrder({
     enemyPriority = 0,
     ownFirst,
     trickRoom = false,
-    reliability = 0.98
+    reliability = 0.98,
+    mechanics = 'legacy',
+    ownContext = {},
+    enemyContext = {}
 }) {
     if (!builds?.length) {
         throw new Error('No enemy builds');
@@ -22,14 +25,54 @@ function updateBuildsFromOrder({
         throw new Error('Invalid reliability');
     }
 
-    const updated = builds.map(build => {
-        const order = predictOrder({
-            attacker: own,
-            defender: build.config,
-            attackerPriority: ownPriority,
-            defenderPriority: enemyPriority,
-            trickRoom
-        });
+    const predictions=builds.map(build =>
+        predictOrder({
+            attacker:own,
+            defender:build.config,
+            attackerPriority:ownPriority,
+            defenderPriority:enemyPriority,
+            trickRoom,
+            mechanics,
+            attackerContext:ownContext,
+            defenderContext:enemyContext
+        })
+    );
+
+    if(mechanics==='gen4'){
+        const unresolved=predictions.filter(
+            (order,index)=>
+                builds[index].probability>0 &&
+                order.firstChance===null
+        );
+
+        if(unresolved.length){
+            return {
+                contradiction:false,
+                deferred:true,
+                reason:'unresolved-action-order',
+                unresolvedCount:unresolved.length,
+                evidence:1,
+                builds:structuredClone(builds)
+            };
+        }
+    }
+
+    const updated = builds.map((build,index) => {
+        const order=predictions[index];
+
+        if(mechanics==='gen4' &&
+           build.probability===0 &&
+           order.firstChance===null){
+            return {
+                ...build,
+                previousProbability:0,
+                probability:0,
+                likelihood:1,
+                predictedOwnFirst:null,
+                ownSpeed:order.attackerSpeed,
+                enemySpeed:order.defenderSpeed
+            };
+        }
 
         const predicted = ownFirst
             ? order.firstChance

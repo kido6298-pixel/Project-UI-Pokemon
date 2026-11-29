@@ -1,3 +1,7 @@
+const {
+    hasAppliedEvidence
+}=require('../posterior_evidence_guard');
+
 // Dolphin-specific experimental agent
 // Base source SHA256: 2bf96044a45b76f19220b58c6851ad7409111ae32444b0801242e09c3d09364f
 ﻿const { Dex } = require('pokemon-showdown');
@@ -164,7 +168,7 @@ class StrategicAgentDolphin extends StrategicAgentV03 {
 
             const hasPosterior =
                 !!belief?.builds?.length &&
-                belief.evidenceCount > 0;
+                hasAppliedEvidence(belief);
 
             const sourceBuilds = hasPosterior
                 ? belief.builds

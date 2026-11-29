@@ -1,4 +1,4 @@
-﻿const { BattleState } = require('./battle_state');
+const { BattleState } = require('./battle_state');
 const { BattleEvidence } = require('./battle_evidence');
 const { buildOwnConfig } = require('./pokemon_config');
 
@@ -87,8 +87,18 @@ class EvidenceContext {
             move
         ]);
 
+        const ownName=ownIdent.replace(
+            /^p[12][a-z]?: /,''
+        );
+
+        const ownObserved=
+            this.state.pokemon[this.side][ownName];
+
+        if(!ownObserved) return;
+
         this.contexts.set(key, structuredClone({
             own,
+            ownObserved,
             enemy,
             ownIdent,
             enemyIdent,

@@ -116,6 +116,17 @@ class EnemyBelief {
         }
 
         if(evidence.type === 'order'){
+            if(options.mechanics==='gen4-observed'){
+                const {
+                    updateBuildsFromObservedOrder
+                }=require('./gen4_observed_order_inference');
+
+                return updateBuildsFromObservedOrder({
+                    ...options,
+                    builds
+                });
+            }
+
             return updateBuildsFromOrder({
                 ...options, builds
             });
@@ -171,6 +182,10 @@ class EnemyBelief {
 
         let contradictions = 0;
         const contradictionDetails = [];
+        const deferredDetails = [];
+        const appliedOrderSignatures = new Set();
+        const {getOrderEvidenceSignature} =
+            require('./gen4_order_evidence_identity');
 
         for (const evidence of record.evidence) {
             const historical = builds.map(build => ({
@@ -190,9 +205,38 @@ class EnemyBelief {
                 }
             }));
 
+            const orderSignature =
+                evidence.type === 'order' &&
+                evidence.options.mechanics === 'gen4-observed'
+                    ? getOrderEvidenceSignature(
+                        evidence.options, historical
+                    )
+                    : null;
+
+            if (orderSignature &&
+                appliedOrderSignatures.has(orderSignature)) {
+                deferredDetails.push({
+                    type: evidence.type,
+                    eventId: evidence.eventId,
+                    reason: 'repeated-order-condition',
+                    unresolvedCount: 0
+                });
+                continue;
+            }
+
             const result = this.evaluateEvidence(
                 evidence, historical
             );
+
+            if (result.deferred) {
+                deferredDetails.push({
+                    type:evidence.type,
+                    eventId:evidence.eventId,
+                    reason:result.reason,
+                    unresolvedCount:result.unresolvedCount
+                });
+                continue;
+            }
 
             if (result.contradiction) {
                 contradictions++;
@@ -205,6 +249,10 @@ class EnemyBelief {
                 });
 
                 continue;
+            }
+
+            if (orderSignature) {
+                appliedOrderSignatures.add(orderSignature);
             }
 
             const probabilities = new Map(
@@ -236,6 +284,7 @@ class EnemyBelief {
 
         record.contradictions = contradictions;
         record.contradictionDetails = contradictionDetails;
+        record.deferredDetails = deferredDetails;
     }
 
     addEvidence(key, type, options, eventId) {
@@ -298,6 +347,8 @@ class EnemyBelief {
             builds: record.builds,
             evidenceCount: record.evidence.length,
             contradictionDetails: record.contradictionDetails || [],
+            deferredCount:(record.deferredDetails || []).length,
+            deferredDetails:record.deferredDetails || [],
             contradictions: record.contradictions
         });
     }

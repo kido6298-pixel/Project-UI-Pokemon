@@ -178,6 +178,11 @@
             '-weather',
             '-fieldstart',
             '-fieldend',
+            '-sidestart',
+            '-sideend',
+            '-start',
+            '-end',
+            '-endability',
             '-item',
             '-enditem',
             '-ability'

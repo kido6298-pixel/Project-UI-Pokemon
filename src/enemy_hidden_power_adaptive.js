@@ -55,6 +55,8 @@ class AdaptiveHiddenPowerBelief {
             builds:source.builds,
             evidenceCount:source.evidence.length,
             contradictions:source.contradictions,
+            deferredCount:(source.deferredDetails || []).length,
+            deferredDetails:source.deferredDetails || [],
             contradictionDetails:
                 source.contradictionDetails || []
         });

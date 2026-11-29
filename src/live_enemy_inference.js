@@ -1,4 +1,4 @@
-﻿const { Dex } = require('pokemon-showdown');
+const { Dex } = require('pokemon-showdown');
 const { EnemyBelief } = require('./enemy_belief');
 const { EvidenceContext } = require('./evidence_context');
 const { isSimpleAttack } = require('./move_candidates');
@@ -6,7 +6,14 @@ const { isSimpleAttack } = require('./move_candidates');
 const dex = Dex.mod('gen4');
 
 class LiveEnemyInference {
-    constructor(side) {
+    constructor(side,{
+        orderMechanics='gen4-observed'
+    }={}) {
+        if(!['legacy','gen4-observed'].includes(orderMechanics)){
+            throw new Error('Invalid live order mechanics');
+        }
+
+        this.orderMechanics=orderMechanics;
         this.side = side;
         this.context = new EvidenceContext(side);
         this.belief = new EnemyBelief();
@@ -15,6 +22,7 @@ class LiveEnemyInference {
             damageAccepted: 0,
             dealtDamageAccepted: 0,
             orderAccepted: 0,
+            orderDeferred: 0,
             duplicates: 0,
             skipped: 0,
             contradictions: 0,
@@ -34,32 +42,37 @@ class LiveEnemyInference {
         this.context.observe(line);
 
         const parts = line.split('|');
+        const type=parts[1];
+        const key=parts[2];
 
-        if (
-            parts[1] === '-damage' &&
-            parts[2]?.startsWith(
-                this.context.state.opponent
-            ) &&
-            parts.includes('[from] item: Life Orb')
-        ) {
-            const key = parts[2];
+        const itemEvent=[
+            '-item','-enditem','-damage','-heal'
+        ].includes(type);
 
-            const name = key.replace(
-                /^p[12][a-z]?: /, ''
+        if(itemEvent &&
+           key?.startsWith(this.context.state.opponent)){
+
+            const name=key.replace(
+                /^p[12][a-z]?: /,''
             );
 
-            const enemy =
-                this.context.state.pokemon[
-                    this.context.state.opponent
-                ][name];
+            const enemy=this.context.state.pokemon[
+                this.context.state.opponent
+            ][name];
 
-            if (enemy) {
-                enemy.item = 'Life Orb';
-                this.confirmedItems.set(key, 'Life Orb');
+            if(enemy && typeof enemy.item==='string'){
+                this.confirmedItems.set(key,enemy.item);
+            }
 
-                this.belief.update(key, {
+            const lifeOrbRecoil=
+                type==='-damage' &&
+                parts.includes('[from] item: Life Orb') &&
+                !parts.some(x=>x.startsWith('[of]'));
+
+            if(enemy && lifeOrbRecoil){
+                this.belief.update(key,{
                     ...enemy,
-                    item: 'Life Orb'
+                    item:'Life Orb'
                 });
 
                 this.keys.add(key);
@@ -96,9 +109,7 @@ class LiveEnemyInference {
 
         const observed = {
             ...context.enemy,
-            item: context.enemy.item ??
-                this.confirmedItems.get(key) ??
-                null,
+            item: context.enemy.item ?? null,
             moves: [...new Set([
                 ...(context.enemy.moves || []),
                 enemyMove
@@ -167,6 +178,50 @@ class LiveEnemyInference {
                 event.ownMove
             );
 
+            if(this.orderMechanics==='gen4-observed'){
+                const {
+                    buildLiveOrderInput
+                }=require('./gen4_live_order_input');
+
+                const input=buildLiveOrderInput({
+                    event,
+                    side:this.side,
+                    ownMove,
+                    enemyMove:move
+                });
+
+                if(!input){
+                    this.stats.skipped++;
+                    return;
+                }
+
+                const stored=this.belief.addEvidence(
+                    key,'order',input,event.id
+                );
+
+                if(!stored){
+                    this.stats.duplicates++;
+                    return;
+                }
+
+                const result=this.belief.get(key);
+
+                const deferred=result.deferredDetails.some(
+                    d=>d.type==='order' &&
+                       d.eventId===event.id
+                );
+
+                if(deferred){
+                    this.stats.orderDeferred++;
+                }else{
+                    throw new Error(
+                        'Unverified live order was not deferred'
+                    );
+                }
+
+                return;
+            }
+
             if (!ownMove.exists ||
                 ownMove.priority !== move.priority) {
                 this.stats.skipped++;
@@ -232,9 +287,7 @@ class LiveEnemyInference {
 
         const observed = {
             ...context.enemy,
-            item: context.enemy.item ??
-                this.confirmedItems.get(key) ??
-                null
+            item: context.enemy.item ?? null
         };
 
         this.belief.update(key, observed);

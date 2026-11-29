@@ -31,6 +31,9 @@
                 item: null,
                 ability: null,
                 fainted: false,
+                volatileEffects: {},
+                lastItemLoss: null,
+                lastOrderActivation: null,
                 boosts: {
                     atk: 0, def: 0, spa: 0,
                     spd: 0, spe: 0,
@@ -108,7 +111,17 @@
                     p.boosts[stat] = 0;
                 }
 
-                this.active[target.slice(0, 2)] = p.name;
+                const side=target.slice(0,2);
+                const previous=this.active[side];
+
+                if(previous && this.pokemon[side][previous]){
+                    this.pokemon[side][previous].volatileEffects={};
+                }
+
+                p.volatileEffects={};
+                p.lastItemLoss=null;
+                p.lastOrderActivation=null;
+                this.active[side]=p.name;
                 break;
             }
 
@@ -151,7 +164,68 @@
 
             case '-enditem': {
                 const p = this.getPokemon(target);
-                if (p) p.item = null;
+                if(p){
+                    p.lastItemLoss={
+                        item:parts[3] || p.item || null,
+                        observedTurn:this.turn
+                    };
+                    p.item='';
+                }
+                break;
+            }
+
+            case '-endability': {
+                const p=this.getPokemon(target);
+
+                if(p && !parts[3]){
+                    p.volatileEffects.gastroacid={
+                        active:true,
+                        observedTurn:this.turn
+                    };
+                }
+
+                break;
+            }
+
+            case '-activate': {
+                const p=this.getPokemon(target);
+
+                if(!p) break;
+
+                const effect=String(parts[3] || '');
+
+                if(/^item: (Quick Claw|Custap Berry)$/i.test(effect)){
+                    p.lastOrderActivation={
+                        item:effect.slice(6),
+                        observedTurn:this.turn
+                    };
+                }
+
+                break;
+            }
+
+            case '-start':
+            case '-end': {
+                const p=this.getPokemon(target);
+                if(!p) break;
+
+                const effect=String(parts[3] || '')
+                    .replace(/^(move|ability): /i,'')
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]/g,'');
+
+                if([
+                    'embargo',
+                    'gastroacid',
+                    'slowstart',
+                    'unburden'
+                ].includes(effect)){
+                    p.volatileEffects[effect]={
+                        active:event==='-start',
+                        observedTurn:this.turn
+                    };
+                }
+
                 break;
             }
 
@@ -172,6 +246,7 @@
                 this.updateHP(p, '0 fnt');
 
                 if (p) {
+                    p.volatileEffects={};
                     this.active[target.slice(0, 2)] = null;
                 }
                 break;

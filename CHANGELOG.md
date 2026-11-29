@@ -591,3 +591,179 @@ Next development stage: BI-005.
 - Remaining mechanics coverage.
 - Live AI integration.
 - Five pre-existing regression failures.
+
+## BI-006D - Generation IV speed and action-order inference
+
+### Status
+
+Implementation and scoped regression validation completed.
+Safe live inference is enabled by default.
+Automatic live action-order probability updates remain deferred
+until observation completeness and candidate coverage are verified.
+
+### Mechanics implementation
+
+- Generation IV effective Speed calculation.
+- Integer rounding and stat-stage handling.
+- Paralysis and Quick Feet.
+- Choice Scarf, Iron Ball, Macho Brace and Power items.
+- Swift Swim, Chlorophyll and weather suppression.
+- Tailwind, Slow Start and Unburden.
+- Embargo, Gastro Acid and Klutz interaction.
+- Trick Room and move priority.
+- Stall, Lagging Tail and Full Incense.
+- Quick Claw and Custap Berry activation handling.
+- Unresolved activation combinations are deferred.
+- Legacy mechanics remain available explicitly.
+
+### Reference validation
+
+- 128,700 initial Speed reference comparisons.
+- 795,600 extended Speed context comparisons.
+- 819,000 additional suppression-context Speed comparisons.
+- Total: 1,743,300 Speed comparisons against Pokemon Showdown.
+- 210 suppression and 210 order-modifier comparisons.
+- 890 action-order reference battles.
+- 742 deterministic order comparisons.
+- 100 Speed ties and 48 deferred reference cases.
+- No reported mismatch in the validated deterministic cases.
+
+Reference validation uses Pokemon Showdown Generation IV.
+It is not independent cartridge or Battle Revolution verification.
+Some mechanics probes use directly injected battle states
+or artificial ability and species combinations.
+
+### Observation and historical replay
+
+- BattleState records relevant volatile effects.
+- Item removal is represented by an empty item string.
+- Item loss and order activation metadata are retained.
+- Own and enemy observations are captured before moves.
+- Historical item cache fallback has been removed.
+- Item attribution distinguishes the affected Pokemon
+  from another Pokemon's item effect.
+- Historical HP, status, boosts and known item/ability
+  are used during evidence replay.
+- Deferred evidence is retained with diagnostic reasons.
+- Adaptive Hidden Power inference exposes deferred diagnostics.
+- Repeated equivalent observed-order conditions are deferred.
+- Evidence IDs continue to prevent identical-ID duplication.
+
+### Bayesian inference
+
+- Generation IV observed-order candidate evaluation.
+- Candidate-specific ability and item resolution.
+- Candidate-specific weather suppression.
+- Unresolved candidates prevent probability updates.
+- Unconfirmed candidate coverage prevents probability updates.
+- Contradictory evidence does not replace the previous distribution.
+- Historical replay preserves deferred evidence diagnostics.
+- Repeated equivalent conditions do not repeatedly multiply
+  the posterior probability.
+
+### Live integration and AI safety
+
+LiveEnemyInference defaults to gen4-observed.
+
+Legacy order inference requires explicit selection.
+
+The current live input adapter deliberately sets:
+
+- candidateCoverageConfirmed = false
+- completeEffectHistory = false
+- ownTailwind = null
+- enemyTailwind = null
+- trickRoom = null
+
+Consequently, live order observations cannot currently authorize
+a Bayesian probability update through the default path.
+
+Damage inference remains available.
+
+StrategicAgentDolphin uses the posterior evidence guard.
+Stored evidence count alone does not authorize posterior use.
+Deferred and contradictory evidence counts are excluded.
+
+No Dolphin input authorization has been added.
+
+### Final validation
+
+BI-006D-9G-1:
+
+- 37 JavaScript files passed syntax validation.
+- 24/24 scoped regression scripts passed.
+- Total elapsed time: 12.946 seconds.
+- All six protected database and sidecar paths unchanged.
+
+BI-006D-9G-2:
+
+- Four additional mechanics scripts completed.
+- Audit command reached its completion marker.
+- Detailed audit output was not retained in the conversation.
+
+BI-006D-9G-3:
+
+- Safe default mode implemented.
+- Explicit legacy compatibility preserved.
+- 10/10 scoped regression scripts passed.
+- StrategicAgentDolphin safe default verified.
+
+These are scoped validations, not a complete repository test run.
+
+### Known limitations
+
+- Automatic candidate coverage verification is not implemented.
+- Complete action-queue-time observation is not established.
+- Live order inference therefore remains deferred by default.
+- Unknown historical items and abilities may still depend on
+  subsequently generated candidate configurations.
+- Historical HP fallback remains limited when HP is unknown.
+- Item and ability transitions are not fully modeled.
+- Baton Pass volatile-effect transfer requires further validation.
+- Quick Claw and Custap Berry historical activation handling
+  is not complete.
+- Repeated-order protection is conservative condition matching,
+  not a complete statistical correlation model.
+- Useful repeated random Speed-tie observations may be deferred.
+- Legacy inference does not receive the same repetition protection.
+- Different but correlated conditions may still over-update.
+- Applied evidence is not necessarily informative evidence.
+- Candidate probabilities are not empirically calibrated.
+- Full AI decision quality and performance remain unverified.
+- Previously identified baseline regression failures remain
+  assigned to BI-010.
+- No new Dolphin battle or autonomous operation was performed.
+
+### Next development phase
+
+BI-006E:
+
+Review existing damage calculation and inference implementation.
+
+Focus on:
+
+- Ability and held-item damage modifiers.
+- Weather, status, boosts and field modifiers.
+- Critical hits and damage-roll distributions.
+- Historical observation consistency.
+- Candidate coverage and uncertainty.
+- Reuse of existing Generation IV damage calculation modules.
+
+Start with read-only source inspection.
+
+Subsequent phases:
+
+- BI-006F: remaining action-order exceptions and coverage.
+- BI-006G: multi-observation consistency.
+- BI-006H: inference accuracy, performance and conflict handling.
+- BI-006V: independent mechanics validation.
+- BI-007: HP ranges and damage decomposition.
+- BI-008: observation and event recognition.
+- BI-009: read-only AI input integration.
+- BI-010: strategic AI and full regression validation.
+- BI-011: persistence and documentation.
+- BI-012: separate guarded offline integration.
+
+Do not resume the previously completed Dolphin battle.
+Do not modify the existing action ledger or production battle
+information database during inference development.
