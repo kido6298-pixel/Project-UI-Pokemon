@@ -584,3 +584,57 @@ execution remain incomplete.
 
 Main Project U.I. integration remains pending.
 
+## BI-003E - Mechanics Knowledge Foundation
+
+| Work item | Status |
+|---|---|
+| BI-001 environment and evidence audit | COMPLETE |
+| BI-002 battle information schema | COMPLETE |
+| BI-003 event reducer | COMPLETE |
+| BI-003E mechanics inventory | COMPLETE |
+| BI-003E structural and effect indexing | COMPLETE |
+| BI-003E event order investigation | COMPLETE |
+| BI-003E AI dependency audit | COMPLETE |
+| BI-003E generator preservation | COMPLETE |
+| BI-003E regeneration verification | COMPLETE |
+| BI-003E documentation | COMPLETE |
+| BI-003E final regression commands | PASS |
+| Independent mechanics validation | PENDING |
+| BI-004 SQLite persistence | NOT_STARTED |
+
+### Quantitative baseline
+
+- Structural records: 930.
+- Effect occurrences: 2880.
+- Callback occurrences: 1104.
+- Unique callback bodies: 769.
+- Coverage cells: 10230.
+- Generators: 9.
+- Regenerated files: 79/79 byte-identical.
+- Recorded regression baseline: 208 passing tests.
+- Runtime observations: 56.
+- Fully verified mechanics records: 0.
+
+### Active AI audit
+
+- Reachable local modules: 47.
+- Reachable src JavaScript modules: 44.
+- Other src JavaScript modules: 86.
+- Active mechanics-related modules: 24.
+- Mechanics-related modules outside the graph: 50.
+
+Static reachability does not establish runtime coverage.
+
+### Safety status
+
+The completed live battle and its action ledger
+remain unchanged.
+
+No new live battle execution has been authorized.
+
+### Current priority
+
+BI-004 SQLite persistence.
+
+Independent mechanics verification remains a
+continuing requirement and is scheduled for BI-006V.

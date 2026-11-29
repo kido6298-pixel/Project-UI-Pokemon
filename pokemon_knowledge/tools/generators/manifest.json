@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "generation": 4,
+  "generator_count": 9,
+  "execution_directory": "repository_root",
+  "execution_order": [
+    {
+      "step": "BI-003E-2",
+      "file": "01_inventory.js",
+      "language": "node",
+      "source_archive": "BI-003E-2_50.ps1.txt",
+      "sha256": "86A531F248BF8239A2DFD09F64D9930ED377A2996405116401E34844755EB0E4",
+      "bytes": 6430,
+      "syntax_validation": "PASS",
+      "regeneration_validation": "PASS"
+    },
+    {
+      "step": "BI-003E-3A",
+      "file": "02_structure.py",
+      "language": "py",
+      "source_archive": "BI-003E-3A_51.ps1.txt",
+      "sha256": "CC60F7B9C09EC50AA996790B4026BBF17E13F56F0053B1A5948D943AB5117F76",
+      "bytes": 11538,
+      "syntax_validation": "PASS",
+      "regeneration_validation": "PASS"
+    },
+    {
+      "step": "BI-003E-3B-1",
+      "file": "03_active_effects.py",
+      "language": "py",
+      "source_archive": "BI-003E-3B-1_55.ps1.txt",
+      "sha256": "2796A433D844B0B4D7BED6A1F3A112AF6FD552010E3E66789C312B0F45AC8198",
+      "bytes": 10565,
+      "syntax_validation": "PASS",
+      "regeneration_validation": "PASS"
+    },
+    {
+      "step": "BI-003E-3B-2",
+      "file": "04_engine_index.py",
+      "language": "py",
+      "source_archive": "BI-003E-3B-2_56.ps1.txt",
+      "sha256": "cf8b47e8634dc7bad34737f4911ec1bd6e2465c1dcb3da4523a344521889bf19",
+      "bytes": 9526,
+      "syntax_validation": "PASS",
+      "regeneration_validation": "PASS"
+    },
+    {
+      "step": "BI-003E-3B-3",
+      "file": "05_effective_mechanics.py",
+      "language": "py",
+      "source_archive": "BI-003E-3B-3_57.ps1.txt",
+      "sha256": "85A1F96D39AE5E31702F9A8C12C4658094AFF4281CFE96AFBDA73FF1425908A8",
+      "bytes": 9401,
+      "syntax_validation": "PASS",
+      "regeneration_validation": "PASS"
+    },
+    {
+      "step": "BI-003E-3D",
+      "file": "06_coverage.py",
+      "language": "py",
+      "source_archive": "BI-003E-3D_63.ps1.txt",
+      "sha256": "FED575E2BB3BA455D01F79BB65812340641770B98AF6DEBA7A7606CB60AC2314",
+      "bytes": 5559,
+      "syntax_validation": "PASS",
+      "regeneration_validation": "PASS"
+    },
+    {
+      "step": "BI-003E-4A",
+      "file": "07_event_order.py",
+      "language": "py",
+      "source_archive": "BI-003E-4A_64.ps1.txt",
+      "sha256": "9C1C0AFAC4C6A5DF124C8F0475683ED0A7C6CC17A23834C1CB2D36ADEC8E0E45",
+      "bytes": 6135,
+      "syntax_validation": "PASS",
+      "regeneration_validation": "PASS"
+    },
+    {
+      "step": "BI-003E-6A",
+      "file": "08_ai_audit.py",
+      "language": "py",
+      "source_archive": "BI-003E-6A_67.ps1.txt",
+      "sha256": "927133D7D07F671F5EEFACB9B70BB5342CA33125AD0E8C62D776D89F89AE768F",
+      "bytes": 8052,
+      "syntax_validation": "PASS",
+      "regeneration_validation": "PASS"
+    },
+    {
+      "step": "BI-003E-6B",
+      "file": "09_ai_dependencies.py",
+      "language": "py",
+      "source_archive": "BI-003E-6B_68.ps1.txt",
+      "sha256": "2F1799C1F2A163AA5EC136291BE25B655631FD599AE479235A4777402827A536",
+      "bytes": 6812,
+      "syntax_validation": "PASS",
+      "regeneration_validation": "PASS"
+    }
+  ],
+  "structure_repair_sha256": "ABC3C5836013EEFFA2C31B0E880442C1ED2A73CE71F543447C45E28A5DA034CD",
+  "regeneration_validation": "PASS",
+  "regeneration_comparison": {
+    "status": "IDENTICAL",
+    "files": 79,
+    "byte_identical": 79,
+    "different": 0,
+    "report": "pokemon_knowledge/reports/regeneration_comparison.json",
+    "report_sha256": "0beba0b473946630dfe6498bb36b950499c1e282f8dca2a82b1e2d919554c47d"
+  }
+}

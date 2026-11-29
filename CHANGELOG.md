@@ -467,3 +467,52 @@ opponent inference persistence and terminal strategy.
 Full autonomous execution and victory recognition
 remain pending.
 
+## BI-003E - Mechanics Knowledge Foundation
+
+### Added
+
+- Typed battle information schema and records.
+- Evidence provenance and certainty validation.
+- Immutable battle events and deterministic hashing.
+- Battle state reducer and replay support.
+- Action verification separation.
+- Generation IV mechanics inventory generators.
+- Structural, effect and callback indexes.
+- Engine source and event order indexes.
+- Mechanics coverage registry.
+- AI source and dependency audit tools.
+- Mechanics runtime and interaction probes.
+- Residual ordering regression probes.
+- Battle information and mechanics specifications.
+
+### Fixed
+
+- Preserve all 17 Hidden Power definitions.
+- Preserve original move IDs for typed variants.
+- Discover Showdown generation inheritance directly
+  inside the engine index generator.
+- Remove generator dependence on temporary
+  PowerShell environment variables.
+
+### Verified
+
+- Nine generators completed in an isolated workspace.
+- All 79 generated files were byte-identical.
+- Final regression commands completed successfully.
+- Previously recorded regression baseline: 208 tests.
+- Existing tracked files were unchanged before
+  this documentation update.
+- Completed battle action ledger remained unchanged.
+
+### Known limitations
+
+- Independent external mechanics validation is pending.
+- Showdown behavior is not cartridge proof.
+- Mechanics candidates are not verified legal definitions.
+- Active AI mechanics integration remains incomplete.
+- Paralysis rounding and toxic damage formulas
+  require independent verification.
+
+### Next
+
+BI-004: SQLite battle information persistence.

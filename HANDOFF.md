@@ -1005,3 +1005,121 @@ Local screenshots, SQLite databases, team data, backups
 and runtime JSON evidence must remain outside Git unless
 explicitly reviewed and approved.
 
+## BI-003E - Mechanics Knowledge Foundation
+
+### Current checkpoint
+
+BI-001, BI-002, BI-003 and the BI-003E knowledge
+foundation have been implemented and locally validated.
+
+The next implementation step is BI-004:
+SQLite battle information persistence.
+
+### Battle information foundation
+
+New package: battle_information/
+
+- Typed battle records and observations.
+- Evidence provenance and certainty.
+- Immutable event payloads.
+- Deterministic event serialization and hashing.
+- Event validation and context validation.
+- Event-driven battle state reducer.
+- Idempotent duplicate event handling.
+- Conflicting event identity rejection.
+- Separate action submission and execution verification.
+- Enemy exact HP and PP privacy boundaries.
+
+Specification:
+docs/BATTLE_INFORMATION_SPEC.md
+
+### Mechanics knowledge foundation
+
+Specification:
+docs/GEN4_MECHANICS_SPEC.md
+
+Generators:
+pokemon_knowledge/tools/generators/
+
+Runtime probes:
+pokemon_knowledge/probes/
+
+Regeneration evidence:
+pokemon_knowledge/reports/regeneration_comparison.json
+
+Nine generators reproduced all 79 generated files
+with byte-identical results.
+
+Generated data remains under data/pokemon_knowledge/
+and is excluded from Git.
+
+### Validation baseline
+
+Previously recorded regression counts:
+
+- Battle information: 124 tests.
+- Mechanics: 65 tests.
+- Residual order: 19 tests.
+- Total: 208 tests.
+
+Final regression commands completed successfully
+during BI-003E-7D-1.
+
+The final output excerpt did not include individual
+test counts, so the counts above refer to the
+previously recorded baseline.
+
+### Mechanics validation boundaries
+
+- Structural records: 930.
+- Effect occurrences: 2880.
+- Callback occurrences: 1104.
+- Coverage dimensions: 11.
+- Coverage cells: 10230.
+- Partial Showdown validation: 12 records.
+- Fully verified records: 0.
+- Independent external validation: NOT_ASSESSED.
+
+Inventory coverage does not establish mechanics correctness.
+
+Known issues include paralysis speed rounding,
+inconsistent toxic damage formulas, incomplete active
+residual processing and incomplete v0.6 integration.
+
+Do not interpret Quick Claw activation as ordinary
+speed-order evidence.
+
+### Next step: BI-004
+
+Implement a separate SQLite battle information store.
+
+Required capabilities:
+
+1. Schema versioning.
+2. Battle record persistence.
+3. Evidence and observation persistence.
+4. Ordered event persistence.
+5. Event-to-evidence relationships.
+6. Transactional writes.
+7. Idempotent duplicate handling.
+8. Conflicting duplicate rejection.
+9. Deterministic state replay.
+10. State checkpoints and integrity validation.
+11. Read-only export for future Node.js integration.
+12. Isolated temporary database tests.
+
+Reuse the existing battle_information package.
+
+Do not modify the existing Dolphin action ledger.
+Do not resume the completed live battle.
+Do not authorize real-game input.
+
+### Subsequent steps
+
+BI-005: Historical completed-battle import.
+BI-006: Typed evidence and Bayesian inference integration.
+BI-006V: Independent mechanics verification.
+BI-007 onward: Observation and mechanics integration.
+
+Preserve the v0.5 optimized inference foundation
+and review v0.6 mechanics for incremental reuse.
