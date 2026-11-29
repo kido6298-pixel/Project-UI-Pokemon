@@ -29,14 +29,74 @@ function historicalCurrentHP(build,hp){
     return Math.ceil(build.maxHP*percent/100);
 }
 
+function isHistoricalDamageEvidence(evidence){
+    return evidence.options.mechanics==='gen4-historical' &&
+        ['damage','dealtDamage'].includes(evidence.type);
+}
+
+function getHistoricalCandidateIds(builds){
+    return builds.map(getCandidateId).sort();
+}
+
+function checkHistoricalReplayCandidates(evidence,builds){
+    if(!isHistoricalDamageEvidence(evidence)){
+        return null;
+    }
+
+    const original=evidence.historicalCandidateIds;
+
+    if(!Array.isArray(original) ||
+       original.length===0 ||
+       original.some(id=>typeof id!=='string') ||
+       new Set(original).size!==original.length){
+        return {
+            reason:'historical-candidate-baseline-missing',
+            unresolvedCount:builds.length
+        };
+    }
+
+    const current=getHistoricalCandidateIds(builds);
+    const originalSet=new Set(original);
+    const currentSet=new Set(current);
+
+    const missing=original.filter(
+        id=>!currentSet.has(id)
+    );
+
+    const added=current.filter(
+        id=>!originalSet.has(id)
+    );
+
+    if(missing.length || added.length){
+        return {
+            reason:'historical-candidate-set-changed',
+            unresolvedCount:missing.length+added.length
+        };
+    }
+
+    return null;
+}
+
 class EnemyBelief {
     constructor({
         buildEstimator=estimateEnemyBuilds,
-        compressionEnabled=false
+        compressionEnabled=false,
+        maxHistoricalReplayEvaluations=20000
     }={}) {
         if (typeof buildEstimator !== 'function') {
             throw new TypeError('Invalid build estimator');
         }
+
+        if(!Number.isSafeInteger(
+            maxHistoricalReplayEvaluations
+        ) || maxHistoricalReplayEvaluations<1){
+            throw new RangeError(
+                'Invalid historical replay budget'
+            );
+        }
+
+        this.maxHistoricalReplayEvaluations=
+            maxHistoricalReplayEvaluations;
 
         this.buildEstimator = buildEstimator;
         this.compressionEnabled = compressionEnabled;
@@ -210,6 +270,10 @@ class EnemyBelief {
             throw new Error('Invalid candidate probability sum');
         }
 
+        record.priorBuilds=structuredClone(builds);
+        let historicalEvaluationsUsed=0;
+        let historicalBudgetDeferredCount=0;
+
         let contradictions = 0;
         const contradictionDetails = [];
         const deferredDetails = [];
@@ -218,7 +282,26 @@ class EnemyBelief {
             require('./gen4_order_evidence_identity');
 
         for (const evidence of record.evidence) {
-            const historical = builds.map(build => ({
+            const replayGuard=checkHistoricalReplayCandidates(
+                evidence,builds
+            );
+
+            if(replayGuard){
+                deferredDetails.push({
+                    type:evidence.type,
+                    eventId:evidence.eventId,
+                    reason:replayGuard.reason,
+                    unresolvedCount:replayGuard.unresolvedCount
+                });
+
+                continue;
+            }
+
+            const historical =
+                evidence.options.mechanics === 'gen4-historical' &&
+                ['damage', 'dealtDamage'].includes(evidence.type)
+                ? structuredClone(builds)
+                : builds.map(build => ({
                 ...build,
                 config: {
                     ...build.config,
@@ -254,9 +337,76 @@ class EnemyBelief {
                 continue;
             }
 
+            const historicalDamage=
+                isHistoricalDamageEvidence(evidence);
+
+            let evaluationEvidence=evidence;
+
+            if(historicalDamage){
+
+                const requested=
+                    evidence.options.maxEvaluations===undefined
+                        ? 20000
+                        : evidence.options.maxEvaluations;
+
+                if(!Number.isSafeInteger(requested)||
+                   requested<1){
+                    throw new RangeError(
+                        'Invalid evaluation budget'
+                    );
+                }
+
+                const remaining=
+                    this.maxHistoricalReplayEvaluations-
+                    historicalEvaluationsUsed;
+
+                if(remaining<=0){
+
+                    historicalBudgetDeferredCount++;
+
+                    deferredDetails.push({
+                        type:evidence.type,
+                        eventId:evidence.eventId,
+                        reason:'historical-replay-budget-exhausted',
+                        unresolvedCount:historical.length
+                    });
+
+                    continue;
+                }
+
+                evaluationEvidence={
+                    ...evidence,
+                    options:{
+                        ...evidence.options,
+                        maxEvaluations:Math.min(
+                            requested,remaining
+                        )
+                    }
+                };
+            }
+
             const result = this.evaluateEvidence(
-                evidence, historical
+                evaluationEvidence, historical
             );
+
+            if(historicalDamage){
+
+                const used=result.evaluations??0;
+
+                if(!Number.isSafeInteger(used)||
+                   used<0||
+                   used>evaluationEvidence.options.maxEvaluations){
+                    throw new Error(
+                        'Invalid historical evaluation count'
+                    );
+                }
+
+                historicalEvaluationsUsed+=used;
+
+                if(result.reason==='damage-evaluation-limit'){
+                    historicalBudgetDeferredCount++;
+                }
+            }
 
             if (result.deferred) {
                 deferredDetails.push({
@@ -315,6 +465,15 @@ class EnemyBelief {
         record.contradictions = contradictions;
         record.contradictionDetails = contradictionDetails;
         record.deferredDetails = deferredDetails;
+
+        record.historicalReplayBudget={
+            limit:this.maxHistoricalReplayEvaluations,
+            used:historicalEvaluationsUsed,
+            remaining:
+                this.maxHistoricalReplayEvaluations-
+                historicalEvaluationsUsed,
+            deferredCount:historicalBudgetDeferredCount
+        };
     }
 
     addEvidence(key, type, options, eventId) {
@@ -358,6 +517,12 @@ class EnemyBelief {
             type,
             eventId,
             options: structuredClone(options),
+            ...(isHistoricalDamageEvidence({type,options})
+                ? {
+                    historicalCandidateIds:
+                        getHistoricalCandidateIds(record.builds)
+                }
+                : {}),
             context
         });
 
@@ -374,11 +539,14 @@ class EnemyBelief {
 
         return structuredClone({
             observed: record.observed,
+            priorBuilds: record.priorBuilds || null,
             builds: record.builds,
             evidenceCount: record.evidence.length,
             contradictionDetails: record.contradictionDetails || [],
             deferredCount:(record.deferredDetails || []).length,
             deferredDetails:record.deferredDetails || [],
+            historicalReplayBudget:
+                record.historicalReplayBudget || null,
             contradictions: record.contradictions
         });
     }

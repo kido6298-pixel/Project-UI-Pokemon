@@ -1283,3 +1283,545 @@ E-8:
 - Keep execution_authorized and ready_for_execution false.
 - Combine PowerShell operations where practical.
 - Check command exit codes before reporting PASS.
+
+
+## BI-006E-7E Completion Record
+
+Date: 2026-11-29
+
+Repository: kido6298-pixel/Project-UI-Pokemon
+Branch: develop
+
+Baseline commit:
+378412736bf368c06db9b35187815d71e88bc20e
+
+### Current development status
+
+- BI-006E-7E-1: PASS
+- BI-006E-7E-2: PASS
+- BI-006E-7E-3: PASS
+- BI-006E-7E-4: PASS
+- BI-006E-7E-5: PASS
+- BI-006E-7E-6: PASS
+- BI-006E-8-A: PASS
+
+Implementation and scoped regression validation are complete.
+
+This completion record supersedes the earlier recommended
+BI-006E-7E implementation sequence.
+
+GitHub publication remains pending.
+
+### BI-006E-7E-1: Historical replay audit
+
+- Audited historical state restoration.
+- Audited candidate identity changes.
+- Reproduced historical item overwrite risk using a synthetic
+  inconsistent-state fixture.
+- The synthetic fixture does not prove the same inconsistency
+  occurs during ordinary live battles.
+- Established the historical replay isolation requirements.
+
+### BI-006E-7E-2: Historical state integration
+
+- Historical damage evaluation receives independent candidate
+  copies instead of candidates overwritten by current state.
+- Historical HP, item, ability, status and boosts are resolved
+  using historical snapshots.
+- Added opt-in historical observation tracking.
+- Captured pre-move historical snapshots.
+- Preserved unknown historical fields explicitly.
+- Added item and ability continuity resolution.
+- Observation endpoints alone do not prove continuity.
+- Transition coverage must be confirmed separately.
+- Item and ability reveals are treated conservatively.
+- Recorded historical candidate identity sets.
+- Candidate identity changes defer incompatible evidence.
+- Deferred or contradictory evidence preserves the previous
+  valid probability distribution.
+
+Historical continuity does not automatically become confirmed
+merely because no transition was observed.
+
+### BI-006E-7E-3: Adaptive item inference
+
+- Added formal historical received/dealt damage replay.
+- Historical evidence does not automatically trigger diagnostic
+  item expansion.
+- Candidate expansion rebuilds the original prior.
+- Existing posterior mass is not transferred into new candidates.
+- Candidate lineage and deterministic identity are preserved
+  where applicable.
+- Stage transition metadata records retained, added and removed
+  candidates and prior probability mass.
+- Unknown item coverage remains unconfirmed.
+- Candidate expansion does not establish complete coverage.
+- Unsafe historical transitions defer formal evaluation.
+- Candidate budget violations block formal evaluation.
+- Oversized fallback candidates remain diagnostic only.
+- Blocked formal evaluation does not expose a usable formal prior.
+
+Default adaptive limits:
+
+- maxCandidates: 20000
+- maxStage: 2
+- maxHistoricalReplayEvaluations: 20000
+
+Historical replay budget metadata:
+
+- limit
+- used
+- remaining
+- deferredCount
+
+The replay budget applies to each rebuild operation.
+It is not a lifetime or wall-clock execution limit.
+
+Individual evidence records can impose smaller evaluation limits.
+
+### BI-006E-7E-4: Live historical inference
+
+New module:
+
+- src/gen4_live_historical_input.js
+
+Modified modules:
+
+- src/live_enemy_inference.js
+- src/evidence_context.js
+
+Historical tracking is explicitly opt-in.
+
+Supported evidence:
+
+- Received damage.
+- Dealt damage.
+
+The historical input builder validates evidence identifiers,
+move information, historical snapshots and supported damage
+observation formats.
+
+The current live input builder does not confirm:
+
+- Candidate coverage.
+- Complete damage context.
+- Item continuity.
+- Ability continuity.
+
+Consequently, eligible historical evidence is stored but
+formal evaluation remains deferred.
+
+The opt-in historical damage path does not fall back to the
+legacy damage path for the same event.
+
+The default legacy inference route remains unchanged.
+
+Historical live counters distinguish stored, deferred and
+skipped received/dealt damage evidence.
+
+No automatic historical production activation was performed.
+
+### BI-006E-7E-5: Performance and reproducibility
+
+Benchmark environment:
+
+- Node.js v26.13.1
+- Intel Core i7-13700F
+- Approximately 31.72 GB RAM
+
+Permanent benchmark:
+
+- tests/gen4_historical_performance_test.js
+- 19 scenarios.
+
+Extended benchmark:
+
+- 25 scenarios including up to 100 evidence records.
+- Mixed and dealt damage replay: 10/10 PASS.
+- Real evaluation budget boundary: 7/7 PASS.
+
+Historical replay benchmark:
+
+| Evidence records | Median ms | P95 ms |
+| --- | ---: | ---: |
+| 1 | 0.193 | 0.420 |
+| 5 | 1.436 | 3.798 |
+| 10 | 4.510 | 4.972 |
+| 20 | 16.397 | 17.656 |
+| 50 | 88.955 | 93.050 |
+| 100 | 341.888 | 347.507 |
+
+Deferred live evidence benchmark:
+
+| Evidence records | Median ms | P95 ms |
+| --- | ---: | ---: |
+| 1 | 0.322 | 0.956 |
+| 5 | 1.551 | 1.705 |
+| 10 | 4.130 | 4.744 |
+| 20 | 13.413 | 13.970 |
+| 50 | 70.300 | 71.575 |
+| 100 | 263.004 | 270.525 |
+
+These measurements include sequential evidence registration
+and repeated rebuild operations.
+
+They are not isolated per-turn strategy latency measurements.
+
+Item expansion median latency:
+
+| Species | Stage 0 ms | Stage 1 ms | Stage 2 ms |
+| --- | ---: | ---: | ---: |
+| Infernape | 0.389 | 1.110 | 9.569 |
+| Bronzong | 0.716 | 2.058 | 19.257 |
+| Garchomp | 0.336 | 0.918 | 9.492 |
+
+Candidate expansion observations:
+
+| Species | Base | Stage 0 | Stage 1 | Stage 2 |
+| --- | ---: | ---: | ---: | ---: |
+| Infernape | 13 | 117 | 312 | 2743 |
+| Bronzong | 26 | 234 | 572 | 5486 |
+| Garchomp | 13 | 117 | 286 | 2743 |
+| Zapdos | 13 | 117 | 286 | 2743 |
+| Suicune | 13 | 117 | 273 | 2743 |
+| Tyranitar | 13 | 117 | 338 | 2743 |
+| Heatran | 13 | 117 | 299 | 2743 |
+| Metagross | 13 | 117 | 286 | 2743 |
+
+All tested unknown-item stages retained unconfirmed coverage.
+
+Stage 2 includes items that are not necessarily competitive
+held-item choices.
+
+The largest observed new prior mass during stage transitions
+was approximately 57.52 percent.
+
+Real damage evaluation budget boundary:
+
+- 200 candidates.
+- 100 historical HP alternatives per candidate.
+- 20000 required evaluations.
+
+| Limit | Result | Evaluations | Elapsed ms |
+| --- | --- | ---: | ---: |
+| 19999 | Deferred | 0 | 35.568 |
+| 20000 | Applied | 20000 | 527.883 |
+| 20001 | Applied | 20000 | 473.358 |
+
+Budget deferral preserves the previous valid distribution.
+
+Performance measurements were recorded before the final
+prior-capture implementation.
+
+They are historical benchmark observations, not guaranteed
+production performance limits.
+
+### BI-006E-7E-6: Guarded strategy integration
+
+New module:
+
+- src/gen4_strategy_posterior_guard.js
+
+EnemyBelief captures priorBuilds before evidence replay.
+
+AdaptiveItemBelief preserves the formal replay prior when
+formal evaluation is available.
+
+Prior and posterior distributions are independent copies.
+
+Guard checks:
+
+- Evidence accounting.
+- Applied evidence count.
+- Candidate identity uniqueness and consistency.
+- Finite nonnegative probabilities.
+- Normalized probability distributions.
+- Unresolved contradictions.
+- Unsafe historical replay deferral reasons.
+- Historical replay budget.
+- Diagnostic-only candidate metadata.
+- Adaptive candidate coverage and budget metadata.
+- Actual probability distribution change.
+
+Probability comparison:
+
+- Total variation distance.
+- Numerical threshold: 1e-9.
+
+The guard does not independently establish historical provenance
+for every applied evidence record.
+
+Ordinary deferred evidence can coexist with applied evidence
+when the posterior remains valid and the guard permits it.
+
+StrategicAgentDolphin configuration:
+
+    new StrategicAgentDolphin(
+        side,
+        random,
+        {guardedPosterior: true}
+    )
+
+Default guardedPosterior: false.
+
+The option must be a boolean.
+
+Enabling guardedPosterior also enables historical observation
+tracking for its LiveEnemyInference instance.
+
+AdaptiveItemBelief is not automatically connected.
+
+resolveStrategyBuilds:
+
+- Preserves legacy selection when guarded mode is disabled.
+- Evaluates posterior against the captured prior.
+- Checks species, level, item, ability and observed moves.
+- Refreshes supported current battle state.
+- Selects and normalizes retained candidates.
+- Requires guarded posterior target coverage.
+- Falls back to existing prior estimation when rejected.
+
+Preserved strategy settings:
+
+- buildLimit: 5
+- targetCoverage: 0.95
+- buildRiskWeight: 0.25
+
+The legacy prior fallback is not guaranteed to reach the
+same 95 percent coverage target.
+
+lastPosteriorDecision records eligibility, rejection reasons,
+selected coverage and posterior-use status.
+
+The actual choose path was validated with synthetic posteriors.
+
+Attack and switch evaluation were verified.
+
+Changing posterior weights changed evaluation scores.
+
+A final action change was not required.
+
+Real historical damage inference was separately connected
+to guarded strategy candidate selection.
+
+A complete real live observation to final action-selection
+pipeline has not yet been validated.
+
+No improvement in battle win rate is claimed.
+
+### Validation record
+
+| Validation | Result |
+| --- | --- |
+| Historical audit | 17/17 PASS |
+| Historical replay probe | 10/10 PASS |
+| Historical continuity | 17/17 PASS |
+| Historical observation | 20/20 PASS |
+| Historical replay guard | 16/16 PASS |
+| Adaptive historical replay | 16/16 PASS |
+| Adaptive expansion audit | 36/36 PASS |
+| Adaptive prior transition audit | 35/35 PASS |
+| Adaptive stage transition | 16/16 PASS |
+| Adaptive candidate budget | 18/18 PASS |
+| Replay budget audit | 20/20 PASS |
+| Historical replay budget | 25/25 PASS |
+| Adaptive regression | 36/36 PASS |
+| Cross-feature audit | 18/18 PASS |
+| Multi-species audit | 8/8 PASS |
+| Live historical input | 24/24 PASS |
+| Live historical configuration | 20/20 PASS |
+| Live received damage | 22/22 PASS |
+| Live dealt damage | 32/32 PASS |
+| Permanent performance benchmark | 19/19 PASS |
+| Extended performance benchmark | 25/25 PASS |
+| Real budget boundary | 7/7 PASS |
+| Mixed and dealt replay | 10/10 PASS |
+| Strategy guard audit | 29/29 PASS |
+| Strategy prior capture | 19/19 PASS |
+| Nested real evidence validation | 4/4 PASS |
+| Guarded strategy selection | 28/28 PASS |
+| Actual choose path | 15/15 PASS |
+| Real inference integration | 17/17 PASS |
+| Integrated regression | 23/23 PASS |
+| Configuration safety | 8/8 PASS |
+| Final regression | 24/24 PASS |
+
+Counts refer to separate validation runs and must not be
+added together as unique test counts.
+
+Final regression includes 23 approved test files and the
+legacy live inference test with its log-writing block
+suppressed in memory.
+
+The complete repository test suite was not executed.
+
+### Regression expectation corrections
+
+tests/live_enemy_inference_test.js:
+
+- Corrected outdated acceptance expectations for unverified
+  observed move-order evidence.
+- Added deferred-order accounting.
+- The original failure was reproduced against the baseline.
+
+tests/enemy_build_selection_test.js:
+
+- Corrected outdated candidate-count expectations.
+- The original failure was reproduced against the baseline.
+- Production candidate-selection behavior was not changed
+  solely to satisfy the outdated test.
+
+tests/gen4_historical_damage_belief_test.js:
+
+- Added historical replay isolation tests.
+- Added direct inference comparison.
+- Added unconfirmed continuity and explicit historical item tests.
+
+### Remaining limitations and next development
+
+1. Historical live evidence qualification.
+
+   Establish reliable provenance for candidate coverage,
+   complete context and item/ability continuity.
+
+   Do not simply set confirmation flags to true.
+
+2. Historical observation completeness.
+
+   Review repeated moves in the same turn, ability restoration,
+   relevant volatile effects and incomplete event coverage.
+
+3. Adaptive strategy integration.
+
+   AdaptiveItemBelief is not automatically connected.
+   Diagnostic candidate sets must not become formal posteriors
+   without independently established coverage.
+
+4. Candidate identity and replay.
+
+   Candidate-set changes currently defer incompatible evidence.
+   Justified replay migration remains future work.
+
+5. Candidate merging.
+
+   Review IV-dependent mechanics, including Hidden Power
+   type and power, before extending candidate merging.
+
+6. Strategy coverage.
+
+   Evaluate rejection frequency under the five-candidate,
+   95 percent guarded posterior requirement.
+
+   Evaluate the quality of prior fallback.
+
+7. Performance and memory.
+
+   Prior capture introduces additional candidate copies.
+   Serialized size sampling was completed.
+
+   Exact byte counts were not supplied in the validation summary.
+
+   Peak heap allocation, garbage collection impact and
+   long-running memory retention remain unverified.
+
+   Realistic mixed-evidence scaling requires further validation.
+
+8. Battle quality.
+
+   Validate the complete qualified historical evidence to final
+   action-selection pipeline.
+
+   Conduct controlled battle simulations before claiming
+   improved battle performance.
+
+9. Dolphin integration.
+
+   No controller authorization is granted by BI-006E.
+
+   Do not resume the completed battle or retry controller input.
+
+### Safety status
+
+- execution_authorized: false
+- ready_for_execution: false
+- Default guarded mode: disabled.
+- Default historical tracking: disabled.
+- Adaptive automatic connection: none.
+- Hidden opponent information: not used.
+- Protected runtime database access: none during validation.
+- Dolphin execution: none.
+- Completed battle: not resumed.
+- Existing production inference route: preserved.
+
+### Resume instructions
+
+Current phase: BI-006E-8-B.
+
+Implementation and scoped final regression are complete.
+
+Next:
+
+- BI-006E-8-C: stage the explicit publication allowlist,
+  commit and push to develop.
+- BI-006E-8-D: verify local and remote commit identity.
+- Review unresolved limitations before defining BI-007.
+
+Do not restart completed BI-006E-7E implementation steps.
+
+The BI-007 implementation scope is not yet finalized.
+
+The baseline commit is not the final publication commit.
+
+Do not use git add . or git clean.
+
+Preserve unrelated untracked files.
+
+### Publication inventory
+
+Modified implementation files:
+
+- src/agents/strategic_agent_dolphin.js
+- src/enemy_belief.js
+- src/evidence_context.js
+- src/gen4_adaptive_item_belief.js
+- src/gen4_historical_damage_context.js
+- src/live_enemy_inference.js
+- tests/enemy_build_selection_test.js
+- tests/gen4_historical_damage_belief_test.js
+- tests/live_enemy_inference_test.js
+
+New implementation and test files:
+
+- src/gen4_live_historical_input.js
+- src/gen4_strategy_posterior_guard.js
+- tests/gen4_adaptive_candidate_budget_test.js
+- tests/gen4_adaptive_historical_replay_test.js
+- tests/gen4_adaptive_stage_transition_test.js
+- tests/gen4_guarded_strategy_selection_test.js
+- tests/gen4_historical_continuity_test.js
+- tests/gen4_historical_observation_test.js
+- tests/gen4_historical_performance_test.js
+- tests/gen4_historical_replay_budget_test.js
+- tests/gen4_historical_replay_guard_test.js
+- tests/gen4_live_historical_config_test.js
+- tests/gen4_live_historical_dealt_test.js
+- tests/gen4_live_historical_input_test.js
+- tests/gen4_live_historical_integration_test.js
+- tests/gen4_live_historical_received_test.js
+- tests/gen4_strategy_posterior_guard_test.js
+- tests/gen4_strategy_prior_test.js
+
+Updated documentation:
+
+- HANDOFF.md
+- PROJECT_STATUS.md
+- CHANGELOG.md
+- docs/BATTLE_INFORMATION_SPEC.md
+
+Total intended publication files: 31.
+
+Excluded unrelated untracked files: 16.
+
+Excluded files are under pokemon_knowledge/tools/.
+
+Only explicitly approved files may be staged.

@@ -843,3 +843,265 @@ console.log(
 );
 
 console.log('GEN4 HISTORICAL DAMAGE BELIEF: PASS');
+
+// BI-006E-7E-2-A: Historical preprocessing isolation
+(function historicalPreprocessingIsolation(){
+    const assert = require('node:assert/strict');
+
+    const {
+        EnemyBelief
+    } = require('../src/enemy_belief');
+
+    const {
+        createHistoricalSnapshot
+    } = require('../src/gen4_historical_damage_context');
+
+    const {
+        updateHistoricalDamage
+    } = require('../src/gen4_historical_damage_inference');
+
+    const {
+        predictObservedDamage
+    } = require('../src/gen4_observed_damage');
+
+    const {
+        Pokemon,
+        Generations
+    } = require('@smogon/calc');
+
+    const gen = Generations.get(4);
+
+    const own = {
+        species:'Snorlax',
+        level:50,
+        nature:'Hardy',
+        ability:'Immunity',
+        item:''
+    };
+
+    const config = {
+        species:'Infernape',
+        level:50,
+        nature:'Hardy',
+        ability:'Blaze',
+        item:'',
+        status:'',
+        boosts:{},
+        evs:{spa:252}
+    };
+
+    const maxHP = new Pokemon(
+        gen, config.species, config
+    ).maxHP();
+
+    const builds = [
+        {
+            candidateId:'normal',
+            probability:0.5,
+            maxHP,
+            config:{...config,curHP:maxHP}
+        },
+        {
+            candidateId:'orb',
+            probability:0.5,
+            maxHP,
+            config:{
+                ...config,
+                curHP:maxHP,
+                item:'Life Orb'
+            }
+        }
+    ];
+
+    const observed = {
+        species:'Infernape',
+        hp:100,
+        item:null,
+        ability:'Blaze',
+        status:'',
+        boosts:{},
+        moves:['Flamethrower']
+    };
+
+    const snapshot = createHistoricalSnapshot(
+        observed
+    );
+
+    const effects = {
+        embargo:false,
+        gastroacid:false
+    };
+
+    const fieldContext = {
+        weather:'',
+        reflect:false,
+        lightScreen:false,
+        gravity:false,
+        trickRoom:false
+    };
+
+    const prediction = predictObservedDamage({
+        attacker:builds[0].config,
+        defender:own,
+        move:'Flamethrower',
+        attackerEffects:effects,
+        defenderEffects:effects,
+        fieldContext,
+        critical:false,
+        completeContext:true
+    });
+
+    assert.equal(prediction.ready,true);
+
+    const options = {
+        mechanics:'gen4-historical',
+        direction:'received',
+        move:'Flamethrower',
+        enemyMove:'Flamethrower',
+        observedDamage:
+            prediction.prediction.rolls[0],
+        own,
+        snapshot,
+        itemContinuityConfirmed:true,
+        abilityContinuityConfirmed:false,
+        attackerEffects:effects,
+        defenderEffects:effects,
+        fieldContext,
+        critical:false,
+        completeContext:true,
+        candidateCoverageConfirmed:true
+    };
+
+    function fixture(patch={}){
+        const belief = new EnemyBelief({
+            buildEstimator:() =>
+                structuredClone(builds)
+        });
+
+        belief.update('enemy',{
+            ...observed,
+            ...patch
+        });
+
+        return belief;
+    }
+
+    function compare(actual,expected){
+        const probabilities = new Map(
+            actual.builds.map(b=>[
+                b.candidateId,
+                b.probability
+            ])
+        );
+
+        assert.equal(
+            probabilities.size,
+            expected.builds.length
+        );
+
+        for(const b of expected.builds){
+            assert.ok(
+                probabilities.has(b.candidateId)
+            );
+
+            assert.ok(
+                Math.abs(
+                    probabilities.get(b.candidateId) -
+                    b.probability
+                ) < 1e-10
+            );
+        }
+    }
+
+    const direct = updateHistoricalDamage({
+        ...options,
+        builds
+    });
+
+    assert.equal(direct.deferred,false);
+    assert.equal(direct.contradiction,false);
+
+    // Synthetic inconsistent observation:
+    // candidate identity must survive preprocessing.
+
+    const belief = fixture({item:''});
+
+    belief.addEvidence(
+        'enemy','damage',options,'isolation'
+    );
+
+    const result = belief.get('enemy');
+
+    assert.equal(result.deferredCount,0);
+    assert.equal(result.contradictions,0);
+
+    compare(result,direct);
+
+    assert.equal(
+        result.builds.find(
+            b=>b.candidateId==='orb'
+        ).config.item,
+        'Life Orb'
+    );
+
+    console.log(
+        'Historical preprocessing isolation: PASS'
+    );
+
+    // Unconfirmed continuity must still defer.
+
+    const unknown = fixture({item:''});
+
+    unknown.addEvidence(
+        'enemy',
+        'damage',
+        {
+            ...options,
+            itemContinuityConfirmed:false
+        },
+        'unknown-continuity'
+    );
+
+    const deferred = unknown.get('enemy');
+
+    assert.equal(deferred.deferredCount,1);
+    assert.equal(deferred.contradictions,0);
+
+    compare(deferred,{builds});
+
+    console.log(
+        'Historical continuity guard: PASS'
+    );
+
+    // Explicit historical item remains authoritative.
+
+    const explicit = fixture({item:'Life Orb'});
+
+    explicit.addEvidence(
+        'enemy',
+        'damage',
+        {
+            ...options,
+            snapshot:{
+                ...snapshot,
+                itemKnown:true,
+                item:''
+            },
+            itemContinuityConfirmed:false
+        },
+        'explicit-history'
+    );
+
+    const explicitResult = explicit.get('enemy');
+
+    assert.equal(explicitResult.deferredCount,0);
+    assert.equal(explicitResult.contradictions,0);
+
+    compare(explicitResult,{builds});
+
+    console.log(
+        'Explicit historical item: PASS'
+    );
+
+    console.log('BI-006E-7E-2-A REGRESSION: PASS');
+})();

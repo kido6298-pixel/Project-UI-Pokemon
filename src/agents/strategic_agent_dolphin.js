@@ -1,3 +1,12 @@
+
+const {
+    evaluateStrategyPosterior
+}=require('../gen4_strategy_posterior_guard');
+
+const {
+    isDeepStrictEqual
+}=require('node:util');
+
 const {
     hasAppliedEvidence
 }=require('../posterior_evidence_guard');
@@ -55,7 +64,11 @@ const dex = Dex.mod('gen4');
 const gen = Generations.get(4);
 
 class StrategicAgentDolphin extends StrategicAgentV03 {
-    constructor(side, random = Math.random) {
+    constructor(
+        side,
+        random = Math.random,
+        {guardedPosterior=false}={}
+    ) {
         super(side, random);
 
         this.searchDecisions = 0;
@@ -76,7 +89,17 @@ class StrategicAgentDolphin extends StrategicAgentV03 {
             speedEvictions: 0
         };
 
-        this.inference = new LiveEnemyInference(side);
+        if(typeof guardedPosterior!=='boolean'){
+            throw new Error('Invalid guardedPosterior');
+        }
+
+        this.guardedPosterior=guardedPosterior;
+
+        this.inference = new LiveEnemyInference(side,{
+            historicalTracking:guardedPosterior
+        });
+
+        this.lastPosteriorDecision=null;
 
         this.buildLimit = 5;
         this.targetCoverage = 0.95;
@@ -101,6 +124,131 @@ class StrategicAgentDolphin extends StrategicAgentV03 {
             this.lastInferenceError = error.message;
         }
     }
+
+
+    resolveStrategyBuilds(belief,currentObserved){
+
+        const select=builds=>selectPosteriorBuilds(
+            refreshPosteriorBuilds(
+                builds,currentObserved
+            ),
+            {
+                limit:this.buildLimit,
+                targetCoverage:this.targetCoverage
+            }
+        );
+
+        const fallback=()=>({
+            hasPosterior:false,
+            selection:select(
+                estimateEnemyBuilds(currentObserved)
+            )
+        });
+
+        if(!this.guardedPosterior){
+
+            const hasPosterior=
+                !!belief?.builds?.length &&
+                hasAppliedEvidence(belief);
+
+            return {
+                hasPosterior,
+                selection:select(
+                    hasPosterior
+                        ? belief.builds
+                        : estimateEnemyBuilds(currentObserved)
+                )
+            };
+        }
+
+        const decision=evaluateStrategyPosterior({
+            belief,
+            priorBuilds:belief?.priorBuilds
+        });
+
+        const reasons=[...decision.reasons];
+
+        const previous=belief?.observed;
+
+        if(previous){
+
+            for(const field of [
+                'species','level','item','ability'
+            ]){
+
+                if(
+                    (previous[field]??null)!==
+                    (currentObserved[field]??null)
+                ){
+                    reasons.push(
+                        'observation-mismatch:'+field
+                    );
+                }
+            }
+
+            const oldMoves=[
+                ...new Set(previous.moves||[])
+            ].sort();
+
+            const newMoves=[
+                ...new Set(currentObserved.moves||[])
+            ].sort();
+
+            if(!isDeepStrictEqual(oldMoves,newMoves)){
+                reasons.push('observation-mismatch:moves');
+            }
+
+        }else{
+
+            reasons.push('missing-belief-observation');
+        }
+
+        this.lastPosteriorDecision={
+            ...decision,
+            eligible:false,
+            reasons,
+            selectedCoverage:null,
+            posteriorUsed:false
+        };
+
+        if(reasons.length){
+            return fallback();
+        }
+
+        let selection;
+
+        try{
+
+            selection=select(belief.builds);
+
+        }catch(error){
+
+            reasons.push('posterior-selection-failed');
+
+            return fallback();
+        }
+
+        this.lastPosteriorDecision.selectedCoverage=
+            selection.coverage;
+
+        if(!selection.targetReached){
+
+            reasons.push(
+                'posterior-selection-coverage-insufficient'
+            );
+
+            return fallback();
+        }
+
+        this.lastPosteriorDecision.eligible=true;
+        this.lastPosteriorDecision.posteriorUsed=true;
+
+        return {
+            hasPosterior:true,
+            selection
+        };
+    }
+
 
     async choose(request) {
         try {
@@ -166,25 +314,12 @@ class StrategicAgentDolphin extends StrategicAgentV03 {
 
             const belief = this.inference.belief.get(key);
 
-            const hasPosterior =
-                !!belief?.builds?.length &&
-                hasAppliedEvidence(belief);
 
-            const sourceBuilds = hasPosterior
-                ? belief.builds
-                : estimateEnemyBuilds(currentObserved);
-
-            const refreshed = refreshPosteriorBuilds(
-                sourceBuilds,
-                currentObserved
-            );
-
-            const selection = selectPosteriorBuilds(
-                refreshed,
-                {
-                    limit: this.buildLimit,
-                    targetCoverage: this.targetCoverage
-                }
+            const {
+                hasPosterior,
+                selection
+            }=this.resolveStrategyBuilds(
+                belief,currentObserved
             );
 
             const builds = selection.builds;

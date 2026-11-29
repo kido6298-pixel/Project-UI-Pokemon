@@ -29,6 +29,7 @@ async function main() {
         damageAccepted: 0,
         dealtDamageAccepted: 0,
         orderAccepted: 0,
+        orderDeferred: 0,
         duplicates: 0,
         skipped: 0,
         contradictions: 0,
@@ -109,6 +110,7 @@ async function main() {
                 'Damage=' + stats.damageAccepted,
                 'Dealt=' + stats.dealtDamageAccepted,
                 'Order=' + stats.orderAccepted,
+                'OrderDeferred=' + stats.orderDeferred,
                 'Contradictions=' + stats.contradictions,
                 'Errors=' + stats.errors
             );
@@ -147,7 +149,19 @@ async function main() {
     assert.equal(stats.errors, 0);
     assert.equal(stats.limited, 0);
     assert.ok(stats.damageAccepted > 0);
-    assert.ok(stats.orderAccepted > 0);
+    // Default gen4-observed mechanics must defer
+    // unverified move-order evidence.
+    assert.equal(
+        stats.orderAccepted,
+        0,
+        'Unverified order evidence must not be accepted'
+    );
+
+    assert.ok(
+        Number.isSafeInteger(stats.orderDeferred) &&
+        stats.orderDeferred > 0,
+        'Observed order evidence must be deferred'
+    );
     assert.ok(Number.isFinite(stats.dealtDamageAccepted));
     assert.ok(stats.dealtDamageAccepted > 0);
 

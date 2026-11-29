@@ -1,15 +1,149 @@
 const { BattleState } = require('./battle_state');
 const { BattleEvidence } = require('./battle_evidence');
 const { buildOwnConfig } = require('./pokemon_config');
+const {
+    HistoricalStateTimeline
+} = require('./gen4_historical_damage_context');
 
 class EvidenceContext {
-    constructor(side) {
+    constructor(side, {historicalTracking=false}={}) {
+        if(typeof historicalTracking!=='boolean'){
+            throw new TypeError('Invalid historical tracking flag');
+        }
+
+        this.historicalTracking=historicalTracking;
+        this.observationSequence=0;
+        this.historicalTimelines=new Map();
+        this.historicalStatusKnown=new Set();
         this.side = side;
         this.state = new BattleState(side);
         this.observer = new BattleEvidence(side);
         this.contexts = new Map();
         this.events = [];
         this.missing = 0;
+    }
+
+    historicalKey(ident){
+        if(typeof ident!=='string'||
+           !/^p[12][a-z]?: /.test(ident)||
+           ident.slice(0,2)!==this.state.opponent){
+            return null;
+        }
+
+        return ident.replace(/^p[12][a-z]?: /,'');
+    }
+
+    recordHistoricalState(ident,source){
+        if(!this.historicalTracking){
+            return null;
+        }
+
+        const key=this.historicalKey(ident);
+
+        if(key===null){
+            return null;
+        }
+
+        const observed=
+            this.state.pokemon[this.state.opponent][key];
+
+        if(!observed){
+            return null;
+        }
+
+        let timeline=this.historicalTimelines.get(key);
+
+        if(!timeline){
+            timeline=new HistoricalStateTimeline();
+            this.historicalTimelines.set(key,timeline);
+        }
+
+        const state=structuredClone(observed);
+
+        // Distinguish unknown status from confirmed
+        // absence of status without changing BattleState.
+        if(state.status===null&&
+           this.historicalStatusKnown.has(key)){
+            state.status='';
+        }
+
+        return timeline.append({
+            sequence:++this.observationSequence,
+            turn:this.state.turn,
+            observed:state,
+            source
+        });
+    }
+
+    getHistoricalTimeline(ident){
+        const key=this.historicalKey(ident);
+
+        if(key===null){
+            return [];
+        }
+
+        const timeline=this.historicalTimelines.get(key);
+
+        return timeline
+            ? timeline.snapshot()
+            : [];
+    }
+
+    getHistoricalContinuity(ident,{
+        fromSequence,
+        toSequence
+    }={}){
+        const key=this.historicalKey(ident);
+        const timeline=this.historicalTimelines.get(key);
+
+        if(!timeline){
+            return null;
+        }
+
+        // Observation logging alone cannot prove
+        // complete mechanical transition coverage.
+        return timeline.resolveContinuity({
+            fromSequence,
+            toSequence,
+            itemCoverageConfirmed:false,
+            abilityCoverageConfirmed:false
+        });
+    }
+
+    observeHistoricalState(parts){
+        if(!this.historicalTracking){
+            return;
+        }
+
+        const event=parts[1];
+        const key=this.historicalKey(parts[2]);
+
+        if(key!==null){
+            const hpCondition=
+                ['switch','drag'].includes(event)
+                    ? parts[4]
+                    : ['-damage','-heal'].includes(event)
+                        ? parts[3]
+                        : null;
+
+            if(typeof hpCondition==='string'&&
+               /^\d+\/\d+(?:\s|$)/.test(hpCondition)){
+                this.historicalStatusKnown.add(key);
+            }
+
+            if(['-status','-curestatus'].includes(event)){
+                this.historicalStatusKnown.add(key);
+            }
+        }
+
+        for(const name of Object.keys(
+            this.state.pokemon[this.state.opponent]
+        )){
+            this.recordHistoricalState(
+                this.state.opponent+': '+name,
+                'post-event:'+String(event||'unknown')
+            );
+        }
     }
 
     updateRequest(request) {
@@ -96,7 +230,20 @@ class EvidenceContext {
 
         if(!ownObserved) return;
 
+        const historical=this.recordHistoricalState(
+            enemyIdent,
+            'pre-move'
+        );
+
         this.contexts.set(key, structuredClone({
+            ...(historical ? {
+                historical:{
+                    sequence:historical.sequence,
+                    snapshot:historical.snapshot,
+                    itemContinuityConfirmed:false,
+                    abilityContinuityConfirmed:false
+                }
+            } : {}),
             own,
             ownObserved,
             enemy,
@@ -121,6 +268,7 @@ class EvidenceContext {
 
         this.observer.observe(line);
         this.state.observe(line);
+        this.observeHistoricalState(parts);
 
         for (const event of this.observer.drain()) {
             const actor = ['damage', 'dealtDamage'].includes(event.type)

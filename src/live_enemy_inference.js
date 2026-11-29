@@ -1,25 +1,62 @@
 const { Dex } = require('pokemon-showdown');
 const { EnemyBelief } = require('./enemy_belief');
 const { EvidenceContext } = require('./evidence_context');
+const {
+    buildLiveHistoricalInput
+}=require('./gen4_live_historical_input');
 const { isSimpleAttack } = require('./move_candidates');
 
 const dex = Dex.mod('gen4');
 
 class LiveEnemyInference {
     constructor(side,{
-        orderMechanics='gen4-observed'
+        orderMechanics='gen4-observed',
+        historicalTracking=false,
+        maxHistoricalReplayEvaluations=20000
     }={}) {
         if(!['legacy','gen4-observed'].includes(orderMechanics)){
             throw new Error('Invalid live order mechanics');
         }
 
+        if(typeof historicalTracking!=='boolean'){
+            throw new Error(
+                'Invalid live historical tracking flag'
+            );
+        }
+
+        if(
+            !Number.isSafeInteger(
+                maxHistoricalReplayEvaluations
+            ) ||
+            maxHistoricalReplayEvaluations<1
+        ){
+            throw new Error(
+                'Invalid live historical replay budget'
+            );
+        }
+
+        this.historicalTracking=historicalTracking;
+        this.maxHistoricalReplayEvaluations=
+            maxHistoricalReplayEvaluations;
+
         this.orderMechanics=orderMechanics;
         this.side = side;
-        this.context = new EvidenceContext(side);
-        this.belief = new EnemyBelief();
+        this.context = new EvidenceContext(
+            side,
+            {historicalTracking}
+        );
+        this.belief = new EnemyBelief({
+            maxHistoricalReplayEvaluations
+        });
 
         this.stats = {
             damageAccepted: 0,
+            historicalDamageStored: 0,
+            historicalDamageDeferred: 0,
+            historicalDamageSkipped: 0,
+            historicalDealtDamageStored: 0,
+            historicalDealtDamageDeferred: 0,
+            historicalDealtDamageSkipped: 0,
             dealtDamageAccepted: 0,
             orderAccepted: 0,
             orderDeferred: 0,
@@ -105,6 +142,15 @@ class LiveEnemyInference {
         if (!move.exists) {
             this.stats.skipped++;
             return;
+        }
+
+        if(
+            event.type==='damage' &&
+            this.historicalTracking
+        ){
+            return this.processHistoricalReceivedDamage(
+                event,move
+            );
         }
 
         const observed = {
@@ -272,10 +318,148 @@ class LiveEnemyInference {
         );
     }
 
+    processHistoricalReceivedDamage(event,move){
+        return this.processHistoricalDamage(
+            event,move,'damage'
+        );
+    }
+
+    processHistoricalDealtDamage(event,move){
+        return this.processHistoricalDamage(
+            event,move,'dealtDamage'
+        );
+    }
+
+    processHistoricalDamage(event,move,type){
+
+        if(
+            !this.historicalTracking ||
+            !['damage','dealtDamage'].includes(type) ||
+            event.type!==type
+        ){
+            this.stats.skipped++;
+            return;
+        }
+
+        const received=type==='damage';
+
+        const prefix=received
+            ? 'historicalDamage'
+            : 'historicalDealtDamage';
+
+        const storedKey=prefix+'Stored';
+        const deferredKey=prefix+'Deferred';
+        const skippedKey=prefix+'Skipped';
+
+        if(!isSimpleAttack(move)){
+            this.stats.skipped++;
+            this.stats[skippedKey]++;
+            return;
+        }
+
+        const input=buildLiveHistoricalInput({
+            event
+        });
+
+        if(!input){
+            this.stats.skipped++;
+            this.stats[skippedKey]++;
+            return;
+        }
+
+        // This live route is diagnostic-only.
+        // Never promote incomplete observations.
+        if(
+            input.diagnosticOnly!==true ||
+            input.options.completeContext!==false ||
+            input.options.candidateCoverageConfirmed!==false ||
+            input.options.itemContinuityConfirmed!==false ||
+            input.options.abilityContinuityConfirmed!==false
+        ){
+            throw new Error(
+                'Unsafe historical damage input'
+            );
+        }
+
+        const context=event.context;
+        const key=context.enemyIdent;
+
+        const existing=this.belief.records.get(key);
+
+        if(existing?.evidence.some(
+            evidence=>
+                evidence.type===input.type &&
+                evidence.eventId===input.eventId
+        )){
+            this.stats.duplicates++;
+            return;
+        }
+
+        // Initialize only when necessary.
+        // Do not overwrite an existing current belief
+        // with a pre-move historical observation.
+        if(!existing){
+
+            this.belief.update(key,{
+                ...context.enemy,
+                item:context.enemy.item ?? null,
+                moves:[...new Set([
+                    ...(context.enemy.moves||[]),
+                    ...(received?[event.move]:[])
+                ])]
+            });
+        }
+
+        this.keys.add(key);
+
+        const before=this.belief.get(key);
+
+        const stored=this.belief.addEvidence(
+            key,
+            input.type,
+            input.options,
+            input.eventId
+        );
+
+        if(!stored){
+            this.stats.duplicates++;
+            return;
+        }
+
+        const after=this.belief.get(key);
+
+        const deferred=after.deferredDetails.some(
+            detail=>
+                detail.type===input.type &&
+                detail.eventId===input.eventId
+        );
+
+        if(!deferred){
+            throw new Error(
+                'Unverified historical damage was not deferred'
+            );
+        }
+
+        this.stats[storedKey]++;
+        this.stats[deferredKey]++;
+
+        this.stats.contradictions+=Math.max(
+            0,
+            after.contradictions-
+            before.contradictions
+        );
+    }
+
     processDealtDamage(event) {
         const context = event.context;
         const key = context.enemyIdent;
         const move = dex.moves.get(event.move);
+
+        if(this.historicalTracking){
+            return this.processHistoricalDealtDamage(
+                event,move
+            );
+        }
 
         if (
             !isSimpleAttack(move) ||

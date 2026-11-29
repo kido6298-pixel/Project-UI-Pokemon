@@ -283,6 +283,103 @@ class HistoricalStateTimeline {
             : null;
     }
 
+
+    // Observation continuity is not proof of mechanical
+    // continuity unless the caller confirms complete
+    // coverage of relevant state transitions.
+    resolveContinuity({
+        fromSequence,
+        toSequence,
+        itemCoverageConfirmed=false,
+        abilityCoverageConfirmed=false
+    }={}){
+        if(!Number.isSafeInteger(fromSequence)||
+           !Number.isSafeInteger(toSequence)||
+           fromSequence<1||
+           toSequence<fromSequence){
+            throw new RangeError(
+                'Invalid continuity interval'
+            );
+        }
+
+        if(typeof itemCoverageConfirmed!=='boolean'||
+           typeof abilityCoverageConfirmed!=='boolean'){
+            throw new TypeError(
+                'Invalid continuity coverage flag'
+            );
+        }
+
+        const from=this.entries.find(
+            e=>e.sequence===fromSequence
+        );
+
+        const to=this.entries.find(
+            e=>e.sequence===toSequence
+        );
+
+        const interval=this.entries.filter(
+            e=>e.sequence>fromSequence&&
+               e.sequence<=toSequence
+        );
+
+        function resolve(field,coverageConfirmed){
+            const reasons=[];
+
+            const changes=interval.flatMap(entry=>
+                entry.changes
+                    .filter(change=>change.field===field)
+                    .map(change=>({
+                        sequence:entry.sequence,
+                        ...structuredClone(change)
+                    }))
+            );
+
+            if(!from||!to){
+                reasons.push(
+                    'observation-endpoint-missing'
+                );
+            }
+
+            if(!coverageConfirmed){
+                reasons.push(
+                    'transition-coverage-unconfirmed'
+                );
+            }
+
+            if(changes.length){
+                reasons.push(
+                    'historical-state-transition'
+                );
+            }
+
+            return {
+                confirmed:reasons.length===0,
+                coverageConfirmed,
+                reasons,
+                changes
+            };
+        }
+
+        const item=resolve(
+            'item',
+            itemCoverageConfirmed
+        );
+
+        const ability=resolve(
+            'ability',
+            abilityCoverageConfirmed
+        );
+
+        return {
+            fromSequence,
+            toSequence,
+            itemContinuityConfirmed:item.confirmed,
+            abilityContinuityConfirmed:ability.confirmed,
+            item,
+            ability
+        };
+    }
+
     snapshot(){
         return structuredClone(this.entries);
     }

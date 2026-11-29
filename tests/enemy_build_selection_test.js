@@ -54,9 +54,108 @@ for (const observed of examples) {
         ) - 1
     ) < 1e-9);
 
+    // Candidate counts must follow the estimator and
+    // preserve every original candidate during merging.
+    assert.equal(
+        result.originalCount,
+        original.length
+    );
+
+    assert.equal(
+        result.mergedCount,
+        merged.length
+    );
+
+    assert.ok(
+        merged.length <= original.length
+    );
+
+    assert.equal(
+        merged.reduce(
+            (sum,b)=>sum+b.names.length,0
+        ),
+        original.length
+    );
+
+    assert.equal(
+        result.selectedCount,
+        Math.min(5,merged.length)
+    );
+
+    assert.ok(Math.abs(
+        result.builds.reduce(
+            (sum,b)=>sum+b.originalProbability,0
+        )-result.coverage
+    )<1e-9);
+
+    if (observed.item) {
+        assert.ok(
+            [...original,...merged,...result.builds]
+                .every(
+                    b=>b.config.item===observed.item
+                )
+        );
+    }
+
     if (observed.species === 'Metagross') {
-        assert.equal(result.originalCount, 9);
-        assert.equal(result.mergedCount, 7);
+
+        // Current expanded template universe.
+        // Preserve both count and merge semantics.
+        assert.equal(original.length,13);
+        assert.equal(merged.length,11);
+
+        const expectedPairs=[
+            ['Fast Physical','Scarf Physical'],
+            ['Fast Special','Scarf Special']
+        ];
+
+        for(const pair of expectedPairs){
+
+            const group=merged.find(
+                b=>pair.every(
+                    name=>b.names.includes(name)
+                )
+            );
+
+            assert.ok(
+                group,
+                'Missing merged pair: '+pair.join(' + ')
+            );
+
+            assert.equal(group.names.length,2);
+
+            const expectedProbability=
+                original.filter(
+                    b=>pair.includes(b.name)
+                ).reduce(
+                    (sum,b)=>sum+b.probability,0
+                );
+
+            assert.ok(
+                Math.abs(
+                    group.probability-
+                    expectedProbability
+                )<1e-9
+            );
+        }
+
+        const all=selectEnemyBuilds(
+            observed,merged.length
+        );
+
+        assert.equal(
+            all.selectedCount,
+            merged.length
+        );
+
+        assert.ok(
+            Math.abs(all.coverage-1)<1e-9
+        );
+
+        assert.deepEqual(
+            result,
+            selectEnemyBuilds(observed,5)
+        );
     }
 
     if (!observed.item) {

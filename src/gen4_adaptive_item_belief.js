@@ -5,13 +5,83 @@ const {estimateEnemyBuilds}=require('./enemy_builds');
 const {getCandidateId}=require('./enemy_candidate_identity');
 const {expandItemBuilds}=require('./gen4_item_build_expansion');
 
+function isHistoricalDamage(evidence){
+    return ['damage','dealtDamage'].includes(
+        evidence.type
+    ) &&
+    evidence.options.mechanics==='gen4-historical';
+}
+
+function isObservedDamage(evidence){
+    return evidence.type==='damage' &&
+        evidence.options.mechanics==='gen4-observed';
+}
+
+function isSupportedFormalEvidence(evidence){
+    return isObservedDamage(evidence) ||
+        isHistoricalDamage(evidence);
+}
+
+function describeCandidateTransition(
+    previousBuilds,
+    nextBuilds
+){
+    const previousIds=new Set(
+        previousBuilds.map(b=>b.candidateId)
+    );
+
+    const nextIds=new Set(
+        nextBuilds.map(b=>b.candidateId)
+    );
+
+    const retained=nextBuilds.filter(
+        b=>previousIds.has(b.candidateId)
+    );
+
+    const added=nextBuilds.filter(
+        b=>!previousIds.has(b.candidateId)
+    );
+
+    const removed=previousBuilds.filter(
+        b=>!nextIds.has(b.candidateId)
+    );
+
+    const retainedPriorMass=retained.reduce(
+        (sum,b)=>sum+b.probability,0
+    );
+
+    const addedPriorMass=added.reduce(
+        (sum,b)=>sum+b.probability,0
+    );
+
+    return {
+        initialized:previousIds.size>0,
+        previousCount:previousIds.size,
+        nextCount:nextIds.size,
+        retainedCount:retained.length,
+        addedCount:added.length,
+        removedCount:removed.length,
+        changed:previousIds.size>0 &&
+            (added.length>0 || removed.length>0),
+        retainedPriorMass,
+        addedPriorMass,
+        priorRebuilt:true,
+        posteriorTransferred:false,
+        coveragePromoted:false
+    };
+}
+
 class AdaptiveItemBelief extends EnemyBelief {
     constructor({
         buildEstimator=estimateEnemyBuilds,
         maxCandidates=20000,
-        maxStage=2
+        maxStage=2,
+        maxHistoricalReplayEvaluations=20000
     }={}){
-        super({buildEstimator});
+        super({
+            buildEstimator,
+            maxHistoricalReplayEvaluations
+        });
 
         if(!Number.isSafeInteger(maxCandidates) ||
            maxCandidates<1){
@@ -27,6 +97,13 @@ class AdaptiveItemBelief extends EnemyBelief {
     }
 
     rebuild(record){
+        const previousBuilds=structuredClone(
+            record.builds||[]
+        );
+
+        const previousStage=
+            record.itemExplorationStage??null;
+
         const base=this.buildEstimator(
             structuredClone(record.observed)
         ).map(b=>({
@@ -62,7 +139,10 @@ class AdaptiveItemBelief extends EnemyBelief {
 
         const attempts=[];
         let selected=null;
-        let budgetExceeded=false;
+        const baseBudgetExceeded=
+            base.length>this.maxCandidates;
+
+        let budgetExceeded=baseBudgetExceeded;
         let unresolved=false;
         let diagnosticContradictions=0;
 
@@ -74,7 +154,9 @@ class AdaptiveItemBelief extends EnemyBelief {
             ? 0
             : this.maxStage;
 
-        for(let stage=start;stage<=end;stage++){
+        for(let stage=start;
+            !baseBudgetExceeded&&stage<=end;
+            stage++){
             const expansion=expandItemBuilds({
                 builds:base,
                 observed:record.observed,
@@ -145,8 +227,16 @@ class AdaptiveItemBelief extends EnemyBelief {
         const itemCoverageConfirmed=
             selected?.itemCoverageConfirmed===true;
 
+        const candidateTransition=
+            describeCandidateTransition(
+                previousBuilds,
+                builds
+            );
+
         const formal=new EnemyBelief({
-            buildEstimator:()=>structuredClone(builds)
+            buildEstimator:()=>structuredClone(builds),
+            maxHistoricalReplayEvaluations:
+                this.maxHistoricalReplayEvaluations
         });
 
         const replay=structuredClone(record);
@@ -154,10 +244,10 @@ class AdaptiveItemBelief extends EnemyBelief {
         replay.evidence=evidence.map(e=>{
             const copy=structuredClone(e);
 
-            // Only the new observed-damage route is
-            // supported by this experimental adapter.
-            if(copy.type!=='damage' ||
-               copy.options.mechanics!=='gen4-observed'){
+            // Historical evidence is supported only
+            // in formal replay. Diagnostic expansion must
+            // not override historical candidate coverage.
+            if(!isSupportedFormalEvidence(copy)){
                 return copy;
             }
 
@@ -175,8 +265,7 @@ class AdaptiveItemBelief extends EnemyBelief {
         formal.evaluateEvidence=(e,builds)=>{
             let reason=null;
 
-            if(e.type!=='damage' ||
-               e.options.mechanics!=='gen4-observed'){
+            if(!isSupportedFormalEvidence(e)){
                 reason='unsupported-adaptive-evidence';
             }else if(unsafe){
                 reason='historical-state-transition-unresolved';
@@ -197,8 +286,44 @@ class AdaptiveItemBelief extends EnemyBelief {
             return originalEvaluate(e,builds);
         };
 
-        formal.rebuild(replay);
+        const formalEvaluationBlocked=
+            budgetExceeded ||
+            builds.length>this.maxCandidates;
 
+        if(formalEvaluationBlocked){
+            // Preserve the unresolved diagnostic candidates.
+            // Do not run formal inference over an incomplete
+            // or oversized candidate universe.
+            replay.builds=structuredClone(builds);
+            replay.contradictions=0;
+
+            replay.historicalReplayBudget={
+                limit:this.maxHistoricalReplayEvaluations,
+                used:0,
+                remaining:this.maxHistoricalReplayEvaluations,
+                deferredCount:0
+            };
+            replay.contradictionDetails=[];
+
+            replay.deferredDetails=evidence.map(e=>({
+                type:e.type,
+                eventId:e.eventId,
+                reason:'item-candidate-limit',
+                unresolvedCount:builds.length
+            }));
+        }else{
+            formal.rebuild(replay);
+        }
+
+        record.historicalReplayBudget=
+            structuredClone(
+                replay.historicalReplayBudget
+            );
+
+        record.priorBuilds=
+            formalEvaluationBlocked
+                ? null
+                : structuredClone(replay.priorBuilds);
         record.builds=replay.builds;
         record.contradictions=replay.contradictions;
         record.contradictionDetails=replay.contradictionDetails;
@@ -210,15 +335,33 @@ class AdaptiveItemBelief extends EnemyBelief {
         record.itemExploration={
             stage:record.itemExplorationStage,
             attempts,
+            candidateTransition:{
+                ...candidateTransition,
+                previousStage,
+                nextStage:record.itemExplorationStage
+            },
             budgetExceeded,
+            baseBudgetExceeded,
+            formalEvaluationBlocked,
+            formalCandidateCount:
+                formalEvaluationBlocked
+                    ? 0
+                    : builds.length,
+            fallbackCandidateCount:
+                formalEvaluationBlocked
+                    ? builds.length
+                    : 0,
             historyUnsafe:unsafe,
             unresolved,
             diagnosticContradictions,
+            historicalEvidenceCount:
+                evidence.filter(isHistoricalDamage).length,
+            historicalDiagnosticEnabled:false,
             itemCoverageConfirmed,
             candidateCount:record.builds.length,
             maxCandidates:this.maxCandidates,
             diagnosticOnly:!itemCoverageConfirmed ||
-                unsafe || budgetExceeded
+                unsafe || formalEvaluationBlocked
         };
     }
 
