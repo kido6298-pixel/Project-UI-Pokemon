@@ -79,6 +79,36 @@ class EnemyBelief {
     evaluateEvidence(evidence, builds) {
         const options = evidence.options;
 
+        if(options.mechanics === 'gen4-historical' &&
+           ['damage','dealtDamage'].includes(evidence.type)){
+            const {
+                updateHistoricalDamage
+            }=require('./gen4_historical_damage_inference');
+
+            return updateHistoricalDamage({
+                ...options,
+                builds,
+                direction:evidence.type==='damage'
+                    ? 'received'
+                    : 'dealt',
+                move:evidence.type==='damage'
+                    ? options.enemyMove
+                    : options.ownMove
+            });
+        }
+
+        if(evidence.type === 'damage' &&
+           options.mechanics === 'gen4-observed'){
+            const {
+                updateBuildsFromObservedDamage
+            }=require('./gen4_observed_damage_inference');
+
+            return updateBuildsFromObservedDamage({
+                ...options,
+                builds
+            });
+        }
+
         const validatedHiddenPower =
             evidence.type === 'damage' &&
             options.resolveHiddenPower === true &&

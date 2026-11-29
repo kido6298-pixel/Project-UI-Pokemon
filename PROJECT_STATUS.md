@@ -1000,3 +1000,286 @@ Subsequent phases:
 Do not resume the previously completed Dolphin battle.
 Do not modify the existing action ledger or production battle
 information database during inference development.
+
+
+---
+
+## BI-006E Interim Checkpoint - Through E-7D-5
+
+### Checkpoint status
+
+- BI-006E-1 through E-7D-5 implemented.
+- BI-006E-SAVE-1 validation completed.
+- This is an interim checkpoint, not final BI-006E completion.
+- Next development step: BI-006E-7E.
+- Existing live damage inference remains on its previous route.
+- No Dolphin execution or autonomous battle operation was enabled.
+
+### Damage calculation foundation
+
+- Gen IV damage mechanics investigated using existing calculation
+  libraries and controlled reference fixtures.
+- Ability and held-item effects investigated.
+- Canonical ability and item names preserved for calculation.
+- Embargo and Gastro Acid handled through explicit effect context.
+- Unknown suppression state causes conservative deferral.
+- Weather, Reflect, Light Screen, Gravity and Trick Room
+  represented through explicit field context.
+- Unsupported or incomplete calculation contexts are deferred.
+- Damage distributions preserve repeated damage-roll frequencies.
+- Single-hit, fixed-damage and immunity distribution modes supported.
+- Multi-hit and unsupported mechanics remain outside current scope.
+
+### New modules
+
+- src/gen4_damage_effect_context.js
+  - resolveDamageEffectContext
+  - Explicit ability and item suppression handling.
+
+- src/gen4_damage_field_context.js
+  - resolveDamageFieldContext
+  - Explicit weather and field state validation.
+
+- src/gen4_damage_distribution.js
+  - buildDamageDistribution
+  - getDamageLikelihood
+  - Damage-roll frequency and likelihood calculation.
+
+- src/gen4_enemy_item_candidates.js
+  - Staged held-item candidate generation.
+  - Stage 0: common and role-relevant candidates.
+  - Stage 1: broader species and move-related candidates.
+  - Stage 2: Gen IV Dex item candidates and empty item.
+  - Known empty item is distinct from unknown item.
+  - Candidate priors are heuristic.
+
+- src/gen4_item_build_expansion.js
+  - expandItemBuilds
+  - Joint build and item candidate expansion.
+  - Base probability mass preserved.
+  - Candidate budget enforced without silent truncation.
+
+- src/gen4_observed_damage.js
+  - predictObservedDamage
+  - Explicit critical-hit and effect context.
+  - Restricted supported move scope.
+
+- src/gen4_observed_damage_inference.js
+  - updateBuildsFromObservedDamage
+  - Exact received-damage likelihood.
+  - Candidate coverage and context guards.
+  - Contradictions preserve the prior.
+
+- src/gen4_adaptive_item_belief.js
+  - AdaptiveItemBelief
+  - Diagnostic exploration separated from formal posterior.
+  - Stage 0 to Stage 2 expansion.
+  - Default candidate budget: 20000.
+  - Historical item and ability transition guard.
+  - Unknown item coverage does not authorize formal updating.
+  - Diagnostic success does not establish candidate completeness.
+
+- src/gen4_historical_damage_context.js
+  - resolveHistoricalHP
+  - createHistoricalSnapshot
+  - resolveHistoricalDamageContext
+  - HistoricalStateTimeline
+  - Integer displayed HP, exact HP and explicit HP ranges.
+  - Historical item, ability, status and boosts restoration.
+  - Unknown historical item and ability require explicit continuity.
+  - Timeline distinguishes reveal, unknown and observed change.
+  - Snapshots are copied to prevent caller-side mutation.
+
+- src/gen4_historical_damage_inference.js
+  - updateHistoricalDamage
+  - Received and dealt damage inference.
+  - Marginalization over possible historical HP values.
+  - Received damage matched against damage distributions.
+  - Dealt damage matched against displayed HP transitions.
+  - Default evaluation budget: 20000 calculations.
+  - Unknown context and exceeded budget defer the update.
+  - Contradictions preserve prior probabilities.
+  - Zero reliability is deferred before contradiction evaluation.
+
+### EnemyBelief integration
+
+- src/enemy_belief.js updated.
+- Existing legacy inference routes preserved.
+- mechanics=gen4-observed:
+  - Explicit observed received-damage inference.
+- mechanics=gen4-historical:
+  - damage: historical received-damage inference.
+  - dealtDamage: historical dealt-damage inference.
+- Existing evidence replay and transaction mechanisms reused.
+- Duplicate evidence identity handling preserved.
+- Historical snapshots supplied through evidence options.
+- Current live damage route not switched to these new modes.
+- AdaptiveItemBelief remains a separate experimental adapter.
+
+### Confirmed validation results
+
+- Adaptive item belief: 22 scenarios passed.
+- Adaptive expansion verification:
+  - 7 diagnostic contradictions resolved by Stage 1.
+  - 0 Stage 2 resolutions demonstrated.
+  - Diagnostic results did not authorize formal posterior updates.
+- Historical damage context: 30 scenarios passed.
+- Displayed HP reconstruction: 72114 comparisons passed.
+- Historical damage inference: 24 scenarios passed.
+- Historical belief integration: 15 scenarios passed.
+- Integration test also reran the 24 inference scenarios.
+- Final checkpoint syntax validation: 11 source files passed.
+- Final checkpoint regression: 32 of 32 scripts passed.
+- Regression elapsed time: 9.2782481 seconds.
+- Git diff validation passed.
+- Six protected database and sidecar paths unchanged
+  during the checkpoint regression.
+
+### Protected runtime paths
+
+- data/dolphin/live/action_ledger.db
+- data/dolphin/live/action_ledger.db-wal
+- data/dolphin/live/action_ledger.db-shm
+- data/battle_information/battle_information.db
+- data/battle_information/battle_information.db-wal
+- data/battle_information/battle_information.db-shm
+
+### Known limitations and unresolved risks
+
+1. Candidate coverage is not exhaustive.
+   Stage 2 item coverage does not establish complete nature,
+   IV, EV, ability or legal-build coverage.
+
+2. Item and ability priors remain heuristic.
+   Posterior probabilities are not empirically calibrated.
+
+3. Historical continuity is not automatically established.
+   A later item reveal does not prove earlier possession.
+   A later ability reveal does not prove earlier ability state.
+
+4. HistoricalStateTimeline is not yet automatically connected
+   to live battle events or evidence capture.
+
+5. Historical damage inference and adaptive item exploration
+   are not yet integrated into one production inference route.
+
+6. Existing EnemyBelief historical preprocessing may replace
+   unknown historical item or ability with candidate state.
+   Audit this interaction before enabling the historical route
+   in live inference.
+
+7. Historical HP alternatives currently use uniform weights.
+   Sequential HP posterior tracking is not implemented.
+
+8. Displayed HP reconstruction follows the existing Showdown
+   display model. Dolphin gauge uncertainty requires its own
+   explicit observation model.
+
+9. Dealt damage inference currently accepts non-KO integer
+   percentage transitions only. Exact and range-based dealt
+   damage transitions remain unsupported.
+
+10. HP-incompatible candidates currently cause conservative
+    deferral rather than automatic candidate elimination.
+
+11. Critical-hit uncertainty, multi-hit moves, residual damage,
+    unsupported variable-power moves and incomplete mechanics
+    contexts require further handling.
+
+12. Ability activation state and item suppression semantics
+    require additional verification for broader mechanics.
+
+13. Candidate and evaluation budgets are count limits,
+    not wall-clock latency guarantees.
+
+14. Replay cost grows with evidence count.
+    End-to-end latency and cumulative replay budgets have
+    not yet been validated.
+
+15. Repeated or correlated damage evidence may overstate
+    posterior confidence. Event identity alone is not a
+    complete statistical independence guarantee.
+
+16. Regression success does not establish full Gen IV
+    mechanics equivalence, strategic quality or Dolphin
+    execution correctness.
+
+17. Applied evidence count does not necessarily establish
+    that evidence was informative.
+
+18. Existing baseline failures outside the scoped regression
+    remain deferred to the broader BI-010 audit.
+
+### Next development step: BI-006E-7E
+
+Begin with read-only inspection of:
+
+- src/enemy_belief.js
+- src/gen4_adaptive_item_belief.js
+- src/gen4_historical_damage_context.js
+- src/gen4_historical_damage_inference.js
+- src/evidence_context.js
+- src/battle_state.js
+- src/battle_evidence.js
+- src/live_enemy_inference.js
+- src/agents/strategic_agent_dolphin.js
+- Relevant posterior selection and refresh modules.
+
+Recommended implementation sequence:
+
+E-7E-1:
+- Audit current candidate state versus historical state.
+- Verify evidence snapshots cannot be silently overwritten.
+- Review item and ability continuity provenance.
+- Verify candidate identity and posterior replay semantics.
+
+E-7E-2:
+- Connect historical snapshot construction to evidence capture.
+- Preserve unknown fields explicitly.
+- Distinguish observation from inferred continuity.
+- Do not automatically confirm candidate coverage.
+
+E-7E-3:
+- Integrate adaptive item diagnostics with historical inference.
+- Rebuild from the original prior when candidate space changes.
+- Do not splice new candidates into an existing posterior.
+- Keep unsupported evidence deferred.
+
+E-7E-4:
+- Add opt-in live inference routing.
+- Keep the existing production route until validation succeeds.
+- Verify deferred and contradictory evidence cannot influence
+  AI posterior selection incorrectly.
+
+E-7E-5:
+- Benchmark realistic build counts and historical replay.
+- Measure Stage 0, Stage 1 and Stage 2.
+- Measure one, five, ten and twenty evidence records.
+- Record median, tail latency and evaluation counts.
+- Check budget behavior and deterministic replay.
+
+E-7E-6:
+- Validate AI input and posterior selection.
+- Run scoped integration and regression tests.
+- Do not enable Dolphin input execution.
+
+E-8:
+- Final BI-006E audit.
+- Update documentation and save to GitHub.
+- Record remaining limitations before advancing to BI-007.
+
+### Development safety rules
+
+- Repository: kido6298-pixel/Project-UI-Pokemon
+- Branch: develop
+- Do not modify Project U.I. main application.
+- Do not use hidden opponent information.
+- Do not modify protected runtime databases.
+- Do not resume the completed Dolphin battle.
+- Do not submit or retry controller input.
+- Do not use git add . or git clean.
+- Stage only explicitly approved files.
+- Preserve unrelated untracked files.
+- Keep execution_authorized and ready_for_execution false.
+- Combine PowerShell operations where practical.
+- Check command exit codes before reporting PASS.
