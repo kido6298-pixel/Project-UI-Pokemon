@@ -344,6 +344,53 @@ def reduce_event(state, event):
                 .get("value") == event.target_id
             )
 
+    elif kind == EventType.ACTIVE_POKEMON_OBSERVED:
+        target = data["pokemon"][event.target_id]
+        side = target["side"]
+
+        fainted = target["fainted"]
+
+        require(
+            fainted is None or fainted["value"] is not True,
+            "Fainted Pokemon cannot be observed as active"
+        )
+
+        current = data["active"].get(side)
+
+        previous_id = (
+            current["value"]
+            if current is not None
+            else None
+        )
+
+        if previous_id != event.target_id:
+            affected = [target]
+
+            if previous_id is not None:
+                affected.append(
+                    data["pokemon"][previous_id]
+                )
+
+            for member in affected:
+                member["hp_fresh"] = False
+                member["status_fresh"] = False
+
+                for move in member["pp_fresh"]:
+                    member["pp_fresh"][move] = False
+
+        data["active"][side] = fact(
+            event, event.target_id
+        )
+
+        data["field_history"].append(
+            fact(event, {
+                "type": "ACTIVE_POKEMON_OBSERVED",
+                "previous_id": previous_id,
+                "target_id": event.target_id,
+                "change_reason": None,
+            })
+        )
+
     elif kind == EventType.ENTER_FIELD:
         require(
             event.provenance.certainty

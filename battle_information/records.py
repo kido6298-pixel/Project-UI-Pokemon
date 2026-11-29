@@ -112,7 +112,7 @@ class EvidenceRecord:
     evidence_id: str
     battle_id: str
     source: Source
-    captured_at: str
+    captured_at: str | None
     kind: str
     relative_path: str | None = None
     sha256: str | None = None
@@ -130,7 +130,8 @@ class EvidenceRecord:
             isinstance(self.source, Source),
             "Invalid evidence source"
         )
-        validate_timestamp(self.captured_at)
+        if self.captured_at is not None:
+            validate_timestamp(self.captured_at)
 
         require(
             (self.relative_path is None)
@@ -186,7 +187,7 @@ class EvidenceRecord:
 class ObservationRecord:
     observation_id: str
     battle_id: str
-    observed_at: str
+    observed_at: str | None
     provenance: Provenance
     kind: str
     payload: Mapping = field(default_factory=dict)
@@ -200,7 +201,8 @@ class ObservationRecord:
         ):
             require(valid_id(value), "Invalid observation field")
 
-        validate_timestamp(self.observed_at)
+        if self.observed_at is not None:
+            validate_timestamp(self.observed_at)
 
         require(
             isinstance(self.provenance, Provenance),

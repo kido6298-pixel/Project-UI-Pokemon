@@ -670,3 +670,134 @@ Next: BI-005 completed battle import.
 
 Git publication must be confirmed separately by the
 commit and remote synchronization output.
+
+## BI-005 Historical Battle Import
+
+### Implementation
+
+- Imported the completed offline Dolphin battle.
+- Battle outcome: LOSS, verified.
+- One battle, 62 events, 31 observations, 5 evidence records.
+- Nine historical actions retained.
+- Seventeen unique session history entries retained.
+- Three cumulative session snapshots retained.
+- Seven actions linked by decision ID.
+- Operations 5 and 9 have no direct session history link.
+- Final action was submitted but Crunch was not executed.
+- Final PP consumption remains unknown.
+- Three PP transitions explicitly verified.
+- One additional PP transition recorded but not explicitly verified.
+- Two own-side switches verified.
+- Historical actions do not fabricate missing lifecycle events.
+
+### Observed battle facts
+
+- Own Garchomp: 0/184 HP, fainted.
+- Own Bronzong: 0/174 HP, fainted.
+- Own Tyranitar: 0/207 HP, fainted.
+- Enemy Garchomp: last observed HP range 0-15%.
+- Enemy Tyranitar: last observed HP range 0-15%.
+- Enemy Bronzong: last observed HP 31.72%, burn.
+- Enemy Bronzong item: Quick Claw, user confirmed.
+- Enemy Bronzong move: Gyro Ball, manually verified.
+- Enemy abilities and exact HP remain unknown.
+- Enemy fainting is not inferred from disappearance.
+- Quick Claw activation is not normal speed evidence.
+- HP differences are not automatically direct damage.
+- Last observed PP is not necessarily current PP.
+
+### Storage and compatibility
+
+- ACTIVE_POKEMON_OBSERVED represents observed active identity,
+  without inventing a switch or faint event.
+- Active identity changes invalidate stale observations.
+- Unknown event, observation and evidence timestamps use None
+  in Python, null in JSON and empty strings in SQLite columns.
+- No fabricated timestamps are used.
+- Battle record creation metadata uses the completed record time.
+- Event sequence is independent of timestamps and turn numbers.
+- Database table definitions remain unchanged.
+- Database, schema and export versions remain 1 for this
+  pre-production development stage.
+- Older readers may reject new events or null timestamps.
+- Backward compatibility with older readers is not guaranteed.
+- Existing known-timestamp records remain supported.
+- Version negotiation and migration policy must be finalized
+  before production deployment.
+
+### Validation
+
+- Real battle saved and restored using temporary SQLite.
+- Checkpoints at sequences 1, 31 and 62 verified.
+- Duplicate imports do not change the database.
+- Python and Node diagnostic exports matched.
+- SQLite integrity and foreign key checks passed.
+- Original action ledger and historical sources preserved.
+- Production database not created.
+- No emulator operations performed.
+
+### Limitations
+
+- Importer currently targets the recorded completed battle.
+- General-purpose multi-battle import is not implemented.
+- Raw historical observations are diagnostic, not AI-safe inputs.
+- No inference or execution authorization is granted.
+- Local real-battle regression tests require original fixtures.
+- Missing local fixtures cause those tests to be skipped.
+- Source files and frame evidence are not bundled into Git.
+- Independent cartridge/PBR mechanics validation remains pending.
+
+## BI-006 Opponent Inference Requirements
+
+### Objective
+
+Reuse the existing Bayesian opponent inference engine.
+Integrate typed battle observations without exposing hidden
+opponent information or treating uncertainty as confirmed fact.
+
+### Candidate priors
+
+- IV 31 is the baseline candidate for competitive builds.
+- IV 30 and other near-perfect IVs must remain candidates.
+- Lower IVs must not be excluded without valid evidence.
+- Hidden Power may require deliberate IV adjustments.
+- Gen4 Hidden Power type and power constraints must be evaluated
+  jointly across all six IVs.
+- Minimum Speed IVs, including 0 and 1, may be intentional.
+- Low Speed can support Trick Room, Gyro Ball, Payback,
+  slow pivoting and weather activation strategies.
+- Low Attack IVs may be intentional for special attackers.
+- Candidate priors must depend on species, role and moves.
+- Do not assign arbitrary calibrated probabilities without data.
+- Observations must be able to override initial priors.
+
+### Evidence and Bayesian updates
+
+- Infer ability, item, nature, IVs, EVs and stats jointly.
+- Damage likelihood must consider random rolls, critical hits,
+  abilities, items, weather, status, boosts and field effects.
+- Preserve HP percentage precision and HP intervals.
+- Separate direct damage from residual damage and recovery.
+- PP consumption does not prove hit or move effect.
+- Action order must consider priority, Trick Room,
+  Quick Claw and other order-changing mechanics.
+- Quick Claw activation must not constrain ordinary Speed order.
+- Unknown observations must not become hard exclusions.
+- Avoid double-counting repeated or overlapping observations.
+- Preserve evidence identity and historical battle context.
+- Contradictory evidence must remain diagnosable.
+- Posterior confidence must not be presented as verified fact.
+
+### Development sequence
+
+- BI-006A: Audit existing inference engine and interfaces.
+- BI-006B: Candidate priors and competitive IV assumptions.
+- BI-006C: Hidden Power candidate constraints.
+- BI-006D: Slow-build and Speed-order candidate handling.
+- BI-006E: Damage-based ability and item inference.
+- BI-006F: Action-order evidence and exception handling.
+- BI-006G: Multi-observation Bayesian updates.
+- BI-006H: Accuracy, performance and contradiction tests.
+- BI-006V: Independent Gen4 mechanics verification.
+
+No live execution integration is authorized by BI-006.

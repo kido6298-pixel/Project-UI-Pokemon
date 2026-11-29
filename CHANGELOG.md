@@ -546,3 +546,14 @@ No production battle information database created.
 No emulator input or AI decision integration.
 
 Next development stage: BI-005.
+
+## BI-005 Historical Battle Import
+
+- Added observed active Pokemon identity events.
+- Added unknown timestamp support.
+- Added historical action conversion and evidence enrichment.
+- Added completed Dolphin battle importer.
+- Verified real battle persistence and duplicate prevention.
+- Added historical importer regression tests.
+- Preserved original sources and execution safety boundaries.
+- Prepared BI-006 Bayesian inference requirements.

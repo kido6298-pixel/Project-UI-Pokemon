@@ -56,6 +56,7 @@ def _validate_event(event):
         },
         EventType.MOVE_EXECUTED: {"move", "executed"},
         EventType.ENTER_FIELD: set(),
+        EventType.ACTIVE_POKEMON_OBSERVED: set(),
         EventType.SWITCH: set(),
         EventType.FAINT: set(),
         EventType.ITEM_REVEALED: {"item"},
@@ -183,6 +184,21 @@ def _validate_event(event):
         require(
             type(payload.get("executed")) is bool,
             "Execution result required"
+        )
+
+    elif kind == EventType.ACTIVE_POKEMON_OBSERVED:
+        require(
+            valid_id(event.target_id),
+            "Active observation target required"
+        )
+        require(
+            event.actor_id is None,
+            "Active observation cannot specify a switch actor"
+        )
+        require(
+            event.provenance.certainty
+            in (Certainty.OBSERVED, Certainty.CONFIRMED),
+            "Active Pokemon must be observed"
         )
 
     elif kind == EventType.ENTER_FIELD:

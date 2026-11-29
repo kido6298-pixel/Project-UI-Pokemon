@@ -198,7 +198,7 @@ class BattleInformationStore:
         if (
             record.battle_id != row["battle_id"]
             or record.evidence_id != row["evidence_id"]
-            or record.captured_at != row["captured_at"]
+            or (record.captured_at or "") != row["captured_at"]
         ):
             raise RecordIntegrityError(
                 "Evidence index mismatch"
@@ -227,7 +227,7 @@ class BattleInformationStore:
         if (
             record.battle_id != row["battle_id"]
             or record.observation_id != row["observation_id"]
-            or record.observed_at != row["observed_at"]
+            or (record.observed_at or "") != row["observed_at"]
         ):
             raise RecordIntegrityError(
                 "Observation index mismatch"
@@ -344,7 +344,7 @@ class BattleInformationStore:
             (
                 record.battle_id,
                 record.evidence_id,
-                record.captured_at,
+                record.captured_at or "",
                 canonical_json(record),
                 content_hash(record),
             ),
@@ -379,7 +379,7 @@ class BattleInformationStore:
             (
                 record.battle_id,
                 record.observation_id,
-                record.observed_at,
+                record.observed_at or "",
                 canonical_json(record),
                 content_hash(record),
             ),
@@ -479,7 +479,7 @@ class BattleInformationStore:
             or event.event_id != row["event_id"]
             or event.sequence != row["sequence"]
             or event.event_type.value != row["event_type"]
-            or event.occurred_at != row["occurred_at"]
+            or (event.occurred_at or "") != row["occurred_at"]
         ):
             raise RecordIntegrityError(
                 "Event index mismatch"
@@ -604,7 +604,7 @@ class BattleInformationStore:
                 event.event_id,
                 event.sequence,
                 event.event_type.value,
-                event.occurred_at,
+                event.occurred_at or "",
                 canonical_json(event),
                 content_hash(event),
             ),

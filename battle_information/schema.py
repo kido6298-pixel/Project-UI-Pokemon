@@ -67,6 +67,7 @@ class EventType(StrEnum):
     MOVE_EXECUTED = "MOVE_EXECUTED"
     MOVE_EFFECT = "MOVE_EFFECT"
     ENTER_FIELD = "ENTER_FIELD"
+    ACTIVE_POKEMON_OBSERVED = "ACTIVE_POKEMON_OBSERVED"
     SWITCH = "SWITCH"
     FAINT = "FAINT"
     DAMAGE = "DAMAGE"
@@ -360,7 +361,7 @@ class BattleEvent:
     battle_id: str
     sequence: int
     event_type: EventType
-    occurred_at: str
+    occurred_at: str | None
     provenance: Provenance
     turn: int | None = None
     actor_id: str | None = None
@@ -382,7 +383,8 @@ class BattleEvent:
             isinstance(self.provenance, Provenance),
             "Invalid provenance"
         )
-        validate_timestamp(self.occurred_at)
+        if self.occurred_at is not None:
+            validate_timestamp(self.occurred_at)
 
         if self.turn is not None:
             require(
