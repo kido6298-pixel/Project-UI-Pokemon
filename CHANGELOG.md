@@ -1818,3 +1818,135 @@ Preserved existing production behavior and legacy HP recognition.
 
 Validated saved images, synthetic HP transitions, integer damage
 candidate generation, safety flags and diagnostic processing latency.
+
+
+## BI-008 IMPLEMENTATION CHECKPOINT
+
+Date: 2026-11-29
+Branch: develop
+Base commit: 27805c9424bb5003acec51f0175ba3a15f645511
+
+Status:
+- BI-008-1 through BI-008-7 completed.
+- BI-008-8 documentation and repository checkpoint in progress.
+- Runtime integration remains pending.
+- No live Dolphin execution or controller input authorized.
+
+### Implemented capabilities
+
+- Diagnostic move-message recognition.
+- Persistent move recognition templates.
+- Diagnostic own/enemy actor recognition.
+- Persistent actor recognition templates.
+- Message timeline and duplicate suppression.
+- Conservative command-screen boundary candidates.
+- Adjacent HP/message temporal association.
+- Multi-frame HP/message temporal association.
+- HP observation availability gate.
+- Stale HP reference retention and restoration.
+- Hidden HP interval endpoint comparison.
+- Stream, battle, subject, species, appearance and side isolation.
+- Bounded diagnostic windows.
+- Cross-module integration regression.
+
+### Confirmed validation
+
+- BI-008-5-A: 404 assertions.
+- BI-008-5-B / 6-A: 534 assertions.
+- BI-008-6-E: 1119 assertions.
+- BI-008-6-F: 555 assertions.
+- BI-008-7-A: 14/14 regression suites.
+- BI-008-7-A elapsed: 24.592 seconds.
+- BI-008-7-B: 17866 assertions.
+- Negative integration scenarios: 9/9.
+- Real image integration: 460/460.
+- Message image HP protection: 10/10.
+- Unordered message events: 0.
+- Unordered boundary events: 0.
+- Unordered HP restorations: 0.
+- Existing implementation integrity: 318/318.
+- Integration pipeline p50: 8.037 ms.
+- Integration pipeline p95: 78.5834 ms.
+- Integration test elapsed: 18.607 seconds.
+
+### Important limitations
+
+- Recognition templates currently cover earthquake and crunch.
+- Template validation is not independent accuracy calibration.
+- Arbitrary nicknames and full actor-prefix recognition remain unverified.
+- Saved image order is not verified live capture continuity.
+- Stream IDs and target identity are supplied by callers.
+- HP rendering and diagnostic ranges remain uncalibrated.
+- HP panels can disappear during attack animations.
+- Unsupported screens and low_or_unknown HP observations are held.
+- Some unknown screens contain visible HP panels and are conservatively excluded.
+- Missing HP observations are never interpreted as zero HP.
+- Stale HP references are not current HP measurements.
+- Hidden interval comparison does not establish individual move damage.
+- Multiple or unresolved message events prevent single-move association.
+- Same-turn message transitions remain conservatively held.
+- Maximum diagnostic interval: 120 frames, provisional.
+- Stable command boundary threshold: 2 frames, provisional.
+- Actual event coverage and damage cause remain unverified.
+- No formal evidence generation.
+- No probability updates or formal candidate elimination.
+- No EnemyBelief integration.
+- No automatic adaptive item expansion.
+- No production database writes.
+- No Dolphin execution or controller input.
+
+### Authorization state
+
+diagnostic_only: true
+recognition_calibrated: false
+event_coverage_confirmed: false
+formal_event_authorized: false
+usable_for_inference: false
+execution_authorized: false
+ready_for_execution: false
+
+### Added
+
+- Persistent move and actor recognition templates.
+- Diagnostic message timeline and boundary detector.
+- Adjacent and multi-frame message/HP association.
+- HP visibility gate and stale-reference tracker.
+- Hidden HP interval diagnostics.
+- Cross-module integration regression.
+
+### Validated
+
+- 14 regression suites passed.
+- 17866 cross-module assertions passed.
+- 460 saved images processed.
+- 10 message images protected from false HP observations.
+- No events or HP restorations generated from unordered images.
+
+### Safety
+
+- All formal inference and execution authorization remains disabled.
+- Existing BI-007 implementation preserved.
+- Live capture and event coverage remain unverified.
+
+### BI-008 implementation manifest
+- `dolphin_adapter/move_message_recognition.py`
+- `dolphin_adapter/move_message_templates.py`
+- `dolphin_adapter/move_message_templates.json`
+- `dolphin_adapter/actor_message_recognition.py`
+- `dolphin_adapter/actor_message_templates.json`
+- `dolphin_adapter/message_event_timeline.py`
+- `dolphin_adapter/message_boundary_recognition.py`
+- `dolphin_adapter/message_hp_association.py`
+- `dolphin_adapter/message_hp_window.py`
+- `dolphin_adapter/hp_visibility_gate.py`
+- `dolphin_adapter/hidden_hp_interval.py`
+- `tests/dolphin_move_message_recognition_test.py`
+- `tests/dolphin_move_message_templates_test.py`
+- `tests/dolphin_actor_message_recognition_test.py`
+- `tests/dolphin_message_event_timeline_test.py`
+- `tests/dolphin_message_boundary_recognition_test.py`
+- `tests/dolphin_message_hp_association_test.py`
+- `tests/dolphin_message_hp_window_test.py`
+- `tests/dolphin_hp_visibility_gate_test.py`
+- `tests/dolphin_hidden_hp_interval_test.py`
+- `tests/dolphin_message_hp_integration_test.py`
