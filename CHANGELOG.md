@@ -516,3 +516,33 @@ remain pending.
 ### Next
 
 BI-004: SQLite battle information persistence.
+
+## BI-004: Persistent Battle Information
+
+Added:
+
+- Versioned SQLite schema with eight STRICT tables.
+- Explicit database initialization and schema validation.
+- Immutable battle creation records.
+- Evidence and observation persistence.
+- Event persistence and deterministic replay.
+- Idempotent record and event insertion.
+- Atomic mixed-record transactions.
+- Crash recovery and concurrent writer tests.
+- State checkpoints and integrity verification.
+- Read-only Python diagnostic exporter.
+- Immutable Node.js diagnostic reader.
+- Full 29-event synthetic battle integration tests.
+
+Validation:
+
+- 262 Python tests passed.
+- 11 Node.js reader tests passed.
+- 84 Gen4 regression tests passed in BI-004G.
+- Cumulative total: 357 passed.
+
+No existing Dolphin action ledger modification.
+No production battle information database created.
+No emulator input or AI decision integration.
+
+Next development stage: BI-005.

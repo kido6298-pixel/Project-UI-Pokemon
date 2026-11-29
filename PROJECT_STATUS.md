@@ -638,3 +638,35 @@ BI-004 SQLite persistence.
 
 Independent mechanics verification remains a
 continuing requirement and is scheduled for BI-006V.
+
+## BI-004: Persistent Battle Information
+
+Status: IMPLEMENTATION AND VERIFICATION COMPLETE.
+
+- BI-004A: Database design - PASS.
+- BI-004B: SQLite initialization - PASS.
+- BI-004C: Record persistence - PASS.
+- BI-004D: Event persistence - PASS.
+- BI-004E: Atomic transactions and process recovery - PASS.
+- BI-004F: State checkpoints and restoration - PASS.
+- BI-004G: Read-only Python/Node interface - PASS.
+- BI-004H: Full synthetic integration - PASS.
+
+Regression: 262 Python + 11 Node reader + 84 Gen4 = 357 PASS.
+
+Full integration benchmark:
+
+- Python median: 41.418 ms.
+- Node end-to-end median: 258.788 ms.
+- Events: 29.
+- Checkpoints: 3.
+
+Production database: NOT_CREATED.
+Action ledger: UNCHANGED.
+AI integration: NOT_STARTED.
+Live emulator integration: NOT_STARTED.
+
+Next: BI-005 completed battle import.
+
+Git publication must be confirmed separately by the
+commit and remote synchronization output.

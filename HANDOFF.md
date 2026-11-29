@@ -1123,3 +1123,39 @@ BI-007 onward: Observation and mechanics integration.
 
 Preserve the v0.5 optimized inference foundation
 and review v0.6 mechanics for incremental reuse.
+
+## BI-004: Persistent Battle Information
+
+BI-004 implementation and integration verification are complete.
+
+Next stage: BI-005, completed Dolphin battle import.
+
+Read docs/BATTLE_INFORMATION_SPEC.md, BI-004 section,
+before implementing the importer.
+
+Confirmed regression results:
+
+- Python battle information: 262 PASS.
+- Node.js reader: 11 PASS.
+- Gen4 mechanics and residual ordering: 84 PASS.
+- Cumulative total: 357 PASS.
+
+The existing action ledger is unchanged.
+The production battle information database does not exist.
+All database tests used temporary databases.
+
+The existing completed battle must not be resumed or replayed
+through emulator input.
+
+Use the existing battle_information package and reducer.
+Do not replace working inference or strategy modules.
+
+The diagnostic exporter is not an AI-ready projection.
+All execution and AI-readiness flags remain false.
+
+The BI-005 importer must preserve evidence provenance,
+uncertainty, historical observations and action verification.
+
+The Git commit containing this section records the BI-004
+implementation baseline. Verify HEAD and remote synchronization
+before continuing.
