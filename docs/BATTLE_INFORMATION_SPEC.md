@@ -3349,3 +3349,324 @@ Do not modify production selection or enable execution.
 - Commit only explicitly approved paths.
 - Verify actual remote HEAD after pushing.
 - Do not use force push or broad destructive cleanup.
+
+## BI010-3-E-4-B - Self-faint attack development checkpoint
+
+### Session checkpoint
+
+Development date: 2026-11-29.
+
+The previous special attack inventory integration
+BI010-3-E-4-A is complete and saved.
+
+Previous confirmed commit:
+
+279a569a1f5f5fc4513226e4b2d3669afd1c43bd
+
+This checkpoint saves the completed B-1 and B-2
+work without implementing B-3.
+
+### BI010-3-E-4-B-1 - Reference behavior audit
+
+Audited Gen 4 Explosion and Self-Destruct using
+Pokemon Showdown and @smogon/calc.
+
+Verification:
+
+- Move metadata: 2 cases.
+- Conditional damage calculations: 12 cases.
+- Reference battle scenarios: 16.
+- Reference battles: 152.
+- Noncritical damage comparisons: 16/16.
+- Damage mismatches: 0.
+- Protected audit files: 27/27.
+
+Observed reference behavior:
+
+- Explosion has base power 250.
+- Self-Destruct has base power 200.
+- Gen 4 damage calculation includes the
+  generation-specific defense reduction.
+- Successful execution causes user fainting.
+- Ghost immunity does not prevent user fainting.
+- Protect does not prevent user fainting.
+- Missing the target does not prevent user fainting.
+- Damp prevents execution and user fainting.
+- Mold Breaker bypasses opposing Damp in the
+  tested reference behavior.
+- Focus Sash can preserve the target at one HP.
+- A user fainted before its action cannot execute.
+- An unavailable target can prevent execution.
+- When both sides select Explosion, the surviving
+  second actor does not necessarily self-faint
+  after the first actor has fainted.
+
+The damage calculator alone cannot determine
+whether a self-fainting move is executable.
+
+In the tested gen4customgame reference:
+
+- Both active Pokemon faint with reserves:
+  battle continues.
+- Only own side has reserves:
+  own side wins.
+- Only enemy side has reserves:
+  enemy side wins.
+- Both final Pokemon faint:
+  tie.
+
+These observations do not establish the exact
+Battle Revolution cartridge or tournament rule
+for simultaneous final fainting.
+
+### BI010-3-E-4-B-2 - Conditional action implementation
+
+Added:
+
+- src/gen4_self_faint_action.js
+- tests/gen4_self_faint_action_test.js
+
+Exports:
+
+- SUPPORTED
+- predictSelfFaintAction(input)
+
+Supported move IDs:
+
+- explosion
+- selfdestruct
+
+Input:
+
+- own: {species, config}
+- enemy: {species, config}
+- move
+- canAct
+- targetProtected
+- hitChance
+
+Pokemon configuration includes level, current HP,
+ability, item and optional supported stat fields.
+
+The module validates species, generation,
+move identity, HP, ability, item, nature,
+major status, IVs, EVs and stat boosts.
+
+Input objects are cloned before evaluation.
+
+The action resolver distinguishes:
+
+- user_already_fainted
+- action_prevented
+- no_target
+- blocked_damp
+- protected
+- miss
+- immune_or_zero_damage
+- hit
+- focus_sash_survival
+
+Focus Band with a potentially lethal hit returns:
+
+- status: held
+- reason: focus_band_resolution_pending
+
+No fabricated score is returned for held actions.
+
+Existing predictDamage and damageDistribution
+are reused.
+
+Outputs include:
+
+- Conditional outcome probabilities.
+- Own and enemy remaining HP.
+- Enemy damage.
+- Self-faint probability.
+- Enemy KO probability.
+- Consumed enemy item.
+- Faint ordering.
+- Raw damage range.
+- Whether damage was calculated.
+
+This module resolves one conditional action,
+not a complete battle turn.
+
+### Verification
+
+BI010-3-E-4-B-2 completed:
+
+- New source module: 1/1.
+- New test module: 1/1.
+- Syntax validation: 2/2.
+- Reference damage ranges: 10/10.
+- Explosion mechanics: 15/15.
+- Self-Destruct mechanics: 15/15.
+- Conditional mechanics: 30/30.
+- Invalid inputs: 24/24.
+- Deterministic repetitions: 600/600.
+- Targeted regression suites: 6/6.
+- Protected files: 1984/1984.
+- Target file preservation: PASS.
+- Knowledge history: 16/16 preserved.
+- Existing source modification: NONE.
+- Production modification: NONE.
+- Dolphin operation: NONE.
+
+### Diagnostic safety boundary
+
+The module remains diagnostic-only.
+
+- diagnosticOnly: true
+- executionAuthorized: false
+- formalEvidenceAuthorized: false
+- productionSelectionAuthorized: false
+- turnOutcomeCalculated: false
+- battleResultCalculated: false
+
+No production selection or execution authority
+is granted by successful conditional evaluation.
+
+### Known limitations and integration requirements
+
+Action prevention, protection and hit probability
+are supplied explicitly by the caller.
+
+Ability and item inputs assume effective states.
+
+The current module does not accept field context.
+
+The following require additional handling before
+general turn integration:
+
+- Weather and screens.
+- Substitute.
+- Ability suppression.
+- Item suppression.
+- Critical hits.
+- Accuracy and evasion derivation.
+- Status-dependent action prevention.
+- Focus Band probability.
+- Other unsupported damage modifiers.
+
+Unsupported or uncertain conditions must not
+silently produce fully evaluated turn outcomes.
+
+Audit whether the reported action faint order
+is sufficient for downstream terminal rules.
+
+Enemy KO probability currently includes an
+already-fainted target in no-target outcomes.
+Distinguish pre-existing fainting from newly
+caused KO when integrating strategic scoring.
+
+Review the immunity and miss classification
+when hitChance is less than one.
+
+### NEXT: BI010-3-E-4-B-3
+
+Status: design reviewed; implementation not started.
+
+Implement conditional attack exchange with at
+least one self-fainting attack.
+
+Required combinations:
+
+- Ordinary attack versus self-faint attack.
+- Self-faint attack versus ordinary attack.
+- Special attack versus self-faint attack.
+- Self-faint attack versus special attack.
+- Self-faint attack versus self-faint attack.
+
+Reuse existing Gen 4 action order, speed,
+ordinary damage and special damage foundations.
+
+Required processing:
+
+1. Resolve action order and its probability.
+2. Resolve the first actor's action.
+3. Update both active Pokemon HP and item state.
+4. Determine whether the second actor can act.
+5. Determine whether a valid target remains.
+6. Recalculate the second action from the
+   updated state where necessary.
+7. Aggregate conditional outcome probabilities.
+
+Do not execute the second attack against an
+unavailable target.
+
+Do not reuse stale full-HP item activation
+conditions after damage has been applied.
+
+Preserve incomplete evaluation when unsupported
+conditions remain.
+
+Inspect existing source before implementing.
+
+### Remaining B-series development
+
+B-1: Reference audit - COMPLETE.
+B-2: Conditional action foundation - COMPLETE.
+B-3: Attack exchange - NEXT.
+B-4: Remaining party counts, battle termination,
+     residual processing and replacement.
+B-5: Shared strategic utility integration.
+B-6: Legal action inventory integration.
+B-7: Integrated verification and GitHub save.
+
+B-3 through B-7 remain incomplete.
+
+### Broader remaining development
+
+- Other complex attack mechanics.
+- Recoil and draining moves.
+- Conditional attack success.
+- Status and support action evaluation.
+- Switch and position evaluation.
+- Opponent scenario prediction integration.
+- Uncertainty handling.
+- Multi-turn strategic search.
+- Strategic utility calibration.
+- Controlled AI battle benchmarks.
+- Production selection integration.
+- Dolphin observation and execution integration.
+
+The existing diagnostic foundations do not
+constitute a complete production strategy AI.
+
+### Development workflow requirements
+
+The user executes Windows PowerShell commands
+and returns their results.
+
+- Minimize paste operations.
+- Combine related work into one executable block.
+- Do not require manual source edits.
+- Inspect actual source before implementation.
+- Prefer GitHub source inspection when available.
+- Use exact repository and branch checkpoints.
+- Use explicit approved file paths.
+- Check external command exit codes.
+- Use UTF-8 without BOM.
+- Check patch anchors and file collisions.
+- Back up modified files before writing.
+- Preserve unrelated files using SHA256 checks.
+- Roll back only changes introduced by the step.
+- Preserve all 16 knowledge history files.
+- Avoid repeated confirmation of completed work.
+- Continue directly after successful verification.
+- Commit only explicitly approved files.
+- Verify remote HEAD after pushing.
+- Do not use git add . or git add -A.
+- Do not use destructive repository cleanup.
+- Do not use force push.
+- Do not write reports to the Desktop.
+- Use the existing Documents archive location.
+- Do not modify production execution or persistent
+  inference data without explicit authorization.
+- Do not operate Dolphin during diagnostic work.
+
+At the next session, verify the latest saved
+checkpoint and resume B-3.
+
+Do not repeat B-1 or B-2 unless a specific
+regression or unresolved defect requires it.
