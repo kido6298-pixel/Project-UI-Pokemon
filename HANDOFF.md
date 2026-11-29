@@ -2317,3 +2317,239 @@ Excluded unrelated untracked files: 16.
 Excluded files are under pokemon_knowledge/tools/.
 
 Only explicitly approved files may be staged.
+
+
+## BI-007 Diagnostic Foundation Completion Record
+
+### Scope and status
+
+- Status: DIAGNOSTIC_FOUNDATION_COMPLETE
+- Completed implementation and validation: BI-007-1 through BI-007-7-A.
+- Production HP calibration: UNVERIFIED.
+- Live event recognition: NOT_CONNECTED.
+- EnemyBelief integration: NOT_CONNECTED.
+- Formal evidence generation: DISABLED.
+- Formal candidate elimination: DISABLED.
+- Probability updates: DISABLED.
+- execution_authorized: false
+- ready_for_execution: false
+
+This checkpoint completes the Python diagnostic foundation.
+It does not establish production-ready HP inference or autonomous battle execution.
+
+### Implemented modules
+
+1. dolphin_adapter/hp_observation.py
+   - Contiguous HP bar observation.
+   - Deterministic color selection.
+   - Disconnected column and mixed bar color detection.
+   - Uncalibrated diagnostic percentage ranges.
+   - Legacy recognition remains unchanged.
+
+2. dolphin_adapter/hp_candidate_resolution.py
+   - Integer current HP candidate enumeration.
+   - Multiple maximum HP candidates.
+   - Maximum HP input range: 1 through 714.
+   - Formal candidate space remains unfiltered.
+   - Diagnostic uniqueness does not verify actual HP.
+
+3. dolphin_adapter/hp_observation_timeline.py
+   - Battle, subject, species and appearance identity.
+   - Strict sequence ordering.
+   - Continuity and sequence gap protection.
+   - Diagnostic increase, decrease and overlapping range classification.
+   - Unknown observations are not bypassed.
+   - Default history capacity: 1024 records.
+   - Snapshot isolation and atomic failed append.
+
+4. dolphin_adapter/hp_change_attribution.py
+   - Direct damage, residual damage, recoil, entry hazard and recovery.
+   - Multiple relevant events classified as mixed.
+   - Duplicate event detection.
+   - Conflicting duplicate protection.
+   - Identity, interval and coverage checks.
+   - External event labels are not independently verified.
+
+5. dolphin_adapter/hp_inference_bridge.py
+   - Diagnostic integer damage candidates per maximum HP.
+   - Maximum HP identity preserved.
+   - Mixed and unsupported damage causes held.
+   - Low or unknown HP and possible fainting held.
+   - Formal evidence remains null.
+   - No EnemyBelief calls or probability changes.
+
+### Added regression tests
+
+- tests/dolphin_hp_observation_test.py
+- tests/dolphin_hp_candidate_resolution_test.py
+- tests/dolphin_hp_observation_timeline_test.py
+- tests/dolphin_hp_change_attribution_test.py
+- tests/dolphin_hp_inference_bridge_test.py
+
+### Validation records
+
+BI-007-2-B:
+- Synthetic pixel observation tests: PASS.
+- Legacy regression: 2/2 PASS.
+
+BI-007-2-C:
+- Saved images discovered: 483.
+- Supported battle observations: 110.
+- Legacy numeric observations: 89.
+- New numeric observations: 89.
+- Contiguous observations: 89.
+- Ambiguous observations: 0.
+- Low or unknown observations: 21.
+- Low HP extension observations: 20.
+- Legacy numeric observations newly held: 0.
+- Numeric recognition rate: 80.91 percent.
+- Assertions: 1960.
+- Recognition errors: 0.
+- Determinism and input integrity: PASS.
+
+BI-007-3-A:
+- Assertions: 23932.
+- Hypothetical renderer combinations: 7953.
+- Integer HP resolution: PASS.
+- Multiple maximum HP resolution: PASS.
+- Real image fixtures: 3/3 PASS.
+- Formal candidate preservation: PASS.
+
+BI-007-4-A:
+- Timeline tests: PASS.
+- Regression modules: 5/5 PASS.
+- Identity, continuity and sequence protection: PASS.
+- Unknown observation bridging: BLOCKED.
+- Timeline capacity: PASS.
+
+BI-007-5-A:
+- Attribution tests: PASS.
+- Regression modules: 6/6 PASS.
+- Direct and mixed damage separation: PASS.
+- Duplicate and incomplete context protection: PASS.
+
+BI-007-6-A:
+- Diagnostic bridge tests: PASS.
+- Regression modules: 7/7 PASS.
+- Brute force damage candidate cross check: PASS.
+- Maximum HP identity: PRESERVED.
+- Low HP and fainting protection: PASS.
+- Authorization isolation: PASS.
+
+BI-007-7-A:
+- Assertions: 604.
+- Synthetic integration scenarios: 10.
+- Saved battle observations: 110.
+- Unverified image pairs held: 109.
+- End to end diagnostic pipeline: PASS.
+- JSON compatibility: PASS.
+- Deterministic results: PASS.
+- Input integrity: PASS.
+- Timeline capacity stress: PASS.
+- Appended records: 4096.
+- Retained records: 1024.
+- Implementation integrity: 10/10 PASS.
+
+### Performance measurements
+
+HP observation:
+- Legacy p50: 1.3839 ms.
+- Legacy p95: 1.5123 ms.
+- New p50: 1.6343 ms.
+- New p95: 1.7434 ms.
+
+Diagnostic bridge:
+- 1 maximum HP: p50 0.2138 ms, p95 0.3359 ms.
+- 10 maximum HP values: p50 2.1125 ms, p95 2.2938 ms.
+- 50 maximum HP values: p50 11.6067 ms, p95 11.8626 ms.
+- 100 maximum HP values: p50 26.1086 ms, p95 26.7631 ms.
+
+Full synthetic diagnostic pipeline:
+- p50: 4.882 ms.
+- p95: 5.190 ms.
+
+Measurements exclude live screen capture, JavaScript inference,
+controller operations and full battle decision latency.
+No production latency guarantee is established.
+
+### Known limitations
+
+- The nominal HP bar geometry is 227 pixels.
+- The legacy excluded left region is 33 pixels.
+- The nominal diagnostic range uses a plus/minus one pixel assumption.
+- This is not a calibrated production error bound.
+- The actual PBR rendering and quantization model remains unverified.
+- Adjacent color noise and missing terminal pixels may be indistinguishable
+  from valid contiguous observations.
+- Mixed colors within a single column are not independently rejected.
+- The low-level observation module does not independently verify screen type.
+- The legacy low HP range of 0 through 15 percent is diagnostic only.
+- Hypothetical renderer tests do not establish actual HP accuracy.
+- Actual zero HP cannot be inferred from an empty visible bar.
+- Maximum HP candidates are externally supplied, not generated from
+  the actual EnemyBelief candidate distribution.
+- Observation continuity is externally supplied and not independently proven.
+- Event coverage and event labels are externally supplied.
+- Duplicate event handling is local to an attribution call.
+- Cross-interval event provenance and global deduplication are not established.
+- Conflicting duplicate events are held; their diagnostic metadata may
+  depend on which conflicting event was supplied first.
+- Diagnostic damage ranges are not likelihood distributions.
+- No calibrated damage evidence is submitted to EnemyBelief.
+- Actual battle performance and win-rate improvements remain unverified.
+- The final regression was scoped to seven Python test modules.
+- A full project-wide regression was not performed at this checkpoint.
+
+### Safety boundaries
+
+- No database access during BI-007 implementation and validation.
+- No Dolphin execution.
+- No controller input.
+- No completed battle resumed.
+- No hidden opponent state accessed.
+- No formal candidate elimination.
+- No probability update.
+- No unconditional historical inference connection.
+- Existing tracked production implementation was not modified
+  during the diagnostic foundation implementation.
+- Unrelated untracked files must remain outside the BI-007 commit.
+
+### Remaining development
+
+- Establish independently verified HP rendering calibration.
+- Establish actual event recognition and event coverage.
+- Verify observation identity and continuity using battle observations.
+- Connect diagnostic observations to the existing JavaScript inference
+  architecture through an explicitly guarded interface.
+- Preserve BI-006E historical candidate and replay budget protections.
+- Preserve all existing execution safety boundaries.
+- Review remaining BI-006F/G/H/V work before declaring the broader
+  battle information system complete.
+- BI-008: observation and event recognition.
+- BI-009: read-only AI input integration.
+- BI-010: strategic AI integration and full regression.
+- BI-011: persistence and documentation.
+- BI-012: separately guarded offline integration.
+
+The remaining BI-007 production calibration and formal inference
+integration requirements must not be silently marked complete.
+
+Recorded at: 2026-11-29 15:36:49 +09:00
+
+### Handoff instructions
+
+Resume from the BI-007 diagnostic foundation checkpoint.
+
+Read the existing historical inference and Dolphin observation
+implementations before changing integration behavior.
+
+Prioritize verified event recognition and observation provenance.
+Do not repeat the completed synthetic pixel sweep without a reason.
+
+Reuse the five new Python modules instead of duplicating their logic.
+
+Run targeted tests during development and grouped regressions at
+integration checkpoints.
+
+Keep formal inference and execution disabled until the required
+independent verification is available.
