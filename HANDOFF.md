@@ -859,3 +859,149 @@ Template backup alone does not reproduce all replay tests.
 7. Team selection and commentary integration.
 8. Consensual private online testing after offline validation.
 
+
+
+## STEP 69N-EI-7 - First guarded live battle completed
+
+Date: 2026-11-29
+
+### Current milestone
+
+The first guarded stepwise offline COM battle in Pokemon
+Battle Revolution (RPBJ01) has been completed.
+
+- Generation 4 singles, six-to-three, level 50.
+- Battle outcome: LOSS, automatically verified.
+- Nine action ledger entries reconciled.
+- Pending actions: zero.
+- No automatic retries.
+- Controller disabled after execution.
+- Full autonomous battle loop remains unimplemented.
+
+### Completed integration
+
+- Live screenshot acquisition with explicit PID and HWND.
+- Strict viewport geometry and foreground verification.
+- Dynamic battle cursor recognition and navigation.
+- Own and enemy Pokemon recognition.
+- Own HP digit recognition and approximate enemy HP.
+- Move identity and changing PP recognition.
+- Guarded move execution and duplicate prevention.
+- Durable SQLite action ledger.
+- Forced replacement and dynamic party-slot mapping.
+- Read-only next-turn session generation.
+- Robust action selection for uncertain enemy HP.
+- Enemy burn recognition and AI status propagation.
+- Gen 4 burn damage and residual calculation.
+- Heatproof and Magic Guard residual handling.
+- Save-state restoration and live board revalidation.
+- Loss and battle-end screen recognition.
+- Terminal screen execution blocking.
+- Structured completed-battle record.
+
+### Final battle record
+
+Local evidence:
+data/dolphin/live/step69nei6_battle_completed.json
+
+Final own Pokemon: Tyranitar, 46/207 HP before action.
+Final enemy: Bronzong, approximately 31.72% HP, burned.
+
+AI selected Crunch:
+- Crunch: 0.4106884386740891
+- Fire Punch: 0.37195362957445
+- Stone Edge: 0.2964061382824459
+
+These scores are board evaluation values, not win rates.
+
+Crunch was submitted but not executed.
+Enemy Bronzong acted first with Gyro Ball.
+Quick Claw activation was confirmed by the user.
+Tyranitar fainted and the battle ended in defeat.
+Final PP consumption remains unverified.
+
+### Action ledger history
+
+1. Outrage
+2. Switch to Bronzong
+3. Earthquake
+4. Earthquake
+5. Earthquake
+6. Switch to Tyranitar
+7. Crunch
+8. Fire Punch
+9. Crunch
+
+All nine actions are RECONCILED.
+Reconciliation does not imply successful move execution.
+
+### Validation results
+
+- PP execution verification: 12/12.
+- PP negative tests: 6/6.
+- PP regression: 236 checks.
+- Burn calculation and residual regression: PASS.
+- AI determinism: PASS.
+- Status execution guard: 3/3.
+- Status negative tests: 12/12.
+- Restored live board: 3/3.
+- Restored PP verification: 12/12.
+- Loss recognition: 3/3.
+- Battle-end recognition: 45/45.
+- Other result frames: 42/42.
+- Legacy battle regression: 145.
+- Terminal execution blocking: 48/48.
+
+### Known limitations
+
+- Victory screen recognition is not implemented.
+- Recognition is template-dependent.
+- Other colosseums are not validated.
+- Own status recognition is not implemented.
+- Enemy exact HP remains unknown.
+- Enemy ability, speed and build inference are incomplete.
+- Quick Claw activation was user-confirmed, not recognized.
+- Move events and action order are not fully recognized.
+- Historical damage is not yet used for persistent inference.
+- Opponent inference is rebuilt between live decisions.
+- Terminal strategy evaluation requires validation.
+- Burn residual support is not complete status simulation.
+- Shared fast attack prediction modules were modified.
+- Full simulation regression beyond tested cases is pending.
+- Strategic AI v0.6 is not integrated into the live agent.
+- Full autonomous execution remains unimplemented.
+
+### Next phase: battle information infrastructure
+
+Priority is persistent battle information, not immediate
+expansion of controller automation.
+
+1. Design a shared battle information schema.
+2. Separate observed, confirmed and inferred information.
+3. Preserve ordered battle events and their evidence.
+4. Persist opponent inference across turns.
+5. Infer ability and defensive stats from damage history.
+6. Recognize move, item and ability activation events.
+7. Track action order and speed constraints.
+8. Track weather, boosts and field conditions.
+9. Improve terminal strategy and win-condition evaluation.
+10. Expose decision reasoning and uncertainty.
+
+Specific investigation:
+Fire Punch reduced enemy Bronzong from full HP to
+approximately 31.72%, including possible residual damage.
+Heatproof compatibility must be checked against damage
+ranges, critical hits and other possible modifiers.
+
+Do not treat Heatproof as excluded without validation.
+
+### Resume instructions
+
+The completed battle must not be resumed as a live battle.
+Do not resubmit any of the nine reconciled actions.
+Start the next development phase with read-only analysis.
+
+Local screenshots, SQLite databases, team data, backups
+and runtime JSON evidence must remain outside Git unless
+explicitly reviewed and approved.
+

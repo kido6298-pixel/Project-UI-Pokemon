@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 from PIL import Image, ImageChops
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -61,6 +61,20 @@ def recognize_battle_screen(image):
                 current, template.convert("L")
             )
 
+        for variant in sorted(
+            TEMPLATES.glob(f"{name}_variant_*.png")
+        ):
+            with Image.open(variant) as template:
+                if template.size != current.size:
+                    continue
+
+                scores[name] = max(
+                    scores[name],
+                    similarity(
+                        current, template.convert("L")
+                    )
+                )
+
     ranked = sorted(
         scores, key=scores.get, reverse=True
     )
@@ -91,4 +105,4 @@ if __name__ == "__main__":
     blank = Image.new("RGB", (1000, 800))
     assert recognize_battle_screen(blank)["screen"] == "unknown"
 
-    print("Template tests: PASS")
+    print("Template tests: PASS")

@@ -28,11 +28,20 @@ user32.ClientToScreen.argtypes = [
 
 class DolphinCapture:
 
-    def __init__(self, pid):
+    def __init__(self, pid, hwnd=None):
         self.pid = int(pid)
+        self.hwnd = int(hwnd) if hwnd is not None else None
 
     def get_window(self):
-        hwnd = user32.GetForegroundWindow()
+        hwnd = (
+            self.hwnd
+            if self.hwnd is not None
+            else user32.GetForegroundWindow()
+        )
+
+        if not hwnd or not user32.IsWindow(hwnd):
+            raise RuntimeError("Invalid Dolphin window")
+
         pid = wintypes.DWORD()
 
         user32.GetWindowThreadProcessId(
@@ -40,7 +49,7 @@ class DolphinCapture:
         )
 
         if pid.value != self.pid:
-            raise RuntimeError("Dolphin is not foreground")
+            raise RuntimeError("Dolphin PID mismatch")
 
         return hwnd
 

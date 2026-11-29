@@ -513,3 +513,74 @@ Automatic execution remains disabled.
 Recognition assets and individual team data remain local.
 Original simulation AI and main Project U.I. are preserved.
 
+
+
+## STEP 69N-EI-7 checkpoint
+
+Date: 2026-11-29
+
+Dolphin integration:
+FIRST GUARDED LIVE BATTLE COMPLETED.
+
+### Milestone
+
+- Completed offline COM battle: 1.
+- Outcome: LOSS, verified.
+- Reconciled actions: 9.
+- Pending actions: 0.
+- Guarded stepwise execution demonstrated.
+- Full autonomous execution not demonstrated.
+
+### Completed
+
+- Live battle-state recognition.
+- Guarded move execution.
+- Forced replacement.
+- Changing PP verification.
+- Dynamic cursor and party-slot handling.
+- Durable action ledger.
+- Read-only next-turn AI decisions.
+- Enemy burn recognition and calculation.
+- Save-state restoration verification.
+- Loss and battle-end recognition.
+- Terminal execution blocking.
+- Structured completed-battle record.
+
+### Validation
+
+- PP regression: 236 PASS.
+- Status negative tests: 12/12 PASS.
+- Result classification: 90/90 PASS.
+- Legacy battle regression: 145 PASS.
+- Terminal execution blocking: 48/48 PASS.
+- AI determinism: PASS.
+
+### Next development phase
+
+BATTLE INFORMATION INFRASTRUCTURE.
+
+P0:
+- Shared battle information schema.
+- Persistent event history.
+- Evidence and inference separation.
+- Persistent opponent inference.
+
+P1:
+- Damage-based ability and defensive stat inference.
+- Move, item and ability activation recognition.
+- Action order and speed inference.
+- Weather, boosts and field state.
+
+P2:
+- Terminal strategy evaluation.
+- Explainable AI decisions.
+
+### Remaining limitations
+
+Victory recognition, complete status recognition,
+automatic event recognition, persistent inference,
+other-colosseum validation and full autonomous battle
+execution remain incomplete.
+
+Main Project U.I. integration remains pending.
+

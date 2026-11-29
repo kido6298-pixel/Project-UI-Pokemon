@@ -9,13 +9,16 @@ from dolphin_adapter.viewport import normalize_game
 
 def main():
     pid = int(sys.argv[1])
-    capture = DolphinCapture(pid)
+    hwnd = int(sys.argv[2]) if len(sys.argv) > 2 else None
+
+    capture = DolphinCapture(pid, hwnd=hwnd)
 
     directory = Path("data/dolphin/screens")
     directory.mkdir(parents=True, exist_ok=True)
 
-    print("Select Dolphin within 5 seconds", flush=True)
-    time.sleep(5)
+    if hwnd is None:
+        print("Select Dolphin within 5 seconds", flush=True)
+        time.sleep(5)
 
     image = normalize_game(capture.capture())
 
@@ -25,7 +28,8 @@ def main():
     image.save(path)
 
     print("Saved:", path.resolve())
-    print("STEP 197: CAPTURE COMPLETE")
+    print("Capture size:", image.size)
+    print("STEP 69V: CAPTURE COMPLETE")
 
 
 if __name__ == "__main__":

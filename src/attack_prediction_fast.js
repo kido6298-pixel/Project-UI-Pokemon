@@ -94,13 +94,15 @@ function predictAttackTurn({
             species: own.species,
             currentHP: incoming.currentHP,
             maxHP: incoming.maxHP,
-            status: own.status
+            status: own.status,
+            ability: own.ability
         },
         enemy: {
             species: enemy.species,
             currentHP: outgoing.currentHP,
             maxHP: outgoing.maxHP,
-            status: enemy.status
+            status: enemy.status,
+            ability: enemy.ability
         },
         ownRolls: outgoing.rolls,
         enemyRolls: incoming.rolls,

@@ -418,3 +418,52 @@ Validation:
 
 Autonomous execution and Project U.I. integration remain pending.
 
+
+
+## 2026-11-29 - STEP 243 through STEP 69N-EI-7
+
+### Added
+
+- Guarded live move execution and foreground checks.
+- Dynamic cursor navigation.
+- SQLite action ledger and duplicate prevention.
+- Live HP and changing PP recognition improvements.
+- Forced replacement and dynamic party mapping.
+- Read-only next-turn session and decision generation.
+- Robust selection for uncertain enemy HP.
+- Enemy burn recognition and AI propagation.
+- Burn residual integration into fast attack prediction.
+- Heatproof and Magic Guard handling.
+- Save-state restoration verification.
+- Loss and battle-end recognition.
+- Terminal execution blocking.
+- Structured completed-battle record.
+
+### Validation
+
+- PP regression: 236 checks passed.
+- Status negative tests: 12/12 passed.
+- Result recognition: 90/90 passed.
+- Legacy battle regression: 145 passed.
+- Terminal execution blocking: 48/48 passed.
+- AI determinism passed.
+
+### Milestone
+
+First guarded stepwise live offline battle completed.
+Outcome: LOSS.
+Nine reconciled actions and zero pending actions.
+
+Final enemy Quick Claw activation was user-confirmed.
+Final Crunch was submitted but did not execute.
+Final PP consumption remains unknown.
+
+### Next
+
+Begin persistent battle information infrastructure.
+Improve historical damage inference, event recognition,
+opponent inference persistence and terminal strategy.
+
+Full autonomous execution and victory recognition
+remain pending.
+

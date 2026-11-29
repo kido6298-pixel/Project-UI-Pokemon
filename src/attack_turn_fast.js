@@ -1,4 +1,18 @@
 ﻿const { evaluatePokemon } = require('./board_value');
+const { predictStatusResidual } = require('./status_residual');
+
+function applyBurn(pokemon,hp) {
+    if (hp === 0 || pokemon.status !== 'brn') {
+        return hp;
+    }
+
+    return predictStatusResidual({
+        currentHP:hp,
+        maxHP:pokemon.maxHP,
+        status:pokemon.status,
+        ability:pokemon.ability || ''
+    }).afterHP;
+}
 
 const {
     damageDistribution,
@@ -128,12 +142,12 @@ function evaluateAttackTurn({
                 orderProbability * attack.probability;
 
             for (const counter of counters) {
-                const ownHP =
+                const ownBeforeResidual =
                     ownFirst && attack.hp === 0
                         ? own.currentHP
                         : counter.hp;
 
-                const enemyHP =
+                const enemyBeforeResidual =
                     !ownFirst && counter.hp === 0
                         ? enemy.currentHP
                         : attack.hp;
@@ -141,6 +155,26 @@ function evaluateAttackTurn({
                 const probability =
                     attackProbability *
                     counter.probability;
+
+                const ownHP = applyBurn(
+                    own,ownBeforeResidual
+                );
+
+                const enemyHP = applyBurn(
+                    enemy,enemyBeforeResidual
+                );
+
+                if (!ownValues.has(ownHP)) {
+                    ownValues.set(
+                        ownHP,value(own,ownHP)
+                    );
+                }
+
+                if (!enemyValues.has(enemyHP)) {
+                    enemyValues.set(
+                        enemyHP,value(enemy,enemyHP)
+                    );
+                }
 
                 const key =
                     ownHP * stride + enemyHP;
