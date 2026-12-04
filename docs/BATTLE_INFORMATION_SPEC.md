@@ -3670,3 +3670,436 @@ checkpoint and resume B-3.
 
 Do not repeat B-1 or B-2 unless a specific
 regression or unresolved defect requires it.
+
+## BI010-3-E-4-B-3 - Conditional self-faint attack exchange
+
+### Checkpoint
+
+B-1 and B-2 remain complete and preserved.
+
+Previous saved commit:
+
+72b386d8b93a94ebd2e586fd03d54232633faa57
+
+B-3 implementation and verification are complete
+within the restricted diagnostic scope.
+
+### Added files
+
+- src/gen4_self_faint_attack_turn.js
+- src/gen4_self_faint_turn_adapter.js
+- tests/gen4_self_faint_attack_turn_test.js
+- tests/gen4_self_faint_turn_adapter_test.js
+- tests/gen4_self_faint_turn_reference_test.js
+
+No previously existing source module was replaced.
+
+### B-3-1 - Existing interface audit
+
+Reviewed the existing Generation IV calculation
+foundations before implementing the exchange.
+
+Reused foundations include:
+
+- predictOrderGen4
+- predictDamage
+- predictSpecialDamageWithSpeed
+- predictSelfFaintAction
+- isSimpleAttack
+
+The existing static attack exchange evaluator was
+not used as a substitute for state-dependent
+second-action recalculation.
+
+### B-3-2 - Conditional probability exchange core
+
+Module:
+
+src/gen4_self_faint_attack_turn.js
+
+Export:
+
+evaluateConditionalAttackExchange(input, resolveAction)
+
+Input:
+
+- own: species and configuration
+- enemy: species and configuration
+- ownMove
+- enemyMove
+- firstChance
+- maxBranches, optional
+
+The action resolver receives actor-oriented state.
+
+Processing:
+
+1. Expand the action-order probability.
+2. Resolve the first action.
+3. Validate the conditional outcome distribution.
+4. Update both active Pokemon HP.
+5. Remove consumed target items.
+6. Determine whether the second actor remains alive.
+7. Determine whether a valid target remains.
+8. Resolve the second action using updated state.
+9. Multiply conditional branch probabilities.
+10. Aggregate complete exchange outcomes.
+
+The second resolver is not invoked when the actor
+has already fainted or the target is unavailable.
+
+Action records distinguish:
+
+- user_already_fainted
+- no_target
+- evaluated action reasons
+
+Faint ordering is mapped from actor-oriented
+coordinates to the original own/enemy coordinates.
+
+The core validates HP changes, probabilities,
+faint order, consumed item identity and branch
+budget.
+
+An unresolved positive-probability branch holds
+the complete exchange.
+
+Partial probability distributions must not be
+presented as completed evaluations.
+
+Inputs and resolver states are isolated.
+
+Verification:
+
+- Core tests: 18/18.
+- Deterministic repetitions: 300/300.
+- Targeted regression suites: 6/6.
+- Protected tracked files: 619/619.
+
+### B-3-3 - Generation IV calculation adapter
+
+Module:
+
+src/gen4_self_faint_turn_adapter.js
+
+Export:
+
+predictSelfFaintAttackTurn(input)
+
+Input:
+
+- own: {species, config}
+- enemy: {species, config}
+- ownMove
+- enemyMove
+- ownCondition
+- enemyCondition
+- trickRoom, optional
+- maxBranches, optional
+
+Action condition:
+
+- canAct: boolean
+- targetProtected: boolean
+- hitChance: number between zero and one
+
+Action conditions and hit probability are
+explicitly supplied by the caller.
+
+The adapter derives action order from the
+existing Generation IV speed/order module.
+
+External order and damage overrides are rejected.
+
+Supported attack combinations:
+
+- ordinary_vs_self_faint
+- self_faint_vs_ordinary
+- special_vs_self_faint
+- self_faint_vs_special
+- self_faint_vs_self_faint
+
+Special refers to individual calculation mechanics,
+not the physical/special damage category.
+
+The self-faint action resolver is reused for
+Explosion and Self-Destruct.
+
+Ordinary and special damage calculations are
+recomputed from the branch-specific state.
+
+Focus Sash survival is evaluated using the current
+target HP and maximum HP.
+
+A consumed Focus Sash is removed before any
+subsequent action calculation.
+
+The adapter uses a restricted item and ability
+allowlist.
+
+Unsupported status, field context, items, abilities
+and state-changing ordinary attacks are not
+silently treated as fully evaluated actions.
+
+Verification:
+
+- Adapter tests: 24/24.
+- Deterministic repetitions: 200/200.
+- Targeted regression suites: 7/7.
+- Protected files: 621/621.
+
+### B-3-4 - Independent reference comparison
+
+Reference engine:
+
+Pokemon Showdown gen4customgame.
+
+The initial reference matrix evaluated nine of
+ten scenarios.
+
+Results:
+
+- Reference battles: 288.
+- Noncritical comparisons: 271/271 matched.
+- Critical exclusions: 17.
+- Mismatches: 0.
+- Held scenarios: 1.
+
+The held fixture used Brick Break.
+
+The existing isSimpleAttack classification accepted
+Brick Break, but the adapter correctly rejected
+its onTryHit callback.
+
+The wall-removal mechanic is outside the current
+restricted ordinary attack coverage.
+
+The reference fixture was corrected to:
+
+Metagross Earthquake versus Golem Explosion.
+
+No source restriction was removed to make the
+reference comparison pass.
+
+Additional reference results:
+
+- Reference battles: 32/32.
+- Noncritical comparisons: 29/29 matched.
+- Critical exclusions: 3.
+- Second action executed: 29.
+- Mismatches: 0.
+
+Combined reference results:
+
+- Scenarios: 10/10.
+- Attack combinations: 5/5.
+- Reference battles: 320/320.
+- Noncritical comparisons: 300/300 matched.
+- Critical exclusions: 20.
+- Mismatches: 0.
+
+These results establish sampled outcome support
+agreement, not exact probability calibration.
+
+### B-3-5 - Persistent reference regression
+
+Added:
+
+tests/gen4_self_faint_turn_reference_test.js
+
+The reference regression independently reruns
+all ten scenarios using deterministic seeds.
+
+Scenarios:
+
+- Ordinary attack first.
+- Self-faint attack first.
+- Fixed damage first.
+- Self-faint versus fixed damage.
+- Self-faint versus self-faint.
+- Ghost immunity.
+- Target Focus Sash.
+- Focus Sash followed by Explosion.
+- Damp.
+- Equal-speed action order.
+
+The comparison checks:
+
+- Remaining own HP.
+- Remaining enemy HP.
+- Remaining own item.
+- Remaining enemy item.
+- First actor.
+- Faint order.
+- Actual executed actor sequence.
+
+Critical-hit trials are explicitly excluded
+from the current noncritical comparison.
+
+Persistent regression results:
+
+- Reference scenarios: 10/10.
+- Attack combinations: 5/5.
+- Reference battles: 320/320.
+- Noncritical comparisons: 300/300 matched.
+- Critical exclusions: 20.
+- Mismatches: 0.
+- Second action executed: 117.
+- Second action prevented: 183.
+- Focus Sash consumption observed: 56.
+- Damp blocked comparisons: 29.
+- Deterministic reference checks: 200/200.
+- Syntax validation: 5/5.
+- Existing regression suites: 8/8.
+- Expanded protected files: 1990/1990.
+- Knowledge history candidates: 17/17 preserved.
+- Unexpected new files: none.
+
+The expanded protection includes tracked and
+untracked repository files, excluding dependency
+directories, Git internals and reparse points.
+
+### Diagnostic output and authority
+
+The exchange exposes branch-specific HP, items,
+action records, faint order and probabilities.
+
+Aggregated metrics include:
+
+- expectedOwnHP
+- expectedEnemyHP
+- ownKOChance
+- enemyKOChance
+- bothKOChance
+- probabilitySum
+
+Held exchanges must not receive fabricated scores.
+
+Safety flags remain:
+
+- diagnosticOnly: true
+- executionAuthorized: false
+- formalEvidenceAuthorized: false
+- productionSelectionAuthorized: false
+- turnOutcomeCalculated: false
+- battleResultCalculated: false
+- residualCalculated: false
+
+Attack exchange completion does not establish
+complete battle-turn resolution.
+
+No production agent, Dolphin input handling or
+persistent inference data was modified.
+
+### Known limitations
+
+The current adapter is intentionally restricted.
+
+Remaining limitations include:
+
+- Critical-hit probability and damage.
+- Derived accuracy and evasion.
+- Status-dependent action prevention.
+- Weather and screen context.
+- Substitute.
+- Ability and item suppression.
+- Focus Band probability.
+- Recoil and draining attacks.
+- State-changing attack effects.
+- Complete move and ability legality.
+- Complete item and ability coverage.
+- Transient battle-state binding.
+- Remaining party counts.
+- Terminal battle result.
+- Residual damage and recovery.
+- Replacement requirements.
+- Strategic utility integration.
+
+Some unit-test fixtures use synthetic ability
+and species combinations to isolate mechanics.
+
+The custom-game reference does not establish
+complete competitive team legality.
+
+The restricted ability/item allowlist and ordinary
+move callback checks are not proof of exhaustive
+mechanics coverage.
+
+Protection and action availability are supplied
+conditions, not independently inferred observations.
+
+The reference test compares sampled outcomes
+against the predicted distribution support.
+
+It does not prove the exact frequency of every
+damage roll or action-order outcome.
+
+The tested Showdown simultaneous-faint behavior
+does not establish the exact Battle Revolution
+cartridge or tournament rule.
+
+### NEXT: BI010-3-E-4-B-4
+
+Implement remaining-party and terminal-state
+resolution for self-faint attack exchanges.
+
+Begin with a read-only audit of the existing
+attack_residual_resolution module and its tests.
+
+Reuse existing terminal and residual foundations
+where the interfaces and semantics are compatible.
+
+Required considerations:
+
+1. Explicit own and enemy remaining party counts.
+2. Distinction between active and reserve Pokemon.
+3. First and second action fainting.
+4. Both active Pokemon fainting.
+5. Battle termination before residual processing.
+6. Residual damage and recovery ordering.
+7. Replacement requirements.
+8. Unknown or unsupported terminal rules.
+9. Explicit separation of reference-engine rules
+   and Battle Revolution-specific rules.
+10. Preservation of branch probabilities.
+
+Do not assume that simultaneous final fainting
+always has the same result in every ruleset.
+
+Do not repeat completed B-1, B-2 or B-3 work
+without a specific regression or defect.
+
+### Remaining B-series development
+
+- B-1: COMPLETE.
+- B-2: COMPLETE.
+- B-3: COMPLETE within restricted diagnostic scope.
+- B-4: NEXT.
+- B-5: Shared strategic utility integration.
+- B-6: Legal action inventory integration.
+- B-7: Integrated verification and GitHub save.
+
+### Development procedure
+
+- Inspect existing source before implementation.
+- Reuse existing verified calculation foundations.
+- Minimize PowerShell paste operations.
+- Combine related work and validation.
+- Do not require manual source replacement.
+- Validate exact checkpoints and patch anchors.
+- Preserve unrelated files and knowledge history.
+- Back up modified files before writing.
+- Use UTF-8 without BOM.
+- Verify external command exit codes.
+- Verify syntax and deterministic behavior.
+- Run targeted regression suites.
+- Verify SHA256 protection.
+- Roll back only step-specific changes.
+- Commit only explicitly approved paths.
+- Verify remote HEAD after pushing.
+- Do not use force push or destructive cleanup.
+- Do not write development reports to Desktop.
+- Use the existing Documents archive location.
+- Do not modify production execution or persistent
+  inference data without explicit authorization.
+- Do not operate Dolphin during diagnostic work.
