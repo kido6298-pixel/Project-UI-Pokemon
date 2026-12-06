@@ -4103,3 +4103,4423 @@ without a specific regression or defect.
 - Do not modify production execution or persistent
   inference data without explicit authorization.
 - Do not operate Dolphin during diagnostic work.
+
+## B-4 Interim Development Checkpoint
+
+Checkpoint ID: B-4-INTERIM-CHECKPOINT-20261206
+
+Date: 2026-12-06
+
+### 1. Checkpoint status
+
+This checkpoint records the accumulated diagnostic Gen 4
+residual-mechanics development following the completed
+BI010-3-E-4-B-3 self-faint attack exchange checkpoint.
+
+Base branch: develop
+
+Base commit:
+0a1fb08cf7f44c254bc81e4b772bc50a4c4d0a78
+
+The current checkpoint is an intermediate development save.
+It is not a declaration that all B-4 mechanics are complete.
+
+The implementation and test files listed in this checkpoint
+were pending at the time of documentation generation.
+
+Git commit and remote publication require separate verification.
+
+### 2. Verified development inventory
+
+- New diagnostic source files: 23.
+- New persistent test files: 41.
+- Total pending development files: 64.
+- Source and test syntax checks: 64/64 PASS.
+- Pending test suites: 41/41 PASS.
+- Existing regression suites: 7/7 PASS.
+- Total test suites: 48/48 PASS.
+- Test suite failures: 0.
+- Existing production dependency scan hits: 0.
+- Source interface audits: 23/23 PASS.
+- Test coverage audits: 41/41 PASS.
+- Documentation baseline audits: 4/4 PASS.
+- Protected repository files before documentation: 2055.
+- Knowledge files preserved: 30/30.
+- Local and remote base HEAD alignment: PASS.
+
+These results were reported by B-4-INTERIM-SAVE-1 and
+B-4-INTERIM-SAVE-2-A.
+
+The source and test inventory below records the actual files
+and SHA256 hashes present during documentation generation.
+
+### 3. Development architecture
+
+The B-4 work extends the diagnostic battle-mechanics layer
+rather than replacing the existing production decision engine.
+
+The development separates:
+
+1. Attack exchange completion.
+2. Terminal-state assessment.
+3. Remaining-party and replacement requirements.
+4. Residual event scheduling.
+5. Individual residual effect calculation.
+6. Residual ordering and state projection.
+7. Berry eligibility and effect calculation.
+8. Confirmed state transitions.
+9. Reference comparisons and persistent regression tests.
+
+These boundaries must remain separate unless a subsequent
+integration step explicitly establishes their compatibility.
+
+A diagnostic result is not an observed battle event.
+A predicted state is not confirmed live battle information.
+A reference-supported outcome is not automatically authorized
+for production action selection.
+
+### 4. Terminal and residual processing
+
+The accumulated B-4 development includes diagnostic terminal
+assessment and residual scheduling infrastructure.
+
+The scheduler distinguishes individual events from atomic
+events and must not continue applying ordinary residual
+events to a branch after a terminal result has been reached.
+
+The implementation includes development modules for:
+
+- Terminal-state assessment after attack exchange.
+- Weather-related residual processing.
+- Burn, poison and toxic residual processing.
+- Held-item residual effects.
+- Flame Orb and Toxic Orb effects.
+- Ingrain and Aqua Ring recovery.
+- Leech Seed damage and recovery.
+- Binding damage and duration management.
+- Residual handler ordering.
+- Residual Update boundary integration.
+- Embargo-related residual handling.
+- Ability-suppression compatibility.
+
+The exact supported inputs and hold conditions are defined
+by the individual source modules.
+
+Do not infer complete mechanic coverage from this inventory.
+
+Unknown or unsupported state must remain explicitly unresolved.
+Do not silently substitute an assumed ability, item, duration,
+remaining-party count, or event order.
+
+### 5. Binding mechanics
+
+Binding development includes damage calculation, duration
+distribution, application, reapplication, switch restriction,
+and lifecycle reconciliation.
+
+Covered binding move identifiers include:
+
+- bind
+- wrap
+- firespin
+- whirlpool
+- sandtomb
+- magmastorm
+
+The development distinguishes the binding source's identity
+from species identity.
+
+A same-species replacement must not be treated as the same
+battle member.
+
+Binding duration and source activity are separate state
+requirements.
+
+The diagnostic switch lifecycle boundary must not be confused
+with exact internal Showdown event timing.
+
+The implementation must not claim complete switch legality
+from binding restriction alone.
+
+Persistent reference coverage includes basic mechanics,
+duration, switching, reapplication, lifecycle, and combined
+residual interactions.
+
+### 6. Berry mechanics
+
+Berry processing is separated into eligibility, effect
+calculation, and state/update-boundary integration.
+
+The diagnostic development includes:
+
+- HP recovery berries.
+- Major-status recovery berries.
+- Confusion-related recovery.
+- Pinch stat-boost berries.
+- Critical-rate and random-stat effects where supported.
+- Item suppression and ability compatibility.
+- Berry consumption boundaries.
+- Confusion lifecycle handling.
+
+Eligibility does not by itself establish successful
+consumption or completed effect application.
+
+Recovery amount calculation must remain distinct from
+actual state mutation.
+
+Confusion requests must remain distinct from successful
+confusion application and subsequent confusion resolution.
+
+Special-trigger berries must not be treated as ordinary
+HP-threshold Update berries without separate verification.
+
+The actual supported berry inventory and event boundaries
+are defined by the corresponding source modules and tests.
+
+### 7. Residual ordering and Update boundaries
+
+The diagnostic implementation distinguishes residual
+processing from subsequent Update handling.
+
+Berry activation must not be inserted after every individual
+HP change without evidence supporting that boundary.
+
+Weather, continuous recovery, held-item recovery, status
+damage, binding damage, and orb processing must retain
+their verified ordering relationships.
+
+Individual-event ordering and atomic-event handling must
+remain distinguishable.
+
+Where exact ordering probabilities are unavailable, do not
+invent a probability distribution merely to obtain a
+numerical prediction.
+
+Terminal checks, fainted-target handling, replacement
+requirements, and post-residual Update handling must be
+explicitly represented.
+
+### 8. Validation scope and limitations
+
+The completed tests establish the tested behavior of the
+diagnostic modules and their tested reference scenarios.
+
+Showdown reference agreement is not independent validation
+against a Generation IV cartridge or Pokemon Battle
+Revolution.
+
+Independent cartridge validation: NOT COMPLETED.
+
+Dolphin operation during this checkpoint: NONE.
+
+Production integration: NOT AUTHORIZED.
+
+The following must not be inferred from this checkpoint:
+
+- Complete B-4 mechanics coverage.
+- Complete ability coverage.
+- Complete held-item coverage.
+- Complete volatile-condition coverage.
+- Complete event-order probability calibration.
+- Complete switch legality.
+- Complete turn-outcome prediction.
+- Complete battle-result prediction.
+- Authorization to execute Dolphin input.
+- Authorization to create formal live battle evidence.
+- Authorization to modify production action selection.
+
+Existing diagnostic authorization flags must be preserved.
+
+A later integration step must verify every required state
+field and adapter boundary before production use.
+
+### 9. Development workflow
+
+The established development workflow remains mandatory:
+
+1. Verify the current branch and saved checkpoint.
+2. Inspect existing implementation before creating modules.
+3. Reuse existing validated functions where compatible.
+4. Avoid duplicate implementation and duplicate test files.
+5. Begin each uncertain mechanic with read-only investigation.
+6. Validate reference behavior before implementation.
+7. Implement narrowly scoped diagnostic functionality.
+8. Preserve explicit unsupported-state handling.
+9. Add deterministic tests and persistent reference tests.
+10. Run relevant existing regression suites.
+11. Protect all unrelated repository files by SHA256.
+12. Back up approved existing files before modifying them.
+13. Restrict rollback to files modified by the current step.
+14. Do not overwrite existing knowledge or development history.
+15. Use explicit file inventories for staging and commits.
+16. Verify local and remote commit alignment after publication.
+
+PowerShell operations should be consolidated where practical
+to reduce manual paste operations.
+
+The operator should not be required to edit implementation
+source manually.
+
+After a successful execution result, continue to the next
+defined development step without redundant confirmation.
+
+Do not rerun completed development steps unless a regression,
+unresolved defect, or checkpoint inconsistency requires it.
+
+Do not use broad staging commands, destructive repository
+cleanup, force pushes, or uncontrolled source replacement.
+
+Do not create Desktop output unless explicitly requested.
+
+### 10. Resume instructions
+
+At documentation generation time:
+
+- B-4-INTERIM-SAVE-1: COMPLETE.
+- B-4-INTERIM-SAVE-2-A: COMPLETE.
+- B-4-INTERIM-SAVE-2-B: documentation update in progress.
+- B-4-INTERIM-SAVE-3: pending save-preparation verification.
+- B-4-INTERIM-SAVE-4: pending commit and remote publication.
+
+After successful publication, verify the new saved HEAD
+and resume from a remaining B-4 development gap review.
+
+Do not assume that the remaining B-4 work is complete.
+Do not restart the completed B-3 implementation.
+Do not advance to B-5 merely because the intermediate
+checkpoint has been saved.
+
+The next implementation target must be selected from the
+actual remaining coverage gaps and existing source inventory.
+
+### 11. Pending source inventory and interface reference
+
+The following entries are mechanically extracted from the local source files.
+They are interface navigation aids, not a substitute for the implementation.
+
+#### src/gen4_berry_consumption.js
+
+- SHA256: F40DEFB1DDF4E472E4E365FA8A5749C30F4E57DBDE8D3782EAB0066FA888B462
+- Source lines: 606
+
+Dependencies:
+- ./gen4_berry_effect
+- ./gen4_berry_eligibility
+- ./gen4_berry_stat_effect
+- ./gen4_berry_status_effect
+- ./gen4_confusion_lifecycle
+- pokemon-showdown
+
+Declared functions:
+- consumedState
+- evaluateBerryConsumption
+- evaluated
+- exactKeys
+- held
+- id
+- isObject
+- makeOutcome
+- result
+- unchanged
+- validState
+
+Export declaration context:
+
+~~~javascript
+module.exports = {
+    SUPPORTED,
+    evaluateBerryConsumption
+};
+~~~
+
+Diagnostic authorization anchors:
+
+~~~text
+91: diagnosticOnly: true,
+95: executionAuthorized: false,
+96: formalEvidenceAuthorized: false,
+97: productionSelectionAuthorized: false,
+101: turnOutcomeCalculated: false,
+102: battleResultCalculated: false
+~~~
+
+Hold and unsupported-state anchors:
+
+~~~text
+106: function held(reason, extra = {}) {
+202: return held("invalid_input");
+206: return held("invalid_or_incomplete_state");
+211: return held("unsupported_boundary");
+223: return held("unknown_external_interaction");
+231: return held("unsupported_confusion_resolution");
+280: return held("invalid_generated_transition");
+308: return held("unknown_or_unsupported_item", {
+318: return held("unsupported_berry_trigger", {
+341: return held("eligibility_held", {
+390: return held("effect_held", {
+439: return held("confusion_lifecycle_held", {
+495: return held(
+~~~
+
+#### src/gen4_berry_effect.js
+
+- SHA256: 00A851D10AAFEA819468EC4D135C21AFC0C4B8872482930F9AC04A8D075F594A
+- Source lines: 215
+
+Dependencies:
+- ./gen4_berry_eligibility
+- pokemon-showdown
+
+Declared functions:
+- calculateRecoveryBerryEffect
+- held
+- id
+- isObject
+- result
+- validBaseHP
+
+Export declaration context:
+
+~~~javascript
+module.exports = {
+    FLAVOR_MINUS_STATS,
+    calculateRecoveryBerryEffect
+};
+~~~
+
+Diagnostic authorization anchors:
+
+~~~text
+61: diagnosticOnly: true,
+66: probabilityCalculated: false,
+67: executionAuthorized: false,
+68: formalEvidenceAuthorized: false,
+69: productionSelectionAuthorized: false,
+70: turnOutcomeCalculated: false,
+71: battleResultCalculated: false
+~~~
+
+Hold and unsupported-state anchors:
+
+~~~text
+75: function held(reason, extra = {}) {
+87: return held("invalid_input");
+98: return held("unsupported_input_field");
+122: return held("eligibility_held", context);
+126: return held("unsupported_recovery_berry", context);
+143: return held(
+144: "unknown_external_consumption_state",
+161: return held("invalid_base_max_hp", context);
+183: return held("unknown_nature", context);
+189: return held("unknown_nature", context);
+~~~
+
+#### src/gen4_berry_eligibility.js
+
+- SHA256: 001CDB86D804FB4804BF3D631E0CF7E443F434B417DB140CCB1BEDB59F304EF5
+- Source lines: 403
+
+Dependencies:
+- pokemon-showdown
+
+Declared functions:
+- evaluateBerryEligibility
+- evaluated
+- held
+- id
+- isObject
+- knownAbility
+- result
+- validHP
+
+Export declaration context:
+
+~~~javascript
+module.exports = {
+    RECOVERY_BERRIES,
+    STATUS_BERRIES,
+    STAT_BERRIES,
+    SUPPORTED_BERRIES,
+    SPECIAL_TRIGGER_BERRIES,
+    evaluateBerryEligibility
+};
+~~~
+
+Diagnostic authorization anchors:
+
+~~~text
+83: diagnosticOnly: true,
+87: probabilityCalculated: false,
+88: executionAuthorized: false,
+89: formalEvidenceAuthorized: false,
+90: productionSelectionAuthorized: false
+~~~
+
+Hold and unsupported-state anchors:
+
+~~~text
+94: function held(reason, extra = {}) {
+130: return held("invalid_input");
+150: return held("unsupported_input_field");
+165: return held("invalid_hp");
+169: return held("unknown_trigger_boundary");
+175: return held("unknown_item");
+193: return held("invalid_item", context);
+202: return held(
+203: "unknown_or_non_gen4_item",
+217: return held(
+239: return held(
+240: "unknown_or_non_gen4_ability",
+250: return held(
+251: "unknown_suppression_state",
+297: return held(
+298: "unknown_status",
+307: return held(
+308: "unknown_confusion_state",
+357: return held(
+358: "unknown_gluttony_activation_state",
+~~~
+
+#### src/gen4_berry_stat_effect.js
+
+- SHA256: 73F3710F1D2D33113B6FBF9266BC55470D7D42FA56A5A73B0CE85D76006430AF
+- Source lines: 329
+
+Dependencies:
+- ./gen4_berry_eligibility
+
+Declared functions:
+- calculateStatBerryEffect
+- evaluated
+- held
+- id
+- isObject
+- outcome
+- result
+- validBoosts
+
+Export declaration context:
+
+~~~javascript
+module.exports = {
+    STATS,
+    calculateStatBerryEffect
+};
+~~~
+
+Diagnostic authorization anchors:
+
+~~~text
+54: diagnosticOnly: true,
+56: probabilityCalculated: status === "evaluated",
+64: executionAuthorized: false,
+65: formalEvidenceAuthorized: false,
+66: productionSelectionAuthorized: false,
+67: turnOutcomeCalculated: false,
+68: battleResultCalculated: false
+~~~
+
+Hold and unsupported-state anchors:
+
+~~~text
+72: function held(reason, extra = {}) {
+89: return held("invalid_input");
+103: return held("unsupported_input_field");
+113: return held("unsupported_stat_berry", {
+119: return held("unknown_or_invalid_boosts", {
+125: return held("unknown_focus_energy", {
+148: return held("eligibility_held", context);
+203: return held(
+230: return held(
+231: "unknown_external_consumption_state",
+250: return held(
+302: return held(
+~~~
+
+#### src/gen4_berry_status_effect.js
+
+- SHA256: 3AF0EC4DC73ED6A3DE901A3A0D338E1A3C4FD82563CA6081307D27D25203D797
+- Source lines: 219
+
+Dependencies:
+- ./gen4_berry_eligibility
+
+Declared functions:
+- calculateStatusBerryEffect
+- held
+- id
+- isObject
+- noEffect
+- result
+
+Export declaration context:
+
+~~~javascript
+module.exports = {
+    calculateStatusBerryEffect
+};
+~~~
+
+Diagnostic authorization anchors:
+
+~~~text
+55: diagnosticOnly: true,
+61: probabilityCalculated: false,
+62: executionAuthorized: false,
+63: formalEvidenceAuthorized: false,
+64: productionSelectionAuthorized: false,
+65: turnOutcomeCalculated: false,
+66: battleResultCalculated: false
+~~~
+
+Hold and unsupported-state anchors:
+
+~~~text
+70: function held(reason, extra = {}) {
+89: return held("invalid_input");
+100: return held("unsupported_input_field");
+106: return held("unsupported_status_berry", {
+115: return held("unknown_major_status", {
+121: return held("unknown_confusion_state", {
+146: return held("eligibility_held", context);
+157: return held(
+158: "unknown_external_consumption_state",
+186: return held(
+~~~
+
+#### src/gen4_berry_update_boundary.js
+
+- SHA256: 1B3CC4AD8E2D5BF261CEA1673F3EE41008BA36309CB76B4C44AB47344EB8E5E7
+- Source lines: 432
+
+Dependencies:
+- ./gen4_berry_consumption
+
+Declared functions:
+- classify
+- evaluateBerryUpdateBoundary
+- exactKeys
+- flags
+- getOrders
+- held
+- validBench
+- validHP
+- validSpeed
+
+Export declaration context:
+
+~~~javascript
+module.exports = {
+    PHASES,
+    evaluateBerryUpdateBoundary
+};
+~~~
+
+Diagnostic authorization anchors:
+
+~~~text
+27: diagnosticOnly: true,
+29: executionAuthorized: false,
+30: formalEvidenceAuthorized: false,
+31: productionSelectionAuthorized: false,
+33: residualCalculated: false,
+34: turnOutcomeCalculated: false,
+35: battleResultCalculated: false
+~~~
+
+Hold and unsupported-state anchors:
+
+~~~text
+39: function held(reason, detail = null) {
+158: return held("invalid_input");
+165: return held("update_boundary_unconfirmed");
+173: return held("invalid_state");
+180: return held("invalid_bench");
+187: return held("invalid_controls");
+197: return held("invalid_side_control", side);
+206: return held("unresolved_side_control", side);
+215: return held("invalid_branch_budget");
+227: return held("remaining_party_unresolved");
+235: return held("effective_speed_unresolved");
+239: return held("branch_budget_exceeded");
+273: return held(
+289: return held(
+305: return held(
+322: return held(
+334: return held("branch_budget_exceeded");
+407: return held("probability_not_conserved");
+~~~
+
+#### src/gen4_binding_lifecycle.js
+
+- SHA256: B743AD8A9846F92785F1814B1A722F46061C052316B6F68B814AB6A887401BEC
+- Source lines: 304
+
+Dependencies:
+- ./gen4_residual_binding_event
+
+Declared functions:
+- clearBinding
+- held
+- identity
+- object
+- opposite
+- readBinding
+- reconcileBindingAfterSwitch
+- validMember
+- validState
+
+Export declaration context:
+
+~~~javascript
+module.exports = {
+    reconcileBindingAfterSwitch
+};
+~~~
+
+Diagnostic authorization anchors:
+
+~~~text
+49: diagnosticOnly: true,
+50: executionAuthorized: false,
+51: formalEvidenceAuthorized: false,
+52: productionSelectionAuthorized: false
+293: residualCalculated: false,
+294: diagnosticOnly: true,
+295: executionAuthorized: false,
+296: formalEvidenceAuthorized: false,
+297: productionSelectionAuthorized: false
+~~~
+
+Hold and unsupported-state anchors:
+
+~~~text
+44: function held(reason) {
+151: return held("binding_lifecycle_invalid_input");
+155: return held("binding_lifecycle_switch_unconfirmed");
+162: return held("binding_lifecycle_switch_kind_unsupported");
+166: return held("binding_lifecycle_transfer_unknown");
+182: return held("binding_lifecycle_identity_mismatch");
+190: return held("binding_lifecycle_entry_unresolved");
+197: return held("binding_lifecycle_replacement_unconfirmed");
+207: return held("binding_lifecycle_outgoing_invalid");
+221: return held("binding_lifecycle_state_unknown");
+227: return held("binding_lifecycle_incoming_binding_unresolved");
+248: return held("binding_lifecycle_source_unresolved");
+260: return held("binding_lifecycle_transition_unresolved");
+~~~
+
+#### src/gen4_binding_state.js
+
+- SHA256: 6A8E40D434C59632BD1E104CAC5DE45EB08B43C7EEDC64B8E859BF6CD33542B3
+- Source lines: 509
+
+Dependencies:
+- ./gen4_residual_binding_event
+- pokemon-showdown
+
+Declared functions:
+- evaluateBindingSwitchRestriction
+- evaluated
+- getBindingDurationDistribution
+- held
+- id
+- initializeBinding
+- object
+- opposite
+- readAbility
+- readBinding
+- readEffectiveItem
+- readFlag
+- result
+- validHP
+- validIdentity
+- validState
+
+Export declaration context:
+
+~~~javascript
+module.exports = {
+    getBindingDurationDistribution,
+    initializeBinding,
+    evaluateBindingSwitchRestriction
+};
+~~~
+
+Diagnostic authorization anchors:
+
+~~~text
+56: diagnosticOnly: true,
+57: executionAuthorized: false
+70: diagnosticOnly: true,
+71: executionAuthorized: false,
+72: productionSelectionAuthorized: false
+441: diagnosticOnly: true,
+442: executionAuthorized: false,
+443: productionSelectionAuthorized: false
+~~~
+
+Hold and unsupported-state anchors:
+
+~~~text
+51: function held(reason) {
+269: return held("binding_source_invalid");
+275: return held("binding_source_item_unknown");
+305: return held("binding_initialization_invalid");
+309: return held("binding_application_unconfirmed");
+325: return held("binding_participant_fainted");
+336: return held("binding_participant_identity_unknown");
+342: return held("binding_target_state_unknown");
+361: return held(
+419: return held("binding_switch_input_invalid");
+426: return held("binding_switch_target_fainted");
+432: return held("binding_switch_state_unknown");
+466: return held("binding_switch_context_unknown");
+482: return held("binding_switch_source_unknown");
+488: return held("binding_switch_item_unknown");
+~~~
+
+#### src/gen4_confusion_lifecycle.js
+
+- SHA256: 3F21F4F2A54AF4BCD394EC2C0FE4E6E59DA205014305A5EEF8BD802FCE71AC28
+- Source lines: 407
+
+Dependencies:
+- pokemon-showdown
+
+Declared functions:
+- branch
+- clearConfusion
+- evaluateConfusionApplication
+- evaluateConfusionBeforeMove
+- evaluateConfusionSwitchOut
+- evaluateConfusionUpdate
+- evaluated
+- exactKeys
+- hasOwnTempo
+- held
+- isObject
+- removed
+- result
+- unchanged
+- validState
+
+Export declaration context:
+
+~~~javascript
+module.exports = {
+    INITIAL_COUNTERS,
+    evaluateConfusionApplication,
+    evaluateConfusionBeforeMove,
+    evaluateConfusionUpdate,
+    evaluateConfusionSwitchOut
+};
+~~~
+
+Diagnostic authorization anchors:
+
+~~~text
+110: diagnosticOnly: true,
+118: executionAuthorized: false,
+119: formalEvidenceAuthorized: false,
+120: productionSelectionAuthorized: false,
+121: turnOutcomeCalculated: false,
+122: battleResultCalculated: false
+~~~
+
+Hold and unsupported-state anchors:
+
+~~~text
+126: function held(reason) {
+147: return held("invalid_generated_transition");
+184: return held("invalid_input");
+190: return held("invalid_state");
+200: return held("unknown_application_context");
+267: return held("invalid_input");
+273: return held("invalid_state");
+277: return held("confusion_boundary_unconfirmed");
+293: return held("own_tempo_update_unresolved");
+335: return held("invalid_input");
+341: return held("invalid_state");
+345: return held("update_boundary_unconfirmed");
+374: return held("invalid_input");
+380: return held("invalid_state");
+387: return held("switch_context_unresolved");
+~~~
+
+#### src/gen4_residual_binding_event.js
+
+- SHA256: E0077F5DC4CA575BEEE2D9183471FCD66BCEB402A91744F5D11BEAC27ECE6A88
+- Source lines: 370
+
+Dependencies:
+- pokemon-showdown
+
+Declared functions:
+- clearBinding
+- clone
+- createBindingResidualEvents
+- effectiveAbility
+- evaluated
+- held
+- id
+- object
+- opposite
+- readBinding
+- resolveBindingResidualEvent
+- setHP
+- validEvent
+- validHP
+- validIdentity
+
+Export declaration context:
+
+~~~javascript
+module.exports = {
+    BINDING_MOVES,
+    createBindingResidualEvents,
+    resolveBindingResidualEvent
+};
+~~~
+
+Diagnostic authorization anchors:
+
+~~~text
+~~~
+
+Hold and unsupported-state anchors:
+
+~~~text
+44: function held(reason) {
+214: return held("invalid_binding_event_input");
+233: return held("binding_state_unknown");
+250: return held("binding_duration_unknown");
+258: return held("binding_context_unsupported");
+275: return held("binding_source_identity_unknown");
+301: return held("binding_source_activity_unknown");
+316: return held("binding_target_ability_unknown");
+337: return held("binding_base_max_hp_unknown");
+~~~
+
+#### src/gen4_residual_effective_ability.js
+
+- SHA256: 9F8505FA2B727741042654F500C81D9F880A491B5C70D8A2E3918A7105074917
+- Source lines: 112
+
+Dependencies:
+- ./gen4_effect_suppression
+- pokemon-showdown
+
+Declared functions:
+- id
+- readFlag
+- resolveResidualEffectiveAbility
+
+Export declaration context:
+
+~~~javascript
+module.exports = Object.freeze({
+    resolveResidualEffectiveAbility
+});
+~~~
+
+Diagnostic authorization anchors:
+
+~~~text
+~~~
+
+Hold and unsupported-state anchors:
+
+~~~text
+~~~
+
+#### src/gen4_residual_embargo_event.js
+
+- SHA256: D027FD64D511999EEA10FB47E48DA9AA0194308FD876C843BF8851F7A5DE4F09
+- Source lines: 260
+
+Dependencies:
+- No literal require dependency found.
+
+Declared functions:
+- createEmbargoResidualEvents
+- held
+- isRecord
+- readEmbargo
+- resolved
+- resolveEmbargoResidualEvent
+
+Export declaration context:
+
+~~~javascript
+module.exports = {
+    INITIAL_DURATION,
+    createEmbargoResidualEvents,
+    resolveEmbargoResidualEvent
+};
+~~~
+
+Diagnostic authorization anchors:
+
+~~~text
+~~~
+
+Hold and unsupported-state anchors:
+
+~~~text
+13: function held(reason) {
+170: return held("invalid_embargo_input");
+182: return held("invalid_embargo_event");
+197: return held("invalid_pokemon_state:" + side);
+206: return held("uncloneable_embargo_state");
+221: return held(current.reason);
+~~~
+
+#### src/gen4_residual_handler_order.js
+
+- SHA256: 7ECB185563C73669D11C07E37524288F57A47604EE763E7506AE8C3AA2F773B1
+- Source lines: 293
+
+Dependencies:
+- No literal require dependency found.
+
+Declared functions:
+- compareResidualHandlers
+- evaluateResidualHandlerOrder
+- exactKeys
+- factorialWithinLimit
+- flags
+- held
+- permutations
+- record
+- validInteger
+
+Export declaration context:
+
+~~~javascript
+module.exports = Object.freeze({
+    compareResidualHandlers,
+    evaluateResidualHandlerOrder
+});
+~~~
+
+Diagnostic authorization anchors:
+
+~~~text
+19: diagnosticOnly:true,
+23: residualCalculated:false,
+26: executionAuthorized:false,
+27: formalEvidenceAuthorized:false,
+28: productionSelectionAuthorized:false,
+29: turnOutcomeCalculated:false,
+30: battleResultCalculated:false
+~~~
+
+Hold and unsupported-state anchors:
+
+~~~text
+34: function held(reason) {
+98: return held("invalid_input");
+105: return held("order_evidence_unconfirmed");
+115: return held("invalid_speed_evidence");
+119: return held("invalid_branch_budget");
+126: return held("invalid_events");
+136: return held("invalid_handler_metadata");
+144: return held("invalid_event");
+152: return held("invalid_event_id");
+163: return held("invalid_handler_priority");
+170: return held("invalid_event_mode");
+177: return held("invalid_event_side");
+184: return held("invalid_atomic_side");
+229: return held("branch_budget_exceeded");
+~~~
+
+#### src/gen4_residual_item_event.js
+
+- SHA256: 0AE3B8E625A618FDA53382C8EBDD8723A11AF12A630F52F348506D147E564A64
+- Source lines: 321
+
+Dependencies:
+- ./end_turn_v06
+- ./gen4_berry_eligibility
+- ./gen4_residual_effective_ability
+- pokemon-showdown
+
+Declared functions:
+- createHeldItemResidualEvents
+- effectiveAbility
+- effectiveTypes
+- held
+- id
+- resolved
+- resolveHeldItemResidualEvent
+
+Export declaration context:
+
+~~~javascript
+module.exports = Object.freeze({
+    createHeldItemResidualEvents,
+    resolveHeldItemResidualEvent
+});
+~~~
+
+Diagnostic authorization anchors:
+
+~~~text
+~~~
+
+Hold and unsupported-state anchors:
+
+~~~text
+47: function held(reason) {
+137: return held("unsupported_held_item_event");
+166: return held("held_item_state_conflict");
+175: return held("held_item_unknown");
+190: return held(
+198: return held("effective_ability_unknown");
+204: return held("effective_types_unknown");
+219: return held("item_suppression_unknown");
+248: return held(
+~~~
+
+#### src/gen4_residual_orb_event.js
+
+- SHA256: B4B4E8A26BD9CC612C200449FDFFCEC9A1A0816B3013DD17A34D248D3E4B0E7D
+- Source lines: 423
+
+Dependencies:
+- ./end_turn_v06
+- ./gen4_berry_eligibility
+- ./gen4_residual_effective_ability
+- pokemon-showdown
+
+Declared functions:
+- createOrbResidualEvents
+- effectiveAbility
+- effectiveTypes
+- effectiveWeather
+- held
+- id
+- resolved
+- resolveOrbResidualEvent
+
+Export declaration context:
+
+~~~javascript
+module.exports = Object.freeze({
+    createOrbResidualEvents,
+    resolveOrbResidualEvent
+});
+~~~
+
+Diagnostic authorization anchors:
+
+~~~text
+~~~
+
+Hold and unsupported-state anchors:
+
+~~~text
+46: function held(reason) {
+201: return held("unsupported_orb_event");
+230: return held("held_item_state_conflict");
+239: return held("held_item_unknown");
+251: return held(
+259: return held("effective_ability_unknown");
+273: return held("item_suppression_unknown");
+286: return held("status_unknown");
+293: return held("status_unknown");
+301: return held("status_state_conflict");
+312: return held("unsupported_status");
+324: return held("effective_types_unknown");
+330: return held("effective_weather_unknown");
+340: return held(
+~~~
+
+#### src/gen4_residual_ordered_schedule.js
+
+- SHA256: B3A9575B0E66E8CD82EE0425F58F34B737C91A236E0DB8297D16C071879B3A89
+- Source lines: 277
+
+Dependencies:
+- ./gen4_residual_handler_order
+
+Declared functions:
+- evaluateOrderedResidualSchedule
+- exactKeys
+- held
+
+Export declaration context:
+
+~~~javascript
+module.exports=Object.freeze({
+    evaluateOrderedResidualSchedule
+});
+~~~
+
+Diagnostic authorization anchors:
+
+~~~text
+8: diagnosticOnly:true,
+9: executionAuthorized:false,
+10: formalEvidenceAuthorized:false,
+11: productionSelectionAuthorized:false,
+12: residualCalculated:false,
+13: turnOutcomeCalculated:false,
+14: battleResultCalculated:false
+~~~
+
+Hold and unsupported-state anchors:
+
+~~~text
+17: function held(reason,detail=null) {
+46: return held("invalid_input");
+53: return held("resolver_unavailable");
+61: return held("invalid_order_evidence");
+71: return held("invalid_branch_budget");
+82: return held(
+94: return held("invalid_order_probability");
+110: return held("invalid_order_branch_count");
+120: return held("branch_budget_exceeded");
+141: return held("invalid_order_branch");
+161: return held("event_identity_conflict");
+170: return held("branch_budget_exceeded");
+184: return held(
+196: return held("invalid_schedule_branch_count");
+202: return held("branch_budget_exceeded");
+213: return held("branch_probability_invalid");
+224: return held("branch_budget_exceeded");
+237: return held("probability_mass_invalid");
+~~~
+
+#### src/gen4_residual_recovery_event.js
+
+- SHA256: A9C000283D604CB87698AC13CE78A41304CC1AD5F0DA0EE8245D5BF8E83981F1
+- Source lines: 471
+
+Dependencies:
+- pokemon-showdown
+
+Declared functions:
+- baseAmount
+- createRecoveryResidualEvents
+- effectiveAbility
+- effectiveItem
+- held
+- id
+- opposite
+- readEffect
+- readFlag
+- readSeedRecipient
+- resolved
+- resolveLeechSeed
+- resolveRecoveryResidualEvent
+- resolveSelfRecovery
+- rootAmount
+- setHP
+- validateHP
+- validateOrder
+
+Export declaration context:
+
+~~~javascript
+module.exports = Object.freeze({
+    createRecoveryResidualEvents,
+    resolveRecoveryResidualEvent
+});
+~~~
+
+Diagnostic authorization anchors:
+
+~~~text
+~~~
+
+Hold and unsupported-state anchors:
+
+~~~text
+37: function held(reason) {
+310: return held("recovery_item_or_ability_unknown:" + side);
+329: return held("leech_seed_source_slot_unknown");
+345: return held("leech_seed_effective_ability_unknown");
+359: return held("leech_seed_item_interaction_pending");
+365: return held("leech_seed_heal_block_unknown");
+420: return held("unsupported_recovery_event");
+429: return held("unsupported_recovery_event");
+447: return held("recovery_effect_state_unknown");
+~~~
+
+#### src/gen4_residual_scheduler.js
+
+- SHA256: FD0D2BAB530603BBDDBEE964424DEF9E9F5F972486F26B68F7928996CF0C18E3
+- Source lines: 531
+
+Dependencies:
+- ./gen4_residual_ordered_schedule
+
+Declared functions:
+- classify
+- evaluateHandlerOrderedResidualSchedule
+- evaluateResidualSchedule
+- evaluateScheduleInternal
+- exactKeys
+- expectedHP
+- flags
+- held
+- probabilityOf
+- validateBench
+- validatePokemon
+- validateResolution
+- validateSchedule
+- validateState
+
+Export declaration context:
+
+~~~javascript
+module.exports = Object.freeze({
+    evaluateResidualSchedule,
+    evaluateHandlerOrderedResidualSchedule
+});
+~~~
+
+Diagnostic authorization anchors:
+
+~~~text
+76: diagnosticOnly:true,
+77: executionAuthorized:false,
+78: formalEvidenceAuthorized:false,
+79: productionSelectionAuthorized:false,
+80: turnOutcomeCalculated:false,
+81: battleResultCalculated:false
+502: residualCalculated:false,
+~~~
+
+Hold and unsupported-state anchors:
+
+~~~text
+85: function held(reason) {
+326: return held("initial_party_count_unknown");
+369: return held(
+378: return held("branch_budget_exceeded");
+391: return held(
+404: return held(
+437: return held("branch_budget_exceeded");
+~~~
+
+#### src/gen4_residual_status_event.js
+
+- SHA256: 99A1F917404F62F2B52EF663889386F98D777977D91CCF5FCCB7EB7589AEC63D
+- Source lines: 233
+
+Dependencies:
+- ./status_residual
+
+Declared functions:
+- createStatusResidualEvents
+- held
+- id
+- resolved
+- resolveStatusResidualEvent
+
+Export declaration context:
+
+~~~javascript
+module.exports = Object.freeze({
+    createStatusResidualEvents,
+    resolveStatusResidualEvent
+});
+~~~
+
+Diagnostic authorization anchors:
+
+~~~text
+~~~
+
+Hold and unsupported-state anchors:
+
+~~~text
+25: function held(reason) {
+81: return held("unsupported_status_event");
+116: return held("unsupported_status:" + status);
+133: return held("effective_ability_unknown");
+144: return held("ability_state_conflict");
+152: return held("ability_suppression_unresolved");
+159: return held("toxic_counter_unknown");
+~~~
+
+#### src/gen4_residual_update_integration.js
+
+- SHA256: 5279BD1E08912932E239B840798DFC326364A9825BEFA4DDE1BBFF64DB0E2072
+- Source lines: 639
+
+Dependencies:
+- ./gen4_berry_update_boundary
+- ./gen4_residual_binding_event
+- ./gen4_residual_embargo_event
+- ./gen4_residual_item_event
+- ./gen4_residual_orb_event
+- ./gen4_residual_recovery_event
+- ./gen4_residual_scheduler
+- ./gen4_residual_status_event
+- ./gen4_residual_update_projection
+- ./gen4_residual_weather_event
+
+Declared functions:
+- charge
+- classify
+- createSchedule
+- evaluateResidualUpdateIntegration
+- exactKeys
+- held
+- record
+- runResidual
+- runUpdate
+- speedEvidenceChanged
+- validBench
+
+Export declaration context:
+
+~~~javascript
+module.exports = {
+    evaluateResidualUpdateIntegration
+};
+~~~
+
+Diagnostic authorization anchors:
+
+~~~text
+54: diagnosticOnly:true,
+56: executionAuthorized:false,
+57: formalEvidenceAuthorized:false,
+58: productionSelectionAuthorized:false,
+61: residualCalculated:false,
+62: turnOutcomeCalculated:false,
+63: battleResultCalculated:false
+~~~
+
+Hold and unsupported-state anchors:
+
+~~~text
+78: function held(reason,detail = null) {
+186: return held("unknown_residual_event");
+231: return held("invalid_input");
+238: return held("integration_scope_unconfirmed");
+247: return held("invalid_state");
+254: return held("invalid_bench");
+264: return held("residual_order_unresolved");
+277: return held("invalid_phase_controls");
+285: return held("invalid_branch_budget");
+296: return held(
+306: return held("remaining_party_unresolved");
+345: return held(
+358: return held("branch_budget_exceeded");
+373: return held(
+380: return held("branch_budget_exceeded");
+397: return held(
+415: return held(
+449: return held("branch_budget_exceeded");
+463: return held(
+470: return held("branch_budget_exceeded");
+485: return held(
+537: return held(
+557: return held(
+579: return held("probability_mass_invalid");
+~~~
+
+#### src/gen4_residual_update_projection.js
+
+- SHA256: 29CEA955EA78022EE30C056F533A4C15296AA17586C3A319E5946323443E8F85
+- Source lines: 467
+
+Dependencies:
+- node:util
+
+Declared functions:
+- applyBerryState
+- evaluated
+- exactKeys
+- held
+- id
+- own
+- projectBerryState
+- record
+- same
+- validateState
+- volatileActivity
+
+Export declaration context:
+
+~~~javascript
+module.exports = {
+    STATE_KEYS,
+    projectBerryState,
+    applyBerryState
+};
+~~~
+
+Diagnostic authorization anchors:
+
+~~~text
+43: diagnosticOnly:true,
+45: executionAuthorized:false,
+46: formalEvidenceAuthorized:false,
+47: productionSelectionAuthorized:false,
+49: turnOutcomeCalculated:false,
+50: battleResultCalculated:false
+~~~
+
+Hold and unsupported-state anchors:
+
+~~~text
+87: function held(reason,detail = null) {
+209: return held("invalid_pokemon");
+216: return held("invalid_config");
+223: return held("invalid_volatiles");
+230: return held(
+240: return held("invalid_projected_state");
+255: return held(
+267: return held("fainted_state_conflict");
+274: return held("ability_suppression_conflict");
+294: return held(
+301: return held(
+321: return held("embargo_duration_unresolved");
+331: return held("confusion_counter_conflict");
+345: return held("invalid_updated_state");
+355: return held(
+369: return held("invalid_hp_transition");
+379: return held("invalid_item_transition");
+386: return held("invalid_status_transition");
+453: return held(
+~~~
+
+#### src/gen4_residual_weather_event.js
+
+- SHA256: BC697AF6497B9E5FCA74A08AD3173ED7EAAAF01B84CB4DFF8F0D4062A74DB2EE
+- Source lines: 413
+
+Dependencies:
+- ./end_turn_v06
+- ./gen4_berry_eligibility
+- pokemon-showdown
+
+Declared functions:
+- clearStatus
+- createWeatherResidualEvent
+- effectiveAbility
+- effectiveTypes
+- held
+- id
+- resolved
+- resolveWeatherResidualEvent
+- synchronizeHP
+- validateHP
+- weatherOnly
+
+Export declaration context:
+
+~~~javascript
+module.exports = Object.freeze({
+    createWeatherResidualEvent,
+    resolveWeatherResidualEvent
+});
+~~~
+
+Diagnostic authorization anchors:
+
+~~~text
+~~~
+
+Hold and unsupported-state anchors:
+
+~~~text
+42: function held(reason) {
+244: return held("unsupported_weather_event");
+263: return held("weather_unknown");
+269: return held("unsupported_weather");
+283: return held("weather_expiration_pending");
+290: return held("weather_suppression_unknown");
+308: return held(
+333: return held(
+351: return held(
+374: return held(
+~~~
+
+#### src/gen4_self_faint_terminal.js
+
+- SHA256: 076842628DD75B9026A176A9E71A3EF4D48FBAFAC23E440121EB17940DA3F0B5
+- Source lines: 378
+
+Dependencies:
+- ./attack_residual_resolution
+
+Declared functions:
+- evaluateExchangeTerminal
+- held
+- holdExchange
+- resolveTerminalAfterExchange
+- validateBench
+- validateHP
+- validateKeys
+
+Export declaration context:
+
+~~~javascript
+module.exports = Object.freeze({
+    RULES,
+    resolveTerminalAfterExchange,
+    evaluateExchangeTerminal
+});
+~~~
+
+Diagnostic authorization anchors:
+
+~~~text
+13: diagnosticOnly:true,
+14: executionAuthorized:false,
+15: formalEvidenceAuthorized:false,
+16: productionSelectionAuthorized:false,
+17: turnOutcomeCalculated:false,
+18: residualCalculated:false,
+78: battleResultCalculated:false,
+213: battleResultCalculated:
+270: exchange.diagnosticOnly !== true ||
+271: exchange.executionAuthorized !== false ||
+272: exchange.productionSelectionAuthorized !== false ||
+273: exchange.formalEvidenceAuthorized !== false
+364: battleResultCalculated:
+~~~
+
+Hold and unsupported-state anchors:
+
+~~~text
+64: function held(reason, rule) {
+111: return held(
+129: ...held(
+172: return held(
+252: ...held(reason,rule),
+~~~
+
+### 12. Persistent test inventory
+
+All 41 pending test suites passed the interim verification.
+The anchors below describe test declarations and acceptance conditions.
+They are not newly executed test results.
+
+#### tests/gen4_berry_confusion_integration_reference_test.js
+
+- SHA256: 941C8F1784CF884FA360CD536F1059BA99B4C524E8A91AFF24ECAA939052E76D
+- Source lines: 674
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_berry_consumption
+- node:assert/strict
+- pokemon-showdown
+
+Coverage and acceptance anchors:
+
+~~~text
+124: assert.equal(result.diagnosticOnly, true);
+125: assert.equal(result.executionAuthorized, false);
+126: assert.equal(result.formalEvidenceAuthorized, false);
+127: assert.equal(result.productionSelectionAuthorized, false);
+128: assert.equal(result.liveStateMutationApplied, false);
+129: assert.equal(result.naturalTriggerTimingCalculated, false);
+163: assert.equal(branch.itemConsumed, consumed);
+227: assert.equal(
+236: assert.equal(
+243: assert.equal(
+254: assert.equal(
+265: assert.equal(
+279: assert.equal(
+328: assert.equal(
+340: assert.equal(after.confused, true);
+359: assert.equal(
+366: assert.equal(
+371: assert.equal(
+378: assert.equal(legacy.status, "held");
+380: assert.equal(
+398: assert.equal(after.confused, false);
+412: assert.equal(
+417: assert.equal(
+422: assert.equal(
+440: const scenarios = [];
+548: assert.equal(scenarios.length, 95);
+633: assert.equal(accepted, true);
+634: assert.equal(totals.battles, 760);
+635: assert.equal(totals.comparisons, 760);
+636: assert.equal(totals.matched, 760);
+637: assert.equal(totals.mismatched, 0);
+638: assert.equal(totals.errors, 0);
+639: assert.equal(totals.unexpectedHeld, 0);
+640: assert.equal(totals.legacyHoldsResolved, 40);
+641: assert.equal(totals.newConfusionChecks, 320);
+642: assert.equal(totals.existingConfusionChecks, 200);
+643: assert.equal(totals.preventionChecks, 40);
+644: assert.equal(totals.consumed, 600);
+645: assert.equal(totals.notConsumed, 160);
+646: assert.equal(totals.probabilityBranches, 1720);
+647: assert.equal(totals.repeatChecks, 760);
+648: assert.equal(totals.compatibilityChecks, 400);
+649: assert.equal(failures.size, 0);
+663: assert.equal(Object.keys(categories).length, 9);
+~~~
+
+#### tests/gen4_berry_confusion_integration_test.js
+
+- SHA256: 819B8294B6635D8629E7E5285E6F726C585498030B555E4897D9FF710F43D215
+- Source lines: 443
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_berry_consumption
+- node:assert/strict
+
+Coverage and acceptance anchors:
+
+~~~text
+69: assert.equal(output.diagnosticOnly, true);
+80: assert.equal(output[key], false);
+95: assert.equal(output.outcomes.length, 0);
+112: assert.equal(output.status, "evaluated");
+113: assert.equal(output.outcomes.length, 4);
+123: assert.equal(branch.probability, 0.25);
+124: assert.equal(branch.state.confused, true);
+125: assert.equal(branch.confusionApplied, true);
+126: assert.equal(branch.confusionChanged, true);
+127: assert.equal(branch.confusionBlocked, false);
+128: assert.equal(branch.state.item, "");
+129: assert.equal(branch.itemConsumed, true);
+140: assert.equal(branch.consumedItem, item);
+141: assert.equal(branch.state.currentHP, 49);
+142: assert.equal(branch.hpChange, 19);
+143: assert.equal(branch.actualHealing, 19);
+144: assert.equal(branch.requestedHealing, 19);
+145: assert.equal(branch.confusionRequested, true);
+151: assert.equal(repeated.status, "evaluated");
+152: assert.equal(repeated.outcomes.length, 1);
+153: assert.equal(
+178: assert.equal(output.status, "evaluated");
+179: assert.equal(output.outcomes.length, 1);
+188: assert.equal(branch.state.currentHP, 49);
+189: assert.equal(branch.itemConsumed, true);
+190: assert.equal(branch.confusionAlreadyActive, true);
+191: assert.equal(branch.confusionChanged, false);
+204: assert.equal(output.status, "evaluated");
+205: assert.equal(output.outcomes.length, 1);
+209: assert.equal(branch.state.confused, false);
+210: assert.equal(branch.state.confusionState, null);
+211: assert.equal(branch.state.currentHP, 49);
+212: assert.equal(branch.itemConsumed, true);
+213: assert.equal(branch.confusionBlocked, true);
+240: assert.equal(output.status, "evaluated");
+241: assert.equal(output.outcomes.length, 1);
+242: assert.equal(output.outcomes[0].itemConsumed, false);
+257: assert.equal(output.status, "evaluated");
+258: assert.equal(output.outcomes.length, 1);
+259: assert.equal(output.outcomes[0].itemConsumed, false);
+267: assert.equal(output.status, "evaluated");
+268: assert.equal(output.outcomes.length, 1);
+269: assert.equal(output.outcomes[0].state.confused, false);
+270: assert.equal(output.outcomes[0].state.currentHP, 49);
+271: assert.equal(output.outcomes[0].itemConsumed, true);
+286: assert.equal(output.status, "evaluated");
+287: assert.equal(output.outcomes.length, 1);
+289: assert.equal(output.outcomes[0].itemConsumed, false);
+299: assert.equal(output.status, "evaluated");
+300: assert.equal(output.outcomes[0].itemConsumed, false);
+311: assert.equal(output.status, "held");
+312: assert.equal(
+328: assert.equal(output.status, "evaluated");
+329: assert.equal(output.outcomes.length, 1);
+330: assert.equal(output.outcomes[0].state.confused, false);
+331: assert.equal(output.outcomes[0].itemConsumed, true);
+332: assert.equal(output.outcomes[0].confusionBlocked, true);
+343: assert.equal(output.status, "held");
+381: assert.equal(
+386: assert.equal(output.outcomes[1].state.boosts.atk, 0);
+403: assert.equal(branch.state.status, "tox");
+404: assert.equal(branch.state.toxicCounter, 4);
+405: assert.equal(branch.state.focusEnergy, true);
+406: assert.equal(branch.state.boosts.atk, 2);
+410: check("deterministic transitions", () => {
+426: assert.equal(core, 16);
+427: assert.equal(flavorChecks, 5);
+428: assert.equal(branchChecks, 20);
+429: assert.equal(repeatChecks, 20);
+430: assert.equal(existingChecks, 25);
+431: assert.equal(suppressionChecks, 25);
+432: assert.equal(compatibilityChecks, 19);
+441: console.log("Deterministic checks: 300/300 PASS");
+~~~
+
+#### tests/gen4_berry_consumption_reference_test.js
+
+- SHA256: 8B743FB176A5F97B550F788B783172A0455A0D332D627A95F7BF5E8C23CB597C
+- Source lines: 834
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_berry_consumption
+- node:assert/strict
+- pokemon-showdown
+
+Coverage and acceptance anchors:
+
+~~~text
+119: const scenarios = [];
+312: assert.equal(
+321: assert.equal(
+328: assert.equal(
+431: assert.equal(
+447: assert.equal(prediction[key], false);
+633: const trials = 8;
+791: assert.equal(accepted, true);
+792: assert.equal(scenarios.length, 424);
+793: assert.equal(trials, 8);
+794: assert.equal(totals.comparisons, 3392);
+795: assert.equal(totals.matched, 3352);
+796: assert.equal(totals.mismatched, 0);
+797: assert.equal(totals.errors, 0);
+798: assert.equal(totals.expectedHeld, 40);
+799: assert.equal(totals.unexpectedHeld, 0);
+800: assert.equal(totals.consumed, 1992);
+801: assert.equal(totals.notConsumed, 1400);
+802: assert.equal(totals.branches, 4224);
+803: assert.equal(totals.repeatChecks, 2824);
+804: assert.equal(failureGroups.size, 0);
+822: assert.equal(Object.keys(categories).length, 13);
+~~~
+
+#### tests/gen4_berry_consumption_test.js
+
+- SHA256: 13B909F6D7F129FE927A0AB708113F51D82F86944331479BB1386738D7F3C614
+- Source lines: 653
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_berry_consumption
+- node:assert/strict
+
+Coverage and acceptance anchors:
+
+~~~text
+104: assert.equal(output.diagnosticOnly, true);
+117: assert.equal(output[key], false);
+129: assert.equal(
+134: assert.equal(
+140: assert.equal(branch.state.item, "");
+141: assert.equal(
+158: assert.equal(output.status, "evaluated");
+161: assert.equal(branch.itemConsumed, true);
+162: assert.equal(branch.state.item, "");
+169: assert.equal(output.status, "evaluated");
+170: assert.equal(output.outcomes.length, 1);
+174: assert.equal(branch.itemConsumed, false);
+179: assert.equal(SUPPORTED.length, 21);
+180: assert.equal(new Set(SUPPORTED).size, 21);
+205: assert.equal(supportedChecks, 21);
+206: assert.equal(repeatChecks, 25);
+221: assert.equal(
+236: assert.equal(
+252: assert.equal(
+264: assert.equal(output.status, "held");
+266: assert.equal(
+271: assert.equal(output.outcomes.length, 0);
+284: assert.equal(
+289: assert.equal(
+294: assert.equal(
+328: assert.equal(state.status, "");
+329: assert.equal(state.toxicCounter, 0);
+330: assert.equal(state.sleepState, null);
+331: assert.equal(state.confused, false);
+332: assert.equal(state.confusionState, null);
+349: assert.equal(state.status, "tox");
+350: assert.equal(state.toxicCounter, 4);
+351: assert.equal(state.confused, false);
+352: assert.equal(state.confusionState, null);
+368: assert.equal(state.status, "");
+369: assert.equal(state.sleepState, null);
+370: assert.equal(state.confused, true);
+388: assert.equal(
+424: assert.equal(
+441: assert.equal(
+446: assert.equal(
+474: assert.equal(
+480: assert.equal(
+492: assert.equal(branch.actualBoost, 1);
+494: assert.equal(branch.actualBoost, 0);
+501: assert.equal(subsetChecks, 32);
+531: assert.equal(suppressionChecks, 105);
+572: assert.equal(
+580: assert.equal(
+604: assert.equal(
+621: assert.equal(branch.state.boosts.atk, 0);
+625: check("deterministic immutable transitions", () => {
+651: console.log("Deterministic checks: 300/300 PASS");
+~~~
+
+#### tests/gen4_berry_effect_test.js
+
+- SHA256: B360470A7C24AF4213AF7E3371DD00937B5D92DE973C8FDBE9722684E4AF2508
+- Source lines: 373
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_berry_effect
+- ../src/gen4_berry_eligibility
+- node:assert/strict
+- pokemon-showdown
+
+Coverage and acceptance anchors:
+
+~~~text
+55: assert.equal(result.diagnosticOnly, true);
+56: assert.equal(result.effectApplied, false);
+57: assert.equal(result.itemConsumed, false);
+58: assert.equal(result.confusionApplied, false);
+59: assert.equal(result.confusionResolved, false);
+60: assert.equal(result.executionAuthorized, false);
+61: assert.equal(result.formalEvidenceAuthorized, false);
+62: assert.equal(result.productionSelectionAuthorized, false);
+63: assert.equal(result.turnOutcomeCalculated, false);
+64: assert.equal(result.battleResultCalculated, false);
+72: assert.equal(result.status, "evaluated");
+73: assert.equal(result.eligible, true);
+74: assert.equal(result.requestedHealing, amount);
+75: assert.equal(result.afterHP, afterHP);
+76: assert.equal(
+80: assert.equal(result.confusionRequested, confusion);
+81: assert.equal(result.itemConsumptionRequired, true);
+89: assert.equal(result.status, "evaluated");
+90: assert.equal(result.requestedHealing, 0);
+91: assert.equal(result.actualHealing, 0);
+92: assert.equal(result.beforeHP, result.afterHP);
+93: assert.equal(result.confusionRequested, false);
+94: assert.equal(result.itemConsumptionRequired, false);
+100: assert.equal(result.status, "held");
+101: assert.equal(result.reason, reason);
+102: assert.equal(result.itemConsumptionRequired, null);
+292: assert.equal(natures.length, 25);
+306: assert.equal(natureChecks, 125);
+340: assert.equal(hpChecks, 4991);
+343: check("deterministic immutable calculation", () => {
+368: console.log("Deterministic checks: 300/300 PASS");
+~~~
+
+#### tests/gen4_berry_eligibility_reference_test.js
+
+- SHA256: 563156C5CFADBA3F5A74FCAACCB429386C7E10E62FF40237C44EC45E68A6167A
+- Source lines: 584
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_berry_eligibility
+- node:assert/strict
+- pokemon-showdown
+
+Coverage and acceptance anchors:
+
+~~~text
+14: const scenarios = [];
+192: assert.equal(target.item, "");
+255: assert.equal(
+322: assert.equal(prediction.effectApplied, false);
+323: assert.equal(prediction.itemConsumed, false);
+324: assert.equal(prediction.executionAuthorized, false);
+376: const trials = 4;
+509: assert.equal(
+514: assert.equal(
+551: assert.equal(
+557: assert.equal(totals.mismatched, 0);
+558: assert.equal(totals.held, 0);
+559: assert.equal(totals.errors, 0);
+561: assert.equal(observedItems.size, 21);
+567: assert.equal(
+572: assert.equal(
+577: assert.equal(
+583: console.log("PERSISTENT_BERRY_ELIGIBILITY_REFERENCE: PASS");
+~~~
+
+#### tests/gen4_berry_eligibility_test.js
+
+- SHA256: A94505EEF21DEEA85457A4F2C12E1520AA4C14B3EA7B6A53D2818E6809202C79
+- Source lines: 465
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_berry_eligibility
+- node:assert/strict
+
+Coverage and acceptance anchors:
+
+~~~text
+47: assert.equal(result.diagnosticOnly, true);
+48: assert.equal(result.effectApplied, false);
+49: assert.equal(result.itemConsumed, false);
+50: assert.equal(result.probabilityCalculated, false);
+51: assert.equal(result.executionAuthorized, false);
+52: assert.equal(result.formalEvidenceAuthorized, false);
+53: assert.equal(result.productionSelectionAuthorized, false);
+61: assert.equal(result.status, "evaluated");
+62: assert.equal(result.eligible, eligible);
+63: assert.equal(result.eligibilityCalculated, true);
+71: assert.equal(result.status, "held");
+72: assert.equal(result.eligible, null);
+73: assert.equal(result.eligibilityCalculated, false);
+74: assert.equal(result.reason, reason);
+78: assert.equal(SUPPORTED_BERRIES.length, 21);
+79: assert.equal(new Set(SUPPORTED_BERRIES).size, 21);
+80: assert.equal(RECOVERY_BERRIES.length, 7);
+81: assert.equal(Object.keys(STATUS_BERRIES).length, 7);
+82: assert.equal(Object.keys(STAT_BERRIES).length, 5);
+368: assert.equal(result.category, "stat_boost");
+369: assert.equal(result.targetStat, targetStat);
+379: assert.equal(result.category, "critical_rate");
+388: assert.equal(result.category, "random_stat_boost");
+438: check("deterministic immutable evaluation", () => {
+461: console.log("Deterministic checks: 300/300 PASS");
+~~~
+
+#### tests/gen4_berry_recovery_reference_test.js
+
+- SHA256: DFBAB6ECED36948DB28D76E0DF2A07C64FA28899F917E6D4CEAAD24601621B6B
+- Source lines: 620
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_berry_effect
+- ../src/gen4_berry_eligibility
+- node:assert/strict
+- pokemon-showdown
+
+Coverage and acceptance anchors:
+
+~~~text
+21: const trials = 4;
+22: const scenarios = [];
+35: assert.equal(natures.length, 25);
+36: assert.equal(RECOVERY_BERRIES.length, 7);
+210: assert.equal(target.item, item);
+250: assert.equal(target.item, "");
+255: assert.equal(target.maxhp, expectedHP);
+256: assert.equal(target.baseMaxhp, expectedHP);
+373: assert.equal(prediction.diagnosticOnly, true);
+374: assert.equal(prediction.itemConsumed, false);
+375: assert.equal(prediction.confusionApplied, false);
+376: assert.equal(prediction.executionAuthorized, false);
+377: assert.equal(prediction.productionSelectionAuthorized, false);
+580: assert.equal(scenarios.length, 420);
+581: assert.equal(trials, 4);
+582: assert.equal(observedItems.size, 7);
+583: assert.equal(observedNatures.size, 25);
+585: assert.equal(totals.comparisons, 1680);
+586: assert.equal(totals.matched, 1680);
+587: assert.equal(totals.mismatched, 0);
+588: assert.equal(totals.held, 0);
+589: assert.equal(totals.errors, 0);
+591: assert.equal(totals.consumed, 1400);
+592: assert.equal(totals.notConsumed, 280);
+593: assert.equal(totals.oddHP, 840);
+594: assert.equal(totals.evenHP, 840);
+596: assert.equal(totals.confusionRequests, 280);
+597: assert.equal(totals.confusionStarted, 200);
+598: assert.equal(totals.confusionBlocked, 80);
+600: assert.equal(failureGroups.size, 0);
+602: assert.equal(
+607: assert.equal(
+612: assert.equal(
+617: assert.equal(accepted, true);
+619: console.log("PERSISTENT_RECOVERY_EFFECT_REFERENCE: PASS");
+~~~
+
+#### tests/gen4_berry_stat_effect_test.js
+
+- SHA256: 2576DB826598A93F9EAAAFB8291DBC78867C9C3844D4F567657B75E7B5E7375B
+- Source lines: 615
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_berry_stat_effect
+- node:assert/strict
+
+Coverage and acceptance anchors:
+
+~~~text
+73: assert.equal(output.diagnosticOnly, true);
+87: assert.equal(output[key], false, key);
+106: assert.equal(
+111: assert.equal(
+131: assert.equal(output.status, "evaluated");
+132: assert.equal(
+137: assert.equal(output.outcomes.length, 1);
+141: assert.equal(branch.effectChanged, false);
+142: assert.equal(branch.actualBoost, 0);
+166: assert.equal(
+171: assert.equal(
+176: assert.equal(output.outcomes.length, 1);
+180: assert.equal(branch.selectedStat, stat);
+181: assert.equal(branch.requestedBoost, 1);
+183: assert.equal(
+188: assert.equal(
+195: assert.equal(
+207: assert.equal(stageChecks, 130);
+228: assert.equal(output.status, "evaluated");
+229: assert.equal(
+242: assert.equal(
+255: assert.equal(
+260: assert.equal(branch.actualBoost, 2);
+263: assert.equal(
+278: assert.equal(subsetChecks, 32);
+279: assert.equal(candidateChecks, 80);
+302: assert.equal(
+307: assert.equal(
+312: assert.equal(output.outcomes.length, 1);
+316: assert.equal(
+324: assert.equal(
+329: assert.equal(
+340: assert.equal(starfStageChecks, 130);
+354: assert.equal(output.status, "evaluated");
+355: assert.equal(
+362: assert.equal(
+367: assert.equal(
+372: assert.equal(
+377: assert.equal(
+423: assert.equal(
+428: assert.equal(
+441: assert.equal(thresholdChecks, 21504);
+470: assert.equal(output.status, "evaluated");
+472: assert.equal(
+487: assert.equal(output.status, "held");
+488: assert.equal(output.outcomes.length, 0);
+493: assert.equal(
+511: assert.equal(
+519: assert.equal(
+528: assert.equal(
+537: assert.equal(
+546: assert.equal(
+558: assert.equal(
+573: assert.equal(branch.afterBoosts.atk, 0);
+576: assert.equal(
+582: check("deterministic immutable calculation", () => {
+613: console.log("Deterministic checks: 300/300 PASS");
+~~~
+
+#### tests/gen4_berry_stat_reference_test.js
+
+- SHA256: D635A41AF03C9C7BE13D0172B85F7E01ABA04229DD80FE6D5439D68689AD21DB
+- Source lines: 892
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_berry_stat_effect
+- node:assert/strict
+- pokemon-showdown
+
+Coverage and acceptance anchors:
+
+~~~text
+35: const scenarios = [];
+155: assert.equal(scenarios.length, 253);
+232: assert.equal(target.maxhp, 154);
+874: assert.equal(accepted, true);
+875: assert.equal(aiAccepted, true);
+876: assert.equal(totals.comparisons, 3264);
+877: assert.equal(totals.matched, 3264);
+878: assert.equal(totals.mismatched, 0);
+879: assert.equal(totals.errors, 0);
+880: assert.equal(aiTotals.comparisons, 3264);
+881: assert.equal(aiTotals.matched, 3264);
+882: assert.equal(aiTotals.mismatched, 0);
+883: assert.equal(aiTotals.held, 0);
+884: assert.equal(aiTotals.branches, 10240);
+885: assert.equal(aiTotals.randomComparisons, 2344);
+886: assert.equal(failureGroups.size, 0);
+888: assert.equal(
+~~~
+
+#### tests/gen4_berry_status_effect_test.js
+
+- SHA256: F4CE20B03C3BFF1BE2CDB97CB6298BD2FD02E8F775B7B302D092821A972D2A48
+- Source lines: 413
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_berry_status_effect
+- node:assert/strict
+
+Coverage and acceptance anchors:
+
+~~~text
+79: assert.equal(output[key], false, key);
+82: assert.equal(output.diagnosticOnly, true);
+130: assert.equal(actual.status, "evaluated");
+131: assert.equal(
+135: assert.equal(
+139: assert.equal(
+143: assert.equal(
+147: assert.equal(
+151: assert.equal(
+155: assert.equal(
+184: assert.equal(matrixChecks, 196);
+223: assert.equal(suppressionChecks, 1176);
+305: assert.equal(output.status, "held");
+306: assert.equal(
+319: assert.equal(output.status, "held");
+320: assert.equal(
+332: assert.equal(output.status, "held");
+333: assert.equal(
+344: assert.equal(output.status, "held");
+345: assert.equal(output.reason, "eligibility_held");
+353: assert.equal(output.status, "held");
+354: assert.equal(
+365: assert.equal(output.status, "held");
+366: assert.equal(
+376: assert.equal(
+383: check("deterministic immutable calculation", () => {
+411: console.log("Deterministic checks: 300/300 PASS");
+~~~
+
+#### tests/gen4_berry_status_reference_test.js
+
+- SHA256: B558A580E92D9FA68FB530B8E4702961761D3151C1503152D91F86121F097295
+- Source lines: 681
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_berry_status_effect
+- node:assert/strict
+- pokemon-showdown
+
+Coverage and acceptance anchors:
+
+~~~text
+24: const trials = 4;
+25: const scenarios = [];
+132: assert.equal(scenarios.length, 423);
+180: assert.equal(target.item, item);
+220: assert.equal(target.maxhp, 154);
+221: assert.equal(target.item, "");
+222: assert.equal(target.status, "");
+248: assert.equal(
+253: assert.equal(target.status, options.status);
+411: assert.equal(prediction.diagnosticOnly, true);
+412: assert.equal(prediction.effectApplied, false);
+413: assert.equal(prediction.itemConsumed, false);
+414: assert.equal(prediction.stateMutationApplied, false);
+415: assert.equal(prediction.executionAuthorized, false);
+416: assert.equal(
+633: assert.equal(scenarios.length, 423);
+634: assert.equal(trials, 4);
+635: assert.equal(observedItems.size, 7);
+636: assert.equal(totals.comparisons, 1692);
+637: assert.equal(totals.matched, 1692);
+638: assert.equal(totals.mismatched, 0);
+639: assert.equal(totals.held, 0);
+640: assert.equal(totals.errors, 0);
+641: assert.equal(totals.consumed, 260);
+642: assert.equal(totals.notConsumed, 1432);
+643: assert.equal(totals.statusCured, 216);
+644: assert.equal(totals.confusionCured, 104);
+645: assert.equal(totals.bothCured, 60);
+646: assert.equal(totals.toxicResets, 48);
+647: assert.equal(totals.sleepResets, 36);
+648: assert.equal(totals.immediateConsumed, 48);
+649: assert.equal(failureGroups.size, 0);
+651: assert.equal(
+669: assert.equal(category.comparisons, count);
+670: assert.equal(category.matched, count);
+671: assert.equal(category.mismatched, 0);
+672: assert.equal(category.held, 0);
+673: assert.equal(category.errors, 0);
+676: assert.equal(accepted, true);
+679: "PERSISTENT_STATUS_EFFECT_REFERENCE: PASS"
+~~~
+
+#### tests/gen4_berry_update_boundary_test.js
+
+- SHA256: AEA00FBB756FDC43C9E87DA49E42A4546B4DACCD004128F1F3FD1ECCAABD7577
+- Source lines: 569
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_berry_update_boundary
+- node:assert/strict
+
+Coverage and acceptance anchors:
+
+~~~text
+79: assert.equal(result.diagnosticOnly, true);
+91: assert.equal(result[key], false);
+95: assert.equal(
+105: assert.equal(result.outcomes.length, 0);
+126: assert.equal(result.status, "evaluated");
+127: assert.equal(result.outcomes.length, 1);
+140: assert.equal(branch.state.own.currentHP, 109);
+141: assert.equal(branch.state.enemy.currentHP, 109);
+142: assert.equal(branch.state.own.item, "");
+143: assert.equal(branch.state.enemy.item, "");
+173: assert.equal(result.status, "evaluated");
+174: assert.equal(result.outcomes.length, 2);
+187: assert.equal(branch.probability, 0.5);
+188: assert.equal(branch.state.own.currentHP, 109);
+189: assert.equal(branch.state.enemy.currentHP, 109);
+218: assert.equal(result.status, "held");
+226: assert.equal(result.status, "held");
+236: assert.equal(branch.state.own.currentHP, 80);
+237: assert.equal(branch.state.own.item, "sitrusberry");
+238: assert.equal(branch.events[0].itemConsumed, false);
+248: assert.equal(branch.classification, "loss");
+249: assert.equal(branch.events.length, 0);
+260: assert.equal(branch.classification, "win");
+261: assert.equal(branch.events.length, 0);
+272: assert.equal(branch.classification, "draw");
+273: assert.equal(branch.events.length, 0);
+285: assert.equal(branch.classification, "ongoing");
+286: assert.equal(branch.replacementRequired.own, true);
+287: assert.equal(branch.replacementRequired.enemy, false);
+289: assert.equal(branch.state.own.item, "sitrusberry");
+290: assert.equal(branch.state.enemy.item, "");
+301: assert.equal(
+313: assert.equal(branch.classification, "ongoing");
+323: assert.equal(branch.state.own.currentHP, 71);
+324: assert.equal(branch.state.own.item, "sitrusberry");
+334: assert.equal(branch.state.own.currentHP, 109);
+335: assert.equal(branch.state.own.item, "");
+346: assert.equal(branch.state.own.item, "sitrusberry");
+347: assert.equal(branch.state.enemy.item, "");
+356: assert.equal(evaluate(request).status, "held");
+364: assert.equal(
+381: assert.equal(result.status, "evaluated");
+382: assert.equal(result.outcomes.length, 4);
+393: assert.equal(branch.probability, 0.25);
+394: assert.equal(branch.state.own.currentHP, 49);
+395: assert.equal(branch.state.own.item, "");
+421: assert.equal(result.status, "evaluated");
+422: assert.equal(result.outcomes.length, 32);
+425: assert.equal(branch.probability, 1 / 32);
+426: assert.equal(branch.state.own.confused, true);
+427: assert.equal(branch.state.enemy.confused, true);
+428: assert.equal(branch.state.own.item, "");
+429: assert.equal(branch.state.enemy.item, "");
+453: assert.equal(result.status, "evaluated");
+454: assert.equal(result.outcomes.length, 50);
+462: assert.equal(branch.state.own.item, "");
+463: assert.equal(branch.state.enemy.item, "");
+472: assert.equal(evaluate(request).status, "held");
+480: assert.equal(
+511: assert.equal(branch.state.own.status, "");
+512: assert.equal(branch.state.own.toxicCounter, 0);
+513: assert.equal(branch.state.own.item, "");
+526: assert.equal(
+537: assert.equal(evaluate(request).status, "held");
+540: check("deterministic transitions", () => {
+562: assert.equal(core, 29);
+567: console.log("Deterministic checks: 300/300 PASS");
+~~~
+
+#### tests/gen4_binding_complex_reference_test.js
+
+- SHA256: 6ED02B3C4F469FFA9FBF1908D13FC542A76A813A0561964EFFFE72B441D2C9C1
+- Source lines: 637
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_residual_binding_event
+- ../src/gen4_residual_item_event
+- ../src/gen4_residual_orb_event
+- ../src/gen4_residual_recovery_event
+- ../src/gen4_residual_scheduler
+- ../src/gen4_residual_status_event
+- ../src/gen4_residual_weather_event
+- node:assert/strict
+- pokemon-showdown
+
+Coverage and acceptance anchors:
+
+~~~text
+45: const scenarios = [
+133: assert.equal(scenarios.length, 23);
+270: assert.equal(resolvers.has(event.id), false);
+391: assert.equal(battle.ended, false);
+585: assert.equal(totals.battles, 368);
+587: assert.equal(
+595: console.log("=== COMPARISON SUMMARY ===");
+614: assert.equal(scenarios.length, 23);
+615: assert.equal(groups.length, 23);
+616: assert.equal(totals.battles, 368);
+617: assert.equal(totals.matched, 368);
+618: assert.equal(totals.mismatched, 0);
+619: assert.equal(totals.held, 0);
+620: assert.equal(totals.errors, 0);
+621: assert.equal(failures.length, 0);
+623: assert.equal(
+629: assert.equal(group.battles, 16, group.name);
+630: assert.equal(group.matched, 16, group.name);
+631: assert.equal(group.mismatched, 0, group.name);
+632: assert.equal(group.held, 0, group.name);
+633: assert.equal(group.errors, 0, group.name);
+636: assert.equal(accepted, true);
+~~~
+
+#### tests/gen4_binding_complex_residual_test.js
+
+- SHA256: 5F66505D9D221EA61D44B3C85D747C642A198337D44A700537DD55531AF84BB5
+- Source lines: 534
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_residual_binding_event
+- ../src/gen4_residual_item_event
+- ../src/gen4_residual_orb_event
+- ../src/gen4_residual_recovery_event
+- ../src/gen4_residual_scheduler
+- ../src/gen4_residual_status_event
+- ../src/gen4_residual_weather_event
+- node:assert/strict
+
+Coverage and acceptance anchors:
+
+~~~text
+95: assert.equal(resolvers.has(event.id), false);
+159: assert.equal(
+165: assert.equal(result.outcomes.length, 1);
+166: assert.equal(result.probabilitySum, 1);
+167: assert.equal(result.executionAuthorized, false);
+168: assert.equal(result.productionSelectionAuthorized, false);
+174: assert.equal(outcome.state.own.currentHP, own);
+175: assert.equal(outcome.state.enemy.currentHP, enemy);
+189: function test(name, callback) {
+195: test("complete schedule order", () => {
+232: test("binding only", () => {
+235: assert.equal(bindingState(out).duration, 3);
+238: test("leftovers before binding", () => {
+246: test("burn before binding", () => {
+254: test("poison before binding", () => {
+262: test("toxic progression before binding", () => {
+268: assert.equal(out.state.own.toxicCounter, 3);
+271: test("sandstorm before binding", () => {
+279: test("hail before binding", () => {
+287: test("weather leftovers burn binding", () => {
+299: test("magic guard blocks residual damage", () => {
+311: assert.equal(bindingState(out).duration, 3);
+314: test("source faints from weather with reserve", () => {
+321: assert.equal(activeBinding(out), false);
+322: assert.equal(out.classification, "ongoing");
+323: assert.equal(out.replacementRequired.enemy, true);
+326: test("source final faint stops later events", () => {
+334: assert.equal(out.classification, "win");
+337: test("source burn faint releases binding", () => {
+346: assert.equal(activeBinding(out), false);
+347: assert.equal(out.replacementRequired.enemy, true);
+350: test("target status faint prevents binding damage", () => {
+359: assert.equal(out.replacementRequired.own, true);
+365: assert.equal(events.length, 1);
+366: assert.equal(events[0].resolverInvoked, false);
+369: test("leftovers prevents binding faint", () => {
+379: assert.equal(out.classification, "ongoing");
+382: test("binding final faint", () => {
+389: assert.equal(out.classification, "loss");
+392: test("binding faint with reserve", () => {
+398: assert.equal(out.classification, "ongoing");
+399: assert.equal(out.replacementRequired.own, true);
+402: test("atomic weather double final faint", () => {
+412: assert.equal(out.classification, "draw");
+415: test("flame orb activates after binding", () => {
+421: assert.equal(out.state.own.status, "brn");
+424: test("toxic orb activates after binding", () => {
+430: assert.equal(out.state.own.status, "tox");
+431: assert.equal(out.state.own.toxicCounter, 0);
+434: test("binding final faint prevents orb activation", () => {
+444: assert.equal(out.classification, "loss");
+445: assert.equal(out.state.own.status, "");
+448: test("ingrain before binding", () => {
+456: test("aqua ring before binding", () => {
+464: test("multiple recovery events before binding", () => {
+476: test("binding expiration prevents damage", () => {
+486: assert.equal(activeBinding(out), false);
+489: test("mutual binding", () => {
+497: test("mutual binding source faints first", () => {
+506: assert.equal(out.replacementRequired.own, true);
+509: assert.equal(passed, 27);
+513: const deterministicInput = setup({
+522: evaluate(deterministicInput)
+526: assert.equal(
+527: JSON.stringify(evaluate(deterministicInput)),
+532: console.log("Deterministic checks: 300/300 PASS");
+~~~
+
+#### tests/gen4_binding_direct_lifecycle_reference_test.js
+
+- SHA256: EDF764257A85E0C3724B9E9E78EFEDE1F5A5C6B3BB6D02E94E17CE3044160433
+- Source lines: 342
+- Interim suite result: PASS
+
+Dependencies:
+- node:assert/strict
+- pokemon-showdown
+
+Coverage and acceptance anchors:
+
+~~~text
+117: const scenarios = [
+240: assert.equal(
+245: assert.equal(
+268: assert.equal(
+296: console.log("\n=== LIFECYCLE GROUP SUMMARY ===");
+311: assert.equal(group.length, 16);
+338: assert.equal(errors.length, 0);
+339: assert.equal(observations.length, 64);
+341: console.log("DIRECT LIFECYCLE REFERENCE: PASS");
+~~~
+
+#### tests/gen4_binding_lifecycle_reference_test.js
+
+- SHA256: FCD4D926CEF7F1BA3525E849D8F0254168E03451DC62E56701D3A46D05A40898
+- Source lines: 561
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_binding_lifecycle
+- ../src/gen4_binding_state
+- ../src/gen4_residual_binding_event
+- node:assert/strict
+- pokemon-showdown
+
+Coverage and acceptance anchors:
+
+~~~text
+218: assert.equal(
+225: assert.equal(
+252: assert.equal(
+258: assert.equal(result.probabilitySum, 1);
+259: assert.equal(result.outcomes.length, 1);
+275: assert.equal(
+281: assert.equal(result.outcomes.length, 1);
+296: assert.equal(
+302: assert.equal(result.blockedByBinding, false);
+345: assert.equal(
+384: assert.equal(
+400: assert.equal(
+406: assert.equal(
+421: assert.equal(
+457: assert.equal(
+462: assert.equal(
+485: const scenarios = [
+520: console.log("\n=== REFERENCE GROUP SUMMARY ===");
+556: assert.equal(failures.length, 0);
+557: assert.equal(results.length, 160);
+558: assert.equal(transitions, 192);
+560: console.log("SWITCH LIFECYCLE REFERENCE: PASS");
+~~~
+
+#### tests/gen4_binding_lifecycle_test.js
+
+- SHA256: EAE15B8CDA5BDBCC542BD68C584D61DFDDC8F523D35F24FA4C74AB0CE450B859
+- Source lines: 527
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_binding_lifecycle
+- ../src/gen4_binding_state
+- ../src/gen4_residual_binding_event
+- node:assert/strict
+
+Coverage and acceptance anchors:
+
+~~~text
+58: assert.equal(result.status, "evaluated");
+88: assert.equal(result.status, "evaluated");
+89: assert.equal(result.probabilitySum, 1);
+90: assert.equal(result.outcomes.length, 1);
+96: assert.equal(
+108: function test(name, run) {
+118: test("source departure " + sourceSide, () => {
+129: assert.equal(effect(result.state, targetSide), undefined);
+131: assert.equal(
+136: assert.equal(
+142: test("target departure " + targetSide, () => {
+151: assert.equal(effect(result.state, targetSide), undefined);
+153: assert.equal(
+159: test("source reentry " + sourceSide, () => {
+176: assert.equal(effect(returned, targetSide), undefined);
+183: assert.equal(restriction.status, "evaluated");
+184: assert.equal(restriction.blockedByBinding, false);
+188: test("unbound switch preserves state", () => {
+201: test("same species different member", () => {
+210: assert.equal(result.state.enemy.species, "Blastoise");
+211: assert.equal(effect(result.state, "own"), undefined);
+214: test("already cleared by existing implementation", () => {
+225: assert.equal(
+231: test("confirmed forced switch", () => {
+239: assert.equal(effect(result.state, "own"), undefined);
+242: test("confirmed replacement", () => {
+256: assert.equal(effect(result.state, "own"), undefined);
+259: test("mutual binding cleanup", () => {
+271: assert.equal(effect(result.state, "own"), undefined);
+272: assert.equal(effect(result.state, "enemy"), undefined);
+273: assert.equal(result.events.length, 2);
+276: test("unrelated volatile preserved", () => {
+295: test("config binding mirror cleared", () => {
+308: assert.equal(
+314: test("input immutability", () => {
+328: test("unconfirmed switch held", () => {
+339: test("unsupported transfer held", () => {
+350: test("unknown transfer held", () => {
+361: test("baton pass held", () => {
+370: test("same member switch held", () => {
+378: test("simultaneous switch held", () => {
+390: test("entry faint held", () => {
+401: test("invalid replacement held", () => {
+410: test("unknown binding held", () => {
+422: test("unknown incoming binding held", () => {
+438: test("changed duration held", () => {
+450: test("unresolved source held", () => {
+463: test("residual integration", () => {
+480: assert.equal(result.status, "evaluated");
+482: assert.equal(
+487: assert.equal(
+493: test("diagnostic authorization boundaries", () => {
+498: assert.equal(result.diagnosticOnly, true);
+499: assert.equal(result.executionAuthorized, false);
+500: assert.equal(result.formalEvidenceAuthorized, false);
+501: assert.equal(result.productionSelectionAuthorized, false);
+502: assert.equal(result.exactEventTimingCalculated, false);
+503: assert.equal(result.switchLegalityCalculated, false);
+504: assert.equal(result.residualCalculated, false);
+507: assert.equal(passed, 29);
+525: console.log("Deterministic replay: 300/300 PASS");
+~~~
+
+#### tests/gen4_binding_mechanics_reference_test.js
+
+- SHA256: FD49AC07E25517C9DF30D5A98CEB4482E542067E94B4760F20423248F68ECBD3
+- Source lines: 769
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_binding_state
+- ../src/gen4_residual_binding_event
+- node:assert/strict
+- pokemon-showdown
+
+Coverage and acceptance anchors:
+
+~~~text
+204: assert.equal(effect.source, source);
+227: assert.equal(predicted.probabilitySum, 1);
+482: assert.equal(
+645: assert.equal(
+652: assert.equal(
+744: console.log("\n=== BINDING COMPARISON SUMMARY ===");
+753: assert.equal(totals.battles, 1168);
+755: assert.equal(
+763: assert.equal(totals.errors, 0);
+764: assert.equal(totals.held, 0);
+765: assert.equal(totals.mismatched, 0);
+766: assert.equal(totals.matched, 1168);
+768: console.log("BINDING REFERENCE COMPARISON: PASS");
+~~~
+
+#### tests/gen4_binding_reapplication_reference_test.js
+
+- SHA256: EBF038864EF31111AE2C774A2AFC6EF152792E24C34C3B7D862FA6492B2F1705
+- Source lines: 106
+- Interim suite result: PASS
+
+Dependencies:
+- node:assert/strict
+- pokemon-showdown
+
+Coverage and acceptance anchors:
+
+~~~text
+78: console.log("=== REAPPLICATION SUMMARY ===");
+91: assert.equal(results.length, 32);
+96: assert.equal(group.length, 16);
+97: assert.equal(group.filter(r => r.accepted).length, 0);
+98: assert.equal(group.filter(r => r.unchanged).length, 16);
+101: assert.equal(results.filter(r => r.accepted).length, 0);
+102: assert.equal(results.filter(r => r.unchanged).length, 32);
+~~~
+
+#### tests/gen4_binding_state_test.js
+
+- SHA256: 55ADF432A4403511054A04ADA3C64A73BCEA9E74F86C8FE384366CE5439B0F96
+- Source lines: 718
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_binding_state
+- ../src/gen4_residual_binding_event
+- ../src/gen4_residual_scheduler
+- node:assert/strict
+
+Coverage and acceptance anchors:
+
+~~~text
+23: function test(name, callback) {
+79: assert.equal(result.status, "held");
+80: assert.equal(result.reason, reason);
+87: assert.equal(result.status, "evaluated");
+102: assert.equal(result.status, "evaluated");
+103: assert.equal(result.blockedByBinding, expected);
+104: assert.equal(result.overallSwitchLegality, null);
+105: assert.equal(result.executionAuthorized, false);
+110: test("standard duration distribution", () => {
+115: assert.equal(result.status, "evaluated");
+116: assert.equal(result.probabilitySum, 1);
+134: test("grip claw duration", () => {
+154: test("grip claw disabled by " + mode, () => {
+172: assert.equal(result.status, "evaluated");
+173: assert.equal(result.outcomes.length, 4);
+174: assert.equal(result.probabilitySum, 1);
+178: test("target grip claw does not extend duration", () => {
+183: assert.equal(init(state).outcomes.length, 4);
+186: test("unknown source item", () => {
+197: test("source item conflict", () => {
+208: test("unknown item suppression", () => {
+221: test("unknown ability with grip claw", () => {
+235: test("initialize " + move, () => {
+238: assert.equal(result.status, "evaluated");
+239: assert.equal(result.outcomes.length, 4);
+245: assert.equal(effect.move, move);
+246: assert.equal(effect.sourceSide, "enemy");
+247: assert.equal(effect.sourceMemberId, "enemy-1");
+248: assert.equal(effect.boundDivisor, 16);
+249: assert.equal(effect.duration, branch.duration);
+250: assert.equal(branch.state.own.currentHP, 100);
+255: test("reverse orientation", () => {
+260: assert.equal(result.status, "evaluated");
+262: assert.equal(
+270: test("initialization immutable", () => {
+279: test("branch isolation", () => {
+285: assert.equal(
+292: test("application must be confirmed", () => {
+301: test("unsupported move", () => {
+308: test("fainted source", () => {
+319: test("fainted target", () => {
+330: test("missing source identity", () => {
+341: test("unknown existing binding", () => {
+352: test("same move reapplication preserves binding", () => {
+361: assert.equal(result.status, "evaluated");
+362: assert.equal(
+366: assert.equal(result.outcomes.length, 1);
+367: assert.equal(result.outcomes[0].probability, 1);
+368: assert.equal(result.probabilitySum, 1);
+369: assert.equal(
+377: test("different move reapplication preserves original move", () => {
+388: assert.equal(result.status, "evaluated");
+389: assert.equal(result.outcomes.length, 1);
+390: assert.equal(result.outcomes[0].probability, 1);
+395: test("reapplication preserves every remaining duration", () => {
+406: assert.equal(result.status, "evaluated");
+407: assert.equal(result.outcomes.length, 1);
+408: assert.equal(result.outcomes[0].duration, duration);
+409: assert.equal(
+413: assert.equal(result.outcomes[0].probability, 1);
+417: test("grip claw does not refresh existing duration", () => {
+426: assert.equal(result.status, "evaluated");
+427: assert.equal(result.outcomes.length, 1);
+428: assert.equal(result.outcomes[0].duration, 2);
+429: assert.equal(result.outcomes[0].probability, 1);
+432: test("reapplication does not mutate original state", () => {
+438: assert.equal(result.status, "evaluated");
+446: test("different binding source remains held", () => {
+458: test("invalid existing duration remains held", () => {
+469: test("invalid existing binding move remains held", () => {
+481: test("invalid existing divisor remains held", () => {
+492: test("unbound switch", () => {
+496: test("binding restricts switch", () => {
+500: test("magic guard still restricts switch", () => {
+508: test("shed shell bypasses binding restriction", () => {
+516: test("klutz disables shed shell", () => {
+525: test("embargo disables shed shell", () => {
+537: test("unknown target item holds switch assessment", () => {
+548: test("source fainted releases restriction", () => {
+556: test("same species replacement releases restriction", () => {
+564: test("inactive source releases restriction", () => {
+572: test("unknown source activity holds", () => {
+583: test("duration one still restricts before expiration", () => {
+591: test("binding initialization connects to residual event", () => {
+609: assert.equal(residual.status, "evaluated");
+610: assert.equal(residual.outcomes.length, 1);
+614: assert.equal(next.own.currentHP, 91);
+616: assert.equal(
+623: test("shed shell bypass does not prevent damage", () => {
+638: assert.equal(result.status, "evaluated");
+640: assert.equal(
+646: test("duration branch probabilities preserved", () => {
+667: assert.equal(residual.status, "evaluated");
+678: assert.equal(damageTurns, branch.damageTurns);
+686: assert.equal(totalProbability, 1);
+687: assert.equal(expectedDamageTurns, 3.5);
+716: console.log("Deterministic replay: 300/300 PASS");
+~~~
+
+#### tests/gen4_confusion_lifecycle_reference_test.js
+
+- SHA256: 777C28701B080B2106FE5531D19A63F41510CA3EF8024E88B31EC6C10D5FA9EF
+- Source lines: 799
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_confusion_lifecycle
+- node:assert/strict
+- pokemon-showdown
+
+Coverage and acceptance anchors:
+
+~~~text
+124: assert.equal(
+133: assert.equal(target.ignoringAbility(), true);
+137: assert.equal(
+160: assert.equal(output.diagnosticOnly, true);
+161: assert.equal(output.executionAuthorized, false);
+162: assert.equal(output.formalEvidenceAuthorized, false);
+163: assert.equal(output.productionSelectionAuthorized, false);
+164: assert.equal(output.selfDamageCalculated, false);
+232: function test(category, name, index, trials, options, callback) {
+271: test(
+284: assert.equal(prediction.outcomes.length, 4);
+299: assert.equal(apply(target), true);
+315: assert.equal(apply(target), false);
+332: test(
+339: assert.equal(apply(target), true);
+383: assert.equal(
+388: assert.equal(
+398: assert.equal(
+420: assert.equal(
+425: assert.equal(
+438: test(
+463: test(
+478: assert.equal(apply(target), true);
+490: test(
+499: assert.equal(apply(target), true);
+526: test(
+584: test(
+592: assert.equal(apply(target), true);
+605: assert.equal(
+644: assert.equal(target.item, "");
+664: test(
+671: assert.equal(apply(target), true);
+703: assert.equal(
+708: assert.equal(
+763: assert.equal(accepted, true);
+764: assert.equal(totals.battles, 1264);
+765: assert.equal(totals.comparisons, 1776);
+766: assert.equal(totals.matched, 1776);
+767: assert.equal(totals.mismatched, 0);
+768: assert.equal(totals.errors, 0);
+769: assert.equal(totals.unexpectedHeld, 0);
+770: assert.equal(totals.probabilityBranches, 4496);
+771: assert.equal(totals.applicationChecks, 576);
+772: assert.equal(totals.reapplicationChecks, 512);
+773: assert.equal(totals.beforeMoveChecks, 160);
+774: assert.equal(totals.updateChecks, 16);
+775: assert.equal(totals.switchChecks, 32);
+776: assert.equal(totals.berryApplicationChecks, 480);
+777: assert.equal(failures.size, 0);
+788: assert.equal(Object.keys(categories).length, 6);
+~~~
+
+#### tests/gen4_confusion_lifecycle_test.js
+
+- SHA256: 7D3B4E023A7B46D4FFB87584D668548E24876F75EA3CAC430985AD064152734E
+- Source lines: 607
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_confusion_lifecycle
+- node:assert/strict
+
+Coverage and acceptance anchors:
+
+~~~text
+87: assert.equal(output.diagnosticOnly, true);
+101: assert.equal(output[key], false);
+111: assert.equal(
+119: assert.equal(output.outcomes.length, 0);
+126: assert.equal(output.status, "evaluated");
+127: assert.equal(output.outcomes.length, 1);
+128: assert.equal(output.outcomes[0].probability, 1);
+133: assert.equal(output.status, "evaluated");
+134: assert.equal(output.outcomes.length, 1);
+138: assert.equal(branch.state.confused, false);
+139: assert.equal(branch.state.confusionState, null);
+140: assert.equal(branch.confusionRemoved, true);
+153: assert.equal(output.status, "evaluated");
+154: assert.equal(output.outcomes.length, 4);
+159: assert.equal(branch.probability, 0.25);
+160: assert.equal(branch.state.confused, true);
+161: assert.equal(branch.confusionApplied, true);
+163: assert.equal(
+211: assert.equal(
+231: assert.equal(applicationChecks, 48);
+270: assert.equal(
+275: assert.equal(output.outcomes.length, 2);
+278: assert.equal(branch.probability, 0.5);
+280: assert.equal(
+289: assert.equal(
+294: assert.equal(
+299: assert.equal(
+304: assert.equal(
+325: assert.equal(output.status, "evaluated");
+334: assert.equal(checks, initial - 1);
+335: assert.equal(current.confusionState, null);
+372: assert.equal(output.status, "held");
+383: assert.equal(output.status, "held");
+395: assert.equal(output.outcomes.length, 2);
+466: assert.equal(output.status, "held");
+478: assert.equal(output.status, "held");
+489: assert.equal(output.status, "held");
+501: assert.equal(output.status, "held");
+510: assert.equal(
+540: assert.equal(
+558: assert.equal(
+570: assert.equal(
+576: check("deterministic transitions", () => {
+595: assert.equal(durationChecks, 4);
+596: assert.equal(applicationChecks, 48);
+597: assert.equal(actionChecks, 5);
+598: assert.equal(removalChecks, 11);
+605: console.log("Deterministic checks: 300/300 PASS");
+~~~
+
+#### tests/gen4_residual_ability_suppression_test.js
+
+- SHA256: B921D4E495378A042645C7C99AF9C88EA2257124AE5F575F2A77E198F2BE5427
+- Source lines: 314
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_residual_effective_ability
+- ../src/gen4_residual_item_event
+- ../src/gen4_residual_orb_event
+- node:assert/strict
+
+Coverage and acceptance anchors:
+
+~~~text
+40: assert.equal(
+194: assert.equal(
+200: assert.equal(
+207: assert.equal(
+254: assert.equal(p.currentHP,hp);
+255: assert.equal(p.status,status);
+256: assert.equal(p.item,item);
+257: assert.equal(p.ability,ability);
+259: assert.equal(
+264: assert.equal(
+268: assert.equal(
+298: assert.equal(result.status,"held");
+304: assert.equal(helperChecks,31);
+305: assert.equal(adapterChecks,160);
+306: assert.equal(heldChecks,24);
+307: assert.equal(immutabilityChecks,215);
+~~~
+
+#### tests/gen4_residual_berry_compatibility_test.js
+
+- SHA256: 489C17B94CEEC6AEAD2814C793D8EB0A24E0ECD9C53066F309410AC047299AA6
+- Source lines: 391
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_berry_consumption
+- ../src/gen4_berry_eligibility
+- ../src/gen4_residual_binding_event
+- ../src/gen4_residual_item_event
+- ../src/gen4_residual_orb_event
+- ../src/gen4_residual_recovery_event
+- ../src/gen4_residual_scheduler
+- ../src/gen4_residual_status_event
+- ../src/gen4_residual_weather_event
+- node:assert/strict
+- pokemon-showdown
+
+Coverage and acceptance anchors:
+
+~~~text
+166: assert.equal(
+173: assert.equal(expected.status, "evaluated");
+175: assert.equal(
+184: assert.equal(a.probability, b.probability);
+196: assert.equal(Array.isArray(SUPPORTED_BERRIES), true);
+203: assert.equal(SUPPORTED_BERRIES.length, 21);
+217: assert.equal(data.exists, true);
+218: assert.equal(data.isBerry, true);
+223: /^on.*(Residual|Weather)/.test(key) &&
+227: assert.equal(residualCallbacks.length, 0);
+324: assert.equal(result.status, "evaluated");
+325: assert.equal(result.outcomes.length, 1);
+329: assert.equal(branch.state.own.currentHP, 62);
+330: assert.equal(branch.state.enemy.currentHP, 81);
+331: assert.equal(branch.state.own.item, item);
+332: assert.equal(branch.classification, "ongoing");
+333: assert.equal(result.probabilitySum, 1);
+352: assert.equal(result.status, "held");
+365: assert.equal(result.status, "held");
+370: assert.equal(callbackChecks, 21);
+371: assert.equal(compatibility, 126);
+372: assert.equal(sideChecks, 630);
+373: assert.equal(thresholdChecks, 756);
+374: assert.equal(specialChecks, 15);
+375: assert.equal(unknownChecks, 3);
+376: assert.equal(suppressionChecks, 189);
+377: assert.equal(scheduleChecks, 21);
+~~~
+
+#### tests/gen4_residual_binding_event_test.js
+
+- SHA256: 0F6FA611F345B1DBE69264304B3213CC256A70EFD27787FA23E2E8398174EAD9
+- Source lines: 607
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_residual_binding_event
+- ../src/gen4_residual_scheduler
+- node:assert/strict
+
+Coverage and acceptance anchors:
+
+~~~text
+17: function test(name, callback) {
+87: assert.equal(result.status, "evaluated");
+88: assert.equal(result.outcomes.length, 1);
+89: assert.equal(result.outcomes[0].probability, 1);
+98: assert.equal(result.status, "held");
+99: assert.equal(result.reason, reason);
+113: test("event ordering", () => {
+125: assert.equal(event.order, 10);
+126: assert.equal(event.subOrder, 9);
+127: assert.equal(event.mode, "individual");
+131: test("invalid event ordering rejected", () => {
+145: test("binding move " + move, () => {
+152: assert.equal(result.state.own.currentHP, 91);
+153: assert.equal(
+157: assert.equal(effect(result.state).duration, 3);
+161: test("input remains immutable", () => {
+170: test("no binding", () => {
+180: test("explicit inactive binding", () => {
+191: test("fainted target skipped", () => {
+196: assert.equal(
+202: test("minimum damage", () => {
+209: assert.equal(
+215: test("base max HP used", () => {
+221: assert.equal(
+227: test("lethal damage clamps HP", () => {
+234: assert.equal(result.state.own.currentHP, 0);
+235: assert.equal(result.state.own.config.curHP, 0);
+236: assert.equal(result.state.own.fainted, true);
+237: assert.equal(effect(result.state), undefined);
+240: test("expiration before damage", () => {
+247: assert.equal(result.state.own.currentHP, 100);
+248: assert.equal(effect(result.state), undefined);
+249: assert.equal(
+255: test("magic guard preserves duration progression", () => {
+262: assert.equal(result.state.own.currentHP, 100);
+263: assert.equal(effect(result.state).duration, 3);
+266: test("shed shell does not prevent damage", () => {
+271: assert.equal(
+277: test("source fainted", () => {
+285: assert.equal(result.state.own.currentHP, 100);
+286: assert.equal(effect(result.state), undefined);
+289: test("source replaced by same species", () => {
+296: assert.equal(result.state.own.currentHP, 100);
+297: assert.equal(effect(result.state), undefined);
+300: test("source inactive", () => {
+305: assert.equal(
+311: test("source active turns zero", () => {
+316: assert.equal(
+322: test("source identity unknown", () => {
+333: test("source activity unknown", () => {
+344: test("unknown binding state", () => {
+355: test("boolean binding rejected", () => {
+366: test("unknown duration", () => {
+377: test("invalid duration", () => {
+388: test("unsupported divisor", () => {
+399: test("unsupported move", () => {
+410: test("invalid source side", () => {
+421: test("unknown ability", () => {
+432: test("ability conflict", () => {
+443: test("suppressed ability held", () => {
+454: test("base max HP unknown", () => {
+465: test("reverse binding orientation", () => {
+481: assert.equal(result.state.enemy.currentHP, 91);
+482: assert.equal(result.state.own.currentHP, 100);
+486: test("duration sequence " + duration, () => {
+507: assert.equal(damageTurns, duration - 1);
+508: assert.equal(effect(state), undefined);
+512: test("scheduler integration", () => {
+527: assert.equal(result.status, "evaluated");
+528: assert.equal(result.outcomes.length, 1);
+529: assert.equal(
+533: assert.equal(result.diagnosticOnly, true);
+534: assert.equal(result.executionAuthorized, false);
+537: test("scheduler terminal result", () => {
+554: assert.equal(result.status, "evaluated");
+555: assert.equal(result.lossChance, 1);
+571: assert.equal(
+585: assert.equal(arithmeticCases, 714);
+605: console.log("Deterministic replay: 300/300 PASS");
+~~~
+
+#### tests/gen4_residual_embargo_event_test.js
+
+- SHA256: 81BE7F9B5F7D358A0BB072A89009F7EF10BFA1807327912EA5E2D1F5D10BC038
+- Source lines: 673
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_residual_embargo_event
+- ../src/gen4_residual_item_event
+- ../src/gen4_residual_orb_event
+- ../src/gen4_residual_scheduler
+- node:assert/strict
+- pokemon-showdown
+
+Coverage and acceptance anchors:
+
+~~~text
+35: let deterministicChecks = 0;
+37: function test(name, callback) {
+125: assert.equal(
+131: assert.equal(result.outcomes.length,1);
+132: assert.equal(result.outcomes[0].probability,1);
+137: test("reference metadata",() => {
+140: assert.equal(INITIAL_DURATION,5);
+141: assert.equal(condition.duration,5);
+142: assert.equal(condition.onResidualOrder,10);
+143: assert.equal(condition.onResidualSubOrder,18);
+146: test("event construction",() => {
+165: test("reverse event order",() => {
+174: test("invalid orders",() => {
+185: test("inactive unchanged",() => {
+191: test("duration decrement",() => {
+195: assert.equal(
+199: assert.equal(result.own.embargo,true);
+202: test("expiration",() => {
+205: assert.equal(result.own.embargo,false);
+207: assert.equal(
+212: assert.equal(result.own.item,"sitrusberry");
+213: assert.equal(result.own.currentHP,60);
+216: test("fainted skipped",() => {
+225: test("missing duration held",() => {
+231: assert.equal(result.status,"held");
+232: assert.equal(
+238: test("unknown activity held",() => {
+239: assert.equal(
+247: test("boolean volatile held",() => {
+248: assert.equal(
+257: test("conflicting active state held",() => {
+258: assert.equal(
+266: test("conflicting inactive state held",() => {
+267: assert.equal(
+278: test("invalid durations held",() => {
+282: assert.equal(
+291: test("unknown volatile activity held",() => {
+292: assert.equal(
+306: test("invalid volatile container held",() => {
+307: assert.equal(
+315: test("inactive volatile unchanged",() => {
+325: test("volatile only supported",() => {
+332: assert.equal(result.own.embargo,true);
+333: assert.equal(
+338: test("unknown complete state held",() => {
+344: assert.equal(
+350: test("other volatile preserved",() => {
+364: test("independent item suppression preserved",() => {
+369: assert.equal(result.own.embargo,false);
+370: assert.equal(result.own.itemSuppressed,true);
+373: test("Klutz preserved",() => {
+378: assert.equal(result.own.ability,"Klutz");
+379: assert.equal(result.own.embargo,false);
+382: test("ability suppression preserved",() => {
+388: assert.equal(result.own.abilitySuppressed,true);
+391: test("field unchanged",() => {
+402: test("opponent unchanged",() => {
+416: test("enemy event",() => {
+426: assert.equal(result.enemy.embargo,false);
+430: test("invalid event held",() => {
+438: assert.equal(
+445: test("invalid HP held",() => {
+447: assert.equal(
+456: test("result independent of input",() => {
+462: assert.equal(
+467: test("repeated inactive event unchanged",() => {
+495: assert.equal(
+501: assert.equal(
+507: assert.equal(
+592: assert.equal(result.status,"evaluated");
+593: assert.equal(result.probabilitySum,1);
+594: assert.equal(result.outcomes.length,1);
+615: assert.equal(own.currentHP,60);
+616: assert.equal(own.item,item);
+617: assert.equal(own.embargo,duration > 1);
+629: assert.equal(own.status,expectedStatus);
+631: assert.equal(
+636: assert.equal(
+656: deterministicChecks++;
+659: assert.equal(core,30);
+660: assert.equal(durationChecks,30);
+661: assert.equal(suppressionChecks,24);
+662: assert.equal(schedulerChecks,24);
+663: assert.equal(deterministicChecks,300);
+669: console.log("Deterministic checks: 300/300 PASS");
+~~~
+
+#### tests/gen4_residual_embargo_reference_test.js
+
+- SHA256: DFA74E822D5249F634BF3244AAAB575A20015A04410AF73CFD53C87DFC6C2416
+- Source lines: 621
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_residual_embargo_event
+- ../src/gen4_residual_item_event
+- ../src/gen4_residual_orb_event
+- ../src/gen4_residual_scheduler
+- node:assert/strict
+- pokemon-showdown
+
+Coverage and acceptance anchors:
+
+~~~text
+209: assert.equal(
+215: assert.equal(result.outcomes.length,1);
+216: assert.equal(result.probabilitySum,1);
+221: const scenarios = [];
+334: assert.equal(
+399: assert.equal(residualCount,1);
+423: assert.equal(
+428: assert.equal(
+447: assert.equal(
+472: assert.equal(
+477: assert.equal(
+489: assert.equal(
+494: assert.equal(
+515: assert.equal(
+522: assert.equal(
+604: assert.equal(scenarios.length,64);
+605: assert.equal(stats.battles,512);
+606: assert.equal(stats.comparisons,512);
+607: assert.equal(stats.errors,0);
+608: assert.equal(stats.mismatched,0);
+609: assert.equal(stats.matched,512);
+610: assert.equal(stats.durationChecks,512);
+611: assert.equal(stats.expirationChecks,160);
+612: assert.equal(stats.remainingChecks,352);
+613: assert.equal(stats.itemOrderChecks,144);
+614: assert.equal(stats.orbOrderChecks,144);
+615: assert.equal(stats.berryUpdateChecks,144);
+616: assert.equal(stats.klutzChecks,144);
+617: assert.equal(stats.suppressedKlutzChecks,144);
+618: assert.equal(stats.immutabilityChecks,512);
+620: console.log("EMBARGO_NATURAL_REFERENCE: PASS");
+~~~
+
+#### tests/gen4_residual_handler_order_test.js
+
+- SHA256: 8016DF43DB56342400381025DCEB28C9E5C880D173F2CE6D17978157FF04F0EF
+- Source lines: 412
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_residual_handler_order
+- node:assert/strict
+- pokemon-showdown
+
+Coverage and acceptance anchors:
+
+~~~text
+14: function test(name,fn) {
+66: assert.equal(result.status,"evaluated");
+67: assert.equal(result.outcomes.length,1);
+69: assert.equal(result.probabilitySum,1);
+80: assert.equal(result.status,"held");
+81: assert.equal(result.reason,reason);
+83: assert.equal(result.handlerOrderCalculated,false);
+86: test("Own faster",()=>{
+90: test("Enemy faster",()=>{
+96: test("Trick Room",()=>{
+110: test("Independent equal groups",()=>{
+116: assert.equal(result.status,"evaluated");
+117: assert.equal(result.outcomes.length,4);
+118: assert.equal(result.tieGroups.length,2);
+119: assert.equal(result.probabilitySum,1);
+137: test("Equal speed in Trick Room",()=>{
+144: assert.equal(result.outcomes.length,4);
+145: assert.equal(result.probabilitySum,1);
+148: test("Weather precedes individual handlers",()=>{
+159: test("Priority precedes speed",()=>{
+166: test("Effect order breaks complete tie",()=>{
+177: test("Three-way tie",()=>{
+188: assert.equal(result.outcomes.length,6);
+189: assert.equal(
+200: test("Empty schedule",()=>{
+206: test("Exact branch budget",()=>{
+211: assert.equal(
+216: test("Insufficient branch budget",()=>{
+223: test("Large tie held before expansion",()=>{
+232: test("Unknown speed evidence",()=>{
+238: test("Unknown handler metadata",()=>{
+244: test("Unknown Trick Room",()=>{
+250: test("Negative unsigned speed",()=>{
+256: test("Zero speed",()=>{
+262: test("Duplicate event",()=>{
+268: test("Invalid individual side",()=>{
+274: test("Invalid atomic side",()=>{
+280: test("Invalid priority",()=>{
+286: test("Missing metadata",()=>{
+292: test("Unknown event property",()=>{
+298: test("Invalid branch limit",()=>{
+304: test("Diagnostic authorization",()=>{
+307: assert.equal(result.diagnosticOnly,true);
+308: assert.equal(result.handlerOrderCalculated,true);
+322: assert.equal(result[key],false,key);
+326: test("Independent output schedules",()=>{
+350: test("Showdown comparator agreement",()=>{
+370: assert.equal(
+382: let deterministic=0;
+384: test("Deterministic enumeration",()=>{
+397: deterministic++;
+401: assert.equal(passed,29);
+402: assert.equal(comparatorChecks,72900);
+403: assert.equal(deterministic,300);
+409: console.log("Deterministic checks: "+
+410: deterministic+"/300 PASS");
+~~~
+
+#### tests/gen4_residual_item_event_test.js
+
+- SHA256: 68F272512C087984EA2CDDE954E7925128597234F03418582796D54A88A663FA
+- Source lines: 636
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/end_turn_v06
+- ../src/gen4_residual_item_event
+- ../src/gen4_residual_scheduler
+- ../src/gen4_residual_status_event
+- ../src/gen4_residual_weather_event
+- node:assert/strict
+
+Coverage and acceptance anchors:
+
+~~~text
+105: function test(name,fn) {
+112: assert.equal(result.status,"evaluated");
+113: assert.equal(result.probabilitySum,1);
+119: assert.equal(result.expectedOwnHP,own);
+120: assert.equal(result.expectedEnemyHP,enemy);
+123: test("no held item",() => {
+127: test("leftovers recovery",() => {
+131: test("leftovers full HP cap",() => {
+138: test("leftovers minimum recovery",() => {
+146: test("black sludge poison recovery",() => {
+154: test("black sludge non poison damage",() => {
+160: test("black sludge magic guard immunity",() => {
+168: test("leftovers magic guard recovery",() => {
+176: test("black sludge effective poison type",() => {
+183: test("klutz suppresses leftovers",() => {
+191: test("klutz suppresses black sludge",() => {
+199: test("embargo suppresses held item",() => {
+206: test("explicit item suppression",() => {
+213: test("unknown suppression holds",() => {
+214: assert.equal(
+223: test("unknown item holds",() => {
+224: assert.equal(
+232: test("unknown item evidence holds",() => {
+233: assert.equal(
+242: test("item conflict holds",() => {
+243: assert.equal(
+252: test("unsupported berry holds",() => {
+253: assert.equal(
+261: test("unknown ability holds",() => {
+262: assert.equal(
+271: test("confirmed ability suppression is evaluated",() => {
+272: assert.equal(
+281: test("unknown ability suppression holds",() => {
+283: assert.equal(
+293: test("heal block interaction holds",() => {
+294: assert.equal(
+303: test("invalid effective type holds",() => {
+304: assert.equal(
+313: test("held item does not apply status damage",() => {
+321: assert.equal(
+327: test("held item precedes burn",() => {
+336: test("weather precedes held item",() => {
+344: test("weather faint prevents recovery",() => {
+353: assert.equal(r.lossChance,1);
+356: test("weather item and status sequence",() => {
+366: test("held item can prevent burn faint",() => {
+376: assert.equal(r.ongoingChance,1);
+379: test("black sludge own first terminal",() => {
+389: assert.equal(r.lossChance,1);
+392: test("black sludge enemy first terminal",() => {
+404: assert.equal(r.winChance,1);
+407: test("black sludge double faint with reserves",() => {
+427: test("fainted active cannot recover",() => {
+436: test("orb activation is not applied",() => {
+444: assert.equal(
+449: assert.equal(
+456: test("passive item has no effect at this order",() => {
+470: test("config HP synchronization",() => {
+482: assert.equal(
+487: test("item is not consumed",() => {
+494: assert.equal(
+499: test("invalid event order rejected",() => {
+508: test("input immutability",() => {
+529: test("diagnostic authorization boundaries",() => {
+536: assert.equal(r.diagnosticOnly,true);
+537: assert.equal(r.executionAuthorized,false);
+538: assert.equal(r.formalEvidenceAuthorized,false);
+539: assert.equal(r.productionSelectionAuthorized,false);
+540: assert.equal(r.battleResultCalculated,false);
+541: assert.equal(r.residualCalculated,false);
+544: assert.equal(passed,40);
+591: assert.equal(
+604: assert.equal(comparisons,360);
+632: console.log("\n=== ITEM EVENT SUMMARY ===");
+634: console.log("Deterministic checks: 300/300 PASS");
+~~~
+
+#### tests/gen4_residual_orb_event_test.js
+
+- SHA256: A6AC8CB4D744E43A9E332BFDD567E1BAB44BEBDAED696EF7C14A093AA2A25F07
+- Source lines: 719
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/end_turn_v06
+- ../src/gen4_residual_item_event
+- ../src/gen4_residual_orb_event
+- ../src/gen4_residual_scheduler
+- ../src/gen4_residual_status_event
+- node:assert/strict
+
+Coverage and acceptance anchors:
+
+~~~text
+104: function test(name,fn) {
+111: assert.equal(result.status,"evaluated");
+112: assert.equal(result.probabilitySum,1);
+122: assert.equal(p.status,expected);
+123: assert.equal(p.currentHP,hp);
+127: test("no item",() => {
+131: test("flame orb activation",() => {
+136: assert.equal(p.item,"flameorb");
+139: test("toxic orb activation",() => {
+144: assert.equal(p.toxicCounter,0);
+145: assert.equal(p.item,"toxicorb");
+148: test("existing status is preserved",() => {
+164: test("existing toxic counter is preserved",() => {
+171: assert.equal(p.toxicCounter,5);
+174: test("fire type immunity",() => {
+182: test("poison type immunity",() => {
+190: test("steel type immunity",() => {
+198: test("water veil immunity",() => {
+206: test("immunity ability",() => {
+214: test("leaf guard in sunlight",() => {
+228: test("leaf guard without sunlight",() => {
+236: test("cloud nine suppresses leaf guard",() => {
+249: test("air lock suppresses leaf guard",() => {
+262: test("fainted cloud nine cannot suppress",() => {
+277: test("explicit weather suppression",() => {
+290: test("magic guard allows burn",() => {
+298: test("magic guard allows toxic",() => {
+306: test("poison heal allows toxic",() => {
+314: test("klutz suppresses orb",() => {
+322: test("embargo suppresses orb",() => {
+329: test("explicit item suppression",() => {
+336: test("unknown suppression holds",() => {
+337: assert.equal(evaluate({
+343: test("unknown item holds",() => {
+344: assert.equal(evaluate({
+349: test("unknown item evidence holds",() => {
+350: assert.equal(evaluate({
+356: test("item conflict holds",() => {
+357: assert.equal(evaluate({
+363: test("unknown ability holds",() => {
+364: assert.equal(evaluate({
+370: test("confirmed ability suppression is evaluated",() => {
+371: assert.equal(evaluate({
+377: test("unknown ability suppression holds",() => {
+379: assert.equal(evaluate({
+386: test("unknown status holds",() => {
+387: assert.equal(evaluate({
+393: test("status conflict holds",() => {
+394: assert.equal(evaluate({
+401: test("unknown weather holds",() => {
+402: assert.equal(evaluate({
+409: test("weather expiration holds",() => {
+410: assert.equal(evaluate({
+420: test("external status prevention holds",() => {
+421: assert.equal(evaluate({
+427: test("invalid effective types hold",() => {
+428: assert.equal(evaluate({
+434: test("unsupported berry holds",() => {
+435: assert.equal(evaluate({
+440: test("effective fire type immunity",() => {
+447: test("fainted active cannot activate orb",() => {
+456: test("new burn causes no same turn damage",() => {
+464: test("new toxic causes no same turn damage",() => {
+471: assert.equal(p.toxicCounter,0);
+474: test("next turn burn damage",() => {
+483: test("next turn toxic damage",() => {
+492: assert.equal(p.toxicCounter,1);
+495: test("poison heal begins on next turn",() => {
+514: test("both orbs activate",() => {
+526: assert.equal(o.state.own.status,"brn");
+527: assert.equal(o.state.enemy.status,"tox");
+528: assert.equal(o.state.own.currentHP,100);
+529: assert.equal(o.state.enemy.currentHP,100);
+532: test("terminal status damage prevents later orb",() => {
+545: assert.equal(o.state.own.currentHP,0);
+546: assert.equal(o.state.enemy.status,"");
+547: assert.equal(o.classification,"loss");
+550: test("config status synchronization",() => {
+561: assert.equal(p.config.status,"tox");
+562: assert.equal(p.config.toxicCounter,0);
+563: assert.equal(p.config.curHP,100);
+564: assert.equal(p.config.item,"toxicorb");
+567: test("unrelated weather effects are isolated",() => {
+577: test("invalid event order rejected",() => {
+586: test("input immutability",() => {
+607: test("diagnostic authorization boundaries",() => {
+614: assert.equal(r.diagnosticOnly,true);
+615: assert.equal(r.executionAuthorized,false);
+616: assert.equal(r.formalEvidenceAuthorized,false);
+617: assert.equal(r.productionSelectionAuthorized,false);
+618: assert.equal(r.battleResultCalculated,false);
+619: assert.equal(r.residualCalculated,false);
+664: assert.equal(
+670: assert.equal(
+675: assert.equal(
+685: assert.equal(comparisons,360);
+715: console.log("\n=== ORB EVENT SUMMARY ===");
+717: console.log("Deterministic checks: 300/300 PASS");
+~~~
+
+#### tests/gen4_residual_ordered_schedule_reference_test.js
+
+- SHA256: 3982ACE6B461088ABD8F2E2305231FE7ABCA823696C57EE8D37D2AFBDCCE02B1
+- Source lines: 463
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_residual_item_event
+- ../src/gen4_residual_scheduler
+- ../src/gen4_residual_status_event
+- node:assert/strict
+- pokemon-showdown
+
+Coverage and acceptance anchors:
+
+~~~text
+35: deterministic:0
+40: const scenarios=[
+315: counts.deterministic++;
+348: assert.equal(residualCalls,1);
+355: assert.equal(
+461: console.log("ORDERED_SCHEDULE_REFERENCE: PASS");
+~~~
+
+#### tests/gen4_residual_ordered_schedule_test.js
+
+- SHA256: BF6A4BE1B4459992E6579B8AC10A543EED5B83C2CF42BFAF417EB42D4AEF6B6A
+- Source lines: 318
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_residual_scheduler
+- node:assert/strict
+
+Coverage and acceptance anchors:
+
+~~~text
+13: function test(name,fn) {
+84: assert.equal(r.status,"evaluated",JSON.stringify(r));
+86: assert.equal(r.productionSelectionAuthorized,false);
+87: assert.equal(r.executionAuthorized,false);
+98: test("legacy accepted",()=>{
+105: assert.equal(r.status,"evaluated");
+106: assert.equal(r.orderSource,"caller_supplied");
+109: test("legacy rejects modern order",()=>{
+119: test("legacy rejects bypass field",()=>{
+127: test("own faster",()=>{
+135: test("enemy faster",()=>{
+145: test("trick room",()=>{
+155: test("independent ties",()=>{
+159: assert.equal(r.outcomes.length,4);
+161: assert.equal(new Set(
+166: test("event metadata preserved",()=>{
+177: test("terminal own",()=>{
+179: assert.equal(r.lossChance,1);
+180: assert.equal(r.expectedEnemyHP,90);
+181: assert.equal(r.outcomes[0].events.length,2);
+184: test("terminal enemy",()=>{
+188: assert.equal(r.winChance,1);
+189: assert.equal(r.expectedOwnHP,90);
+192: test("replacement",()=>{
+194: assert.equal(r.winChance,1);
+195: assert.equal(r.expectedOwnHP,0);
+198: test("ongoing replacement",()=>{
+205: assert.equal(r.ongoingChance,1);
+206: assert.equal(r.outcomes[0].replacementRequired.own,true);
+209: test("tie terminal probability",()=>{
+213: assert.equal(r.winChance,0.5);
+214: assert.equal(r.lossChance,0.5);
+217: test("resolver probability multiplication",()=>{
+232: assert.equal(r.outcomes.length,8);
+233: assert.equal(r.expectedOwnHP,89.25);
+236: test("unknown speed",()=>{
+244: assert.equal(r.status,"held");
+245: assert.equal(calls,0);
+248: test("unknown metadata",()=>{
+251: assert.equal(run(i).status,"held");
+254: test("unknown party",()=>{
+256: assert.equal(r.status,"held");
+257: assert.equal(r.outcomes.length,0);
+260: test("resolver hold",()=>{
+262: assert.equal(r.status,"held");
+263: assert.equal(r.outcomes.length,0);
+266: test("small branch budget",()=>{
+268: assert.equal(r.status,"held");
+271: test("global branch budget",()=>{
+276: assert.equal(run(i).status,"held");
+279: test("invalid budget",()=>{
+280: assert.equal(
+286: test("unknown input field",()=>{
+287: assert.equal(
+293: test("initial terminal",()=>{
+301: assert.equal(r.lossChance,1);
+302: assert.equal(calls,0);
+305: test("determinism",()=>{
+316: console.log("Deterministic checks: 300/300 PASS");
+~~~
+
+#### tests/gen4_residual_recovery_event_test.js
+
+- SHA256: F84541D94D6D19A06B60CCB7619AB608014349620FBC8AAFEB1F18C042F7C917
+- Source lines: 542
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_residual_recovery_event
+- ../src/gen4_residual_scheduler
+- ../src/gen4_residual_status_event
+- node:assert/strict
+
+Coverage and acceptance anchors:
+
+~~~text
+21: function test(name, fn) {
+67: assert.equal(result.status, "evaluated");
+68: assert.equal(result.outcomes.length, 1);
+69: assert.equal(result.probabilitySum, 1);
+77: assert.equal(value.state.own.currentHP, own);
+78: assert.equal(value.state.enemy.currentHP, enemy);
+84: assert.equal(result.status, "held");
+85: assert.equal(result.outcomes.length, 0);
+88: test("event inventory and order", () => {
+93: assert.equal(events.length, 6);
+106: test("invalid order rejected", () => {
+112: test("no continuous effects", () => {
+116: test("Ingrain", () => {
+120: test("Aqua Ring", () => {
+124: test("Aqua Ring alias", () => {
+128: test("volatile recovery representation", () => {
+137: test("Ingrain and Aqua Ring", () => {
+144: test("both sides recover", () => {
+151: test("Big Root Ingrain", () => {
+158: test("Big Root Aqua Ring", () => {
+165: test("Big Root truncation", () => {
+174: test("Big Root remaining HP reference matrix", () => {
+193: test("Heal Block Big Root Ingrain", () => {
+201: test("Heal Block Big Root Aqua Ring", () => {
+209: test("Heal Block Big Root Liquid Ooze", () => {
+218: test("Heal Block Liquid Ooze full recipient", () => {
+228: test("recovery capped at max HP", () => {
+236: test("Heal Block Ingrain", () => {
+243: test("Heal Block Aqua Ring", () => {
+250: test("Klutz disables Big Root", () => {
+258: test("Leech Seed baseline", () => {
+262: test("Leech Seed opposite direction", () => {
+269: test("Leech Seed volatile representation", () => {
+279: test("Leech Seed Big Root", () => {
+285: test("Big Root on seeded target has no bonus", () => {
+291: test("Leech Seed low remaining HP", () => {
+297: test("Leech Seed low HP Big Root", () => {
+305: test("Leech Seed recipient HP cap", () => {
+311: test("Leech Seed full HP recipient", () => {
+317: test("Liquid Ooze", () => {
+323: test("Liquid Ooze Big Root", () => {
+331: test("Magic Guard blocks seed damage", () => {
+337: test("Magic Guard blocks Liquid Ooze damage", () => {
+345: test("Heal Block prevents seed recovery", () => {
+351: test("Liquid Ooze and Heal Block prevents transfer", () => {
+359: test("fainted recipient receives no seed transfer", () => {
+367: test("seed final faint retains completed recovery", () => {
+372: assert.equal(value.classification, "loss");
+375: test("Liquid Ooze simultaneous final faint", () => {
+383: assert.equal(value.classification, "draw");
+386: test("Liquid Ooze double faint with reserves", () => {
+397: assert.equal(value.classification, "ongoing");
+405: test("Ingrain before Leech Seed", () => {
+412: test("both recovery effects before Leech Seed", () => {
+420: test("Leech Seed before burn", () => {
+439: test("unknown seed source held", () => {
+445: test("incorrect seed source held", () => {
+452: test("unknown effect state held", () => {
+458: test("conflicting effect state held", () => {
+465: test("unknown ability held", () => {
+471: test("ability suppression held", () => {
+477: test("item suppression held", () => {
+485: test("unsupported berry interaction held", () => {
+491: test("HP synchronization", () => {
+497: assert.equal(value.state.own.config.curHP, 109);
+500: test("input immutability", () => {
+512: test("diagnostic authorization flags", () => {
+515: assert.equal(result.diagnosticOnly, true);
+516: assert.equal(result.executionAuthorized, false);
+517: assert.equal(result.formalEvidenceAuthorized, false);
+518: assert.equal(result.productionSelectionAuthorized, false);
+519: assert.equal(result.turnOutcomeCalculated, false);
+520: assert.equal(result.battleResultCalculated, false);
+528: assert.equal(
+536: console.log("\n=== RECOVERY EVENT TEST SUMMARY ===");
+539: console.log("Deterministic replay: 300/300 PASS");
+~~~
+
+#### tests/gen4_residual_recovery_reference_test.js
+
+- SHA256: 0E48DDF0A3A4A545FA73C5610BDE3675E672FC772B77FF39A4FDEBF95AC98207
+- Source lines: 769
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_residual_item_event
+- ../src/gen4_residual_recovery_event
+- ../src/gen4_residual_scheduler
+- ../src/gen4_residual_status_event
+- ../src/gen4_residual_weather_event
+- node:assert/strict
+- pokemon-showdown
+
+Coverage and acceptance anchors:
+
+~~~text
+34: const scenarios = [];
+321: assert.equal(
+327: assert.equal(
+619: .test(line)
+636: const trials = 8;
+705: assert.equal(total, scenarios.length * trials);
+707: console.log("\n=== RECOVERY REFERENCE SUMMARY ===");
+719: "Reference agreement: " +
+731: console.log("Probability calibration: NOT VALIDATED");
+732: console.log("Independent cartridge validation: NOT COMPLETED");
+735: assert.equal(
+741: assert.equal(
+747: assert.equal(trials, 8);
+748: assert.equal(total, 440);
+755: assert.equal(
+761: assert.equal(totals.EXPECTED_HELD, 0);
+762: assert.equal(totals.UNEXPECTED_HELD, 0);
+763: assert.equal(totals.MISMATCH, 0);
+764: assert.equal(totals.ERROR, 0);
+767: console.log("Strict reference agreement: 440/440 PASS");
+768: console.log("RECOVERY REFERENCE REGRESSION: PASS");
+~~~
+
+#### tests/gen4_residual_scheduler_test.js
+
+- SHA256: 5924C659B30BD487252E251138CC1380FD7E34D02A66FB348C17EB9CFF0DD6C1
+- Source lines: 473
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_residual_scheduler
+- node:assert/strict
+
+Coverage and acceptance anchors:
+
+~~~text
+81: function test(name, fn) {
+87: test("empty schedule",() => {
+89: assert.equal(r.status,"evaluated");
+90: assert.equal(r.ongoingChance,1);
+91: assert.equal(r.expectedOwnHP,100);
+94: test("individual event",() => {
+99: assert.equal(r.expectedOwnHP,90);
+100: assert.equal(r.expectedEnemyHP,100);
+103: test("atomic double final faint",() => {
+111: assert.equal(r.drawChance,1);
+112: assert.equal(r.expectedOwnHP,0);
+113: assert.equal(r.expectedEnemyHP,0);
+116: test("individual own first terminal stop",() => {
+125: assert.equal(r.lossChance,1);
+126: assert.equal(r.expectedEnemyHP,5);
+127: assert.equal(r.outcomes[0].events.length,1);
+130: test("individual enemy first terminal stop",() => {
+139: assert.equal(r.winChance,1);
+140: assert.equal(r.expectedOwnHP,5);
+143: test("atomic double faint with reserves",() => {
+151: assert.equal(r.ongoingChance,1);
+159: test("atomic double faint own reserve only",() => {
+167: assert.equal(r.winChance,1);
+175: test("individual double faint with reserves",() => {
+184: assert.equal(r.ongoingChance,1);
+185: assert.equal(r.expectedOwnHP,0);
+186: assert.equal(r.expectedEnemyHP,0);
+189: test("already terminal before residual",() => {
+195: assert.equal(r.lossChance,1);
+196: assert.equal(r.outcomes[0].events.length,0);
+199: test("skip fainted active with reserve",() => {
+205: assert.equal(r.ongoingChance,1);
+207: assert.equal(
+213: test("unknown bench with living active",() => {
+219: assert.equal(r.ongoingChance,1);
+222: test("unknown bench after faint holds",() => {
+228: assert.equal(r.status,"held");
+229: assert.equal(r.outcomes.length,0);
+230: assert.equal(r.score,null);
+233: test("unknown bench before schedule holds",() => {
+239: assert.equal(r.status,"held");
+265: test("probability split",() => {
+271: assert.equal(r.outcomes.length,2);
+276: test("multiply independent branches",() => {
+285: assert.equal(r.outcomes.length,4);
+294: test("terminal probability branch preserved",() => {
+313: test("unsupported event holds",() => {
+319: assert.equal(r.status,"held");
+320: assert.equal(r.residualScheduleCalculated,false);
+323: test("branch budget holds",() => {
+329: assert.equal(r.reason,"branch_budget_exceeded");
+332: test("invalid probability rejected",() => {
+346: test("invalid HP rejected",() => {
+356: test("maxHP change rejected",() => {
+366: test("revival rejected",() => {
+378: test("unordered schedule rejected",() => {
+388: test("duplicate event rejected",() => {
+398: test("invalid bench rejected",() => {
+405: test("input remains immutable",() => {
+418: test("atomic coupled damage and healing",() => {
+435: assert.equal(r.lossChance,1);
+436: assert.equal(r.expectedEnemyHP,35);
+439: test("diagnostic authorization boundaries",() => {
+442: assert.equal(r.diagnosticOnly,true);
+443: assert.equal(r.executionAuthorized,false);
+444: assert.equal(r.formalEvidenceAuthorized,false);
+445: assert.equal(r.productionSelectionAuthorized,false);
+446: assert.equal(r.turnOutcomeCalculated,false);
+447: assert.equal(r.battleResultCalculated,false);
+448: assert.equal(r.residualCalculated,false);
+451: const deterministicInput = input([
+457: deterministicInput,split
+462: evaluate(deterministicInput,split),
+467: assert.equal(passed,28);
+469: console.log("\n=== SCHEDULER TEST SUMMARY ===");
+471: console.log("Deterministic checks: 300/300 PASS");
+~~~
+
+#### tests/gen4_residual_status_event_test.js
+
+- SHA256: CBB1FDFC289492BB8D6FC94FBF51B9B38F8866DF50D16C5FFF48077BDFB4EE36
+- Source lines: 474
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/end_turn_v06
+- ../src/gen4_residual_scheduler
+- ../src/gen4_residual_status_event
+- ../src/status_residual
+- node:assert/strict
+
+Coverage and acceptance anchors:
+
+~~~text
+54: function test(name,fn) {
+61: assert.equal(result.status,"evaluated");
+62: assert.equal(result.probabilitySum,1);
+66: test("no status damage",() => {
+69: assert.equal(r.expectedOwnHP,100);
+72: test("burn",() => {
+75: assert.equal(r.expectedOwnHP,81);
+78: test("ordinary poison",() => {
+81: assert.equal(r.expectedOwnHP,81);
+84: test("toxic first turn",() => {
+92: assert.equal(r.expectedOwnHP,145);
+93: assert.equal(o.state.own.toxicCounter,1);
+96: test("toxic reference rounding",() => {
+105: assert.equal(r.expectedOwnHP,127);
+106: assert.equal(o.state.own.toxicCounter,3);
+109: test("toxic counter cap",() => {
+118: assert.equal(r.expectedOwnHP,19);
+119: assert.equal(o.state.own.toxicCounter,15);
+122: test("heatproof burn",() => {
+132: assert.equal(r.expectedOwnHP,134);
+135: test("magic guard burn",() => {
+142: assert.equal(r.expectedOwnHP,100);
+145: test("magic guard toxic counter",() => {
+154: assert.equal(r.expectedOwnHP,100);
+155: assert.equal(o.state.own.toxicCounter,3);
+158: test("poison heal toxic",() => {
+170: assert.equal(r.expectedOwnHP,76);
+171: assert.equal(o.state.own.toxicCounter,5);
+174: test("poison heal ordinary poison",() => {
+181: assert.equal(r.expectedOwnHP,119);
+184: test("poison heal capped at max HP",() => {
+192: assert.equal(r.expectedOwnHP,154);
+195: test("paralysis sleep freeze have no HP residual",() => {
+199: assert.equal(r.expectedOwnHP,100);
+203: test("own first double burn terminal",() => {
+211: assert.equal(r.lossChance,1);
+212: assert.equal(r.expectedOwnHP,0);
+213: assert.equal(r.expectedEnemyHP,5);
+216: test("enemy first double burn terminal",() => {
+225: assert.equal(r.winChance,1);
+226: assert.equal(r.expectedOwnHP,5);
+227: assert.equal(r.expectedEnemyHP,0);
+230: test("double burn with reserves",() => {
+239: assert.equal(r.ongoingChance,1);
+247: test("fainted active does not receive damage",() => {
+256: assert.equal(r.expectedOwnHP,0);
+258: assert.equal(
+264: test("missing effective ability holds",() => {
+270: assert.equal(r.status,"held");
+273: test("unknown toxic counter holds",() => {
+279: assert.equal(r.status,"held");
+282: test("invalid toxic counter rejected",() => {
+289: test("unsupported status holds",() => {
+291: assert.equal(r.status,"held");
+294: test("ability conflict holds",() => {
+300: assert.equal(r.status,"held");
+303: test("ability suppression holds",() => {
+309: assert.equal(r.status,"held");
+312: test("invalid event order rejected",() => {
+321: test("config HP synchronization",() => {
+332: assert.equal(o.state.own.config.curHP,81);
+335: test("input immutability",() => {
+354: test("diagnostic authorization boundaries",() => {
+359: assert.equal(r.diagnosticOnly,true);
+360: assert.equal(r.executionAuthorized,false);
+361: assert.equal(r.formalEvidenceAuthorized,false);
+362: assert.equal(r.productionSelectionAuthorized,false);
+363: assert.equal(r.battleResultCalculated,false);
+364: assert.equal(r.residualCalculated,false);
+367: assert.equal(passed,27);
+408: assert.equal(
+423: assert.equal(
+432: assert.equal(
+470: console.log("\n=== STATUS EVENT SUMMARY ===");
+472: console.log("Deterministic checks: 300/300 PASS");
+~~~
+
+#### tests/gen4_residual_update_integration_test.js
+
+- SHA256: 992920AD68C342F48C22E6C0DED039CB8955AA126E296845190579A0940FDF20
+- Source lines: 531
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_residual_update_integration
+- node:assert/strict
+
+Coverage and acceptance anchors:
+
+~~~text
+99: function test(name,fn) {
+124: assert.equal(
+136: test("neutral integration",()=>{
+139: assert.equal(result.outcomes.length,1);
+140: assert.equal(result.expectedOwnHP,100);
+141: assert.equal(result.expectedEnemyHP,100);
+155: test("complete residual schedule",()=>{
+158: assert.equal(
+164: test("burn damage",()=>{
+169: assert.equal(result.expectedOwnHP,81);
+172: test("leftovers before burn",()=>{
+180: assert.equal(result.expectedOwnHP,90);
+183: test("sand damage",()=>{
+190: assert.equal(result.expectedOwnHP,91);
+191: assert.equal(result.expectedEnemyHP,91);
+194: test("berry after burn",()=>{
+203: assert.equal(result.expectedOwnHP,109);
+204: assert.equal(
+209: test("flavor berry branches after burn",()=>{
+219: assert.equal(result.outcomes.length,4);
+222: assert.equal(branch.probability,0.25);
+223: assert.equal(branch.state.own.currentHP,90);
+224: assert.equal(branch.state.own.confused,true);
+228: test("Starf after poison",()=>{
+237: assert.equal(result.outcomes.length,5);
+240: assert.equal(branch.probability,0.2);
+241: assert.equal(branch.state.own.currentHP,31);
+242: assert.equal(branch.state.own.item,"");
+246: test("pre-residual speed evidence change held",()=>{
+254: assert.equal(result.status,"held");
+256: assert.equal(
+262: test("pre-residual item change held conservatively",()=>{
+270: assert.equal(result.status,"held");
+273: test("embargo expiration requires reconfirmation",()=>{
+288: assert.equal(result.status,"held");
+290: assert.equal(
+296: test("ongoing embargo preserves item",()=>{
+311: assert.equal(
+316: assert.equal(
+323: test("orb status change held conservatively",()=>{
+328: assert.equal(result.status,"held");
+331: test("lethal burn prevents berry",()=>{
+341: assert.equal(result.lossChance,1);
+345: assert.equal(branch.state.own.currentHP,0);
+346: assert.equal(
+356: test("replacement required",()=>{
+366: assert.equal(result.ongoingChance,1);
+368: assert.equal(
+374: test("initial terminal skips all phases",()=>{
+382: assert.equal(result.lossChance,1);
+388: test("unknown bench held",()=>{
+398: assert.equal(result.status,"held");
+401: test("atomic weather draw",()=>{
+412: assert.equal(result.drawChance,1);
+415: test("unconfirmed boundaries held",()=>{
+416: assert.equal(
+424: test("unconfirmed coverage held",()=>{
+425: assert.equal(
+433: test("global branch budget",()=>{
+440: assert.equal(result.status,"held");
+443: test("unknown projection held",()=>{
+444: assert.equal(
+452: test("unknown residual order held",()=>{
+453: assert.equal(
+461: test("equal speed update branches",()=>{
+469: assert.equal(result.outcomes.length,4);
+472: assert.equal(branch.probability,0.25);
+476: test("unrelated state preserved",()=>{
+489: test("diagnostic authorization boundaries",()=>{
+492: assert.equal(result.diagnosticOnly,true);
+505: assert.equal(result[key],false);
+509: assert.equal(core,26);
+529: console.log("Deterministic checks: 100/100 PASS");
+~~~
+
+#### tests/gen4_residual_update_projection_test.js
+
+- SHA256: 1B9168A0131186CF8701A01475978AF4182A2F001D0505C7E100F9CCD088C6A7
+- Source lines: 623
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_berry_consumption
+- ../src/gen4_residual_embargo_event
+- ../src/gen4_residual_update_projection
+- node:assert/strict
+
+Coverage and acceptance anchors:
+
+~~~text
+57: function test(name,fn) {
+71: assert.equal(
+88: assert.equal(
+118: assert.equal(
+129: test("exact projection keys",()=>{
+130: assert.equal(STATE_KEYS.length,17);
+138: test("unchanged round trip",()=>{
+147: test("recovery berry",()=>{
+151: assert.equal(branches.length,1);
+152: assert.equal(branches[0].pokemon.currentHP,98);
+153: assert.equal(branches[0].pokemon.item,"");
+156: test("config synchronization",()=>{
+169: assert.equal(next.config.curHP,98);
+170: assert.equal(next.config.item,"");
+171: assert.equal(next.config.customValue,123);
+174: test("unrelated fields preserved",()=>{
+197: assert.equal(next.memberId,p.memberId);
+198: assert.equal(next.species,p.species);
+199: assert.equal(next.activeTurns,p.activeTurns);
+202: test("toxic cure",()=>{
+211: assert.equal(next.status,"");
+212: assert.equal(next.toxicCounter,0);
+213: assert.equal(next.item,"");
+216: test("sleep cure",()=>{
+225: assert.equal(next.status,"");
+226: assert.equal(next.sleepState,null);
+229: test("confusion cure",()=>{
+241: assert.equal(next.confused,false);
+242: assert.equal(next.confusionState,null);
+243: assert.equal(
+249: test("Lum dual cure",()=>{
+263: assert.equal(next.status,"");
+264: assert.equal(next.toxicCounter,0);
+265: assert.equal(next.confused,false);
+268: test("new flavor berry confusion",()=>{
+274: assert.equal(branches.length,4);
+284: assert.equal(branch.probability,0.25);
+285: assert.equal(branch.pokemon.confused,true);
+286: assert.equal(
+293: test("fixed stat berry",()=>{
+299: assert.equal(next.boosts.atk,1);
+300: assert.equal(next.item,"");
+303: test("Starf branching",()=>{
+309: assert.equal(branches.length,5);
+312: assert.equal(branch.probability,0.2);
+314: assert.equal(
+322: test("Lansat focus energy",()=>{
+328: assert.equal(next.focusEnergy,true);
+329: assert.equal(
+335: test("active embargo",()=>{
+345: assert.equal(next.item,"sitrusberry");
+346: assert.equal(next.currentHP,60);
+349: test("embargo expiration enables berry",()=>{
+371: assert.equal(result.status,"evaluated");
+375: assert.equal(after.embargo,false);
+379: assert.equal(next.item,"");
+380: assert.equal(next.currentHP,98);
+383: test("independent item suppression",()=>{
+388: assert.equal(next.item,"sitrusberry");
+389: assert.equal(next.currentHP,60);
+392: test("suppressed Klutz",()=>{
+401: assert.equal(next.item,"");
+402: assert.equal(next.currentHP,98);
+403: assert.equal(next.ability,"Klutz");
+404: assert.equal(next.abilitySuppressed,true);
+407: test("missing required fields",()=>{
+412: assert.equal(
+420: test("unknown flags",()=>{
+430: assert.equal(
+440: test("config conflict",()=>{
+448: assert.equal(
+457: test("volatile conflicts",()=>{
+464: assert.equal(
+475: test("unknown embargo duration",()=>{
+483: assert.equal(
+493: test("confusion counter conflict",()=>{
+494: assert.equal(
+506: test("immutable fields protected",()=>{
+522: assert.equal(
+529: test("fainted cannot recover",()=>{
+538: assert.equal(
+544: test("fainted unchanged preserved",()=>{
+556: test("invalid item replacement",()=>{
+561: assert.equal(
+567: test("invalid status application",()=>{
+572: assert.equal(
+578: test("authorization boundaries",()=>{
+591: assert.equal(result[key],false);
+594: assert.equal(result.diagnosticOnly,true);
+597: assert.equal(core,29);
+599: let deterministic = 0;
+615: deterministic++;
+621: console.log("Deterministic checks: "+deterministic+"/300 PASS");
+~~~
+
+#### tests/gen4_residual_weather_event_test.js
+
+- SHA256: 8197677E857913C51104D0B04A0CC4549C33E16BA38E9E15364DCDF8D7D3E7AD
+- Source lines: 485
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_residual_scheduler
+- ../src/gen4_residual_status_event
+- ../src/gen4_residual_weather_event
+- node:assert/strict
+
+Coverage and acceptance anchors:
+
+~~~text
+69: function test(name,fn) {
+76: assert.equal(result.status,"evaluated");
+77: assert.equal(result.probabilitySum,1);
+83: assert.equal(result.expectedOwnHP,own);
+84: assert.equal(result.expectedEnemyHP,enemy);
+87: test("no weather",() => {
+91: test("sandstorm damages both",() => {
+95: test("rock type immunity",() => {
+102: test("ground type immunity",() => {
+109: test("steel type immunity",() => {
+116: test("sand veil immunity",() => {
+123: test("hail damages both",() => {
+127: test("ice type immunity",() => {
+134: test("snow cloak immunity",() => {
+142: test("ice body recovery",() => {
+149: test("rain dish recovery",() => {
+156: test("dry skin rain recovery",() => {
+163: test("dry skin sunlight damage",() => {
+170: test("solar power sunlight damage",() => {
+177: test("magic guard sandstorm immunity",() => {
+184: test("magic guard hail immunity",() => {
+191: test("cloud nine suppresses both sides",() => {
+198: test("air lock suppresses both sides",() => {
+205: test("fainted cloud nine does not suppress",() => {
+215: test("explicit weather suppression",() => {
+221: test("hydration clears status before burn",() => {
+232: assert.equal(r.expectedOwnHP,100);
+233: assert.equal(o.state.own.status,"");
+234: assert.equal(o.state.own.toxicCounter,0);
+237: test("hydration clears toxic counter",() => {
+247: assert.equal(o.state.own.status,"");
+248: assert.equal(o.state.own.toxicCounter,0);
+251: test("weather does not apply held item",() => {
+257: test("weather does not apply status damage",() => {
+263: test("weather followed by status",() => {
+271: test("weather does not activate orb",() => {
+278: assert.equal(o.state.own.status,"");
+279: assert.equal(o.state.own.item,"toxicorb");
+282: test("atomic double final faint",() => {
+290: assert.equal(r.drawChance,1);
+293: test("atomic double faint with reserves",() => {
+305: assert.equal(r.ongoingChance,1);
+313: test("atomic double faint own reserve only",() => {
+323: assert.equal(r.winChance,1);
+326: test("terminal weather prevents later burn",() => {
+337: assert.equal(r.lossChance,1);
+338: assert.equal(r.expectedEnemyHP,91);
+339: assert.equal(o.events.length,1);
+342: test("weather recovery capped at max HP",() => {
+350: test("unknown weather holds",() => {
+351: assert.equal(
+357: test("unknown ability holds",() => {
+358: assert.equal(
+364: test("ability suppression holds",() => {
+365: assert.equal(
+373: test("weather expiration holds",() => {
+374: assert.equal(
+382: test("unknown suppression holds",() => {
+383: assert.equal(
+391: test("special berry interaction holds",() => {
+392: assert.equal(
+400: test("heal block interaction holds",() => {
+401: assert.equal(
+410: test("invalid effective types hold",() => {
+411: assert.equal(
+419: test("config HP synchronization",() => {
+429: assert.equal(o.state.own.config.curHP,91);
+432: test("input immutability",() => {
+449: test("diagnostic authorization boundaries",() => {
+454: assert.equal(r.diagnosticOnly,true);
+455: assert.equal(r.executionAuthorized,false);
+456: assert.equal(r.formalEvidenceAuthorized,false);
+457: assert.equal(r.productionSelectionAuthorized,false);
+458: assert.equal(r.battleResultCalculated,false);
+459: assert.equal(r.residualCalculated,false);
+462: assert.equal(passed,42);
+481: console.log("\n=== WEATHER EVENT SUMMARY ===");
+483: console.log("Deterministic checks: 300/300 PASS");
+~~~
+
+#### tests/gen4_self_faint_terminal_test.js
+
+- SHA256: 7AD4B58DEEDF0A51254FB55DE12610AC936011B83BD56F0E7EECDD396F27FDB4
+- Source lines: 412
+- Interim suite result: PASS
+
+Dependencies:
+- ../src/gen4_self_faint_attack_turn
+- ../src/gen4_self_faint_terminal
+- node:assert/strict
+
+Coverage and acceptance anchors:
+
+~~~text
+16: function test(name,fn) {
+63: test(`Double faint matrix ${a}/${b}`,()=>{
+69: assert.equal(
+74: assert.equal(r.ownRemaining,a);
+75: assert.equal(r.enemyRemaining,b);
+77: assert.equal(
+82: assert.equal(
+87: assert.equal(
+95: test("Own final faint",()=>{
+98: assert.equal(r.classification,"loss");
+99: assert.equal(r.residualRequired,false);
+100: assert.equal(r.enemyHP,50);
+103: test("Enemy final faint",()=>{
+106: assert.equal(r.classification,"win");
+107: assert.equal(r.residualRequired,false);
+110: test("Own replacement pending",()=>{
+116: assert.equal(r.classification,"ongoing");
+117: assert.equal(r.ownReplacementRequired,true);
+118: assert.equal(r.enemyReplacementRequired,false);
+119: assert.equal(r.residualRequired,true);
+120: assert.equal(r.replacementExecuted,false);
+122: assert.equal(
+128: test("Enemy replacement pending",()=>{
+134: assert.equal(r.ownReplacementRequired,false);
+135: assert.equal(r.enemyReplacementRequired,true);
+138: test("Both active Pokemon survive",()=>{
+144: assert.equal(r.classification,"ongoing");
+145: assert.equal(r.ownRemaining,1);
+146: assert.equal(r.enemyRemaining,1);
+147: assert.equal(r.ownReplacementRequired,false);
+148: assert.equal(r.enemyReplacementRequired,false);
+151: test("No replacement after battle ends",()=>{
+154: assert.equal(r.classification,"win");
+155: assert.equal(r.ownReplacementRequired,false);
+156: assert.equal(r.enemyReplacementRequired,false);
+159: test("Unknown own reserve count",()=>{
+162: assert.equal(r.status,"held");
+163: assert.equal(r.classification,"unknown");
+164: assert.equal(r.residualRequired,null);
+167: test("Unknown enemy reserve count",()=>{
+168: assert.equal(
+174: test("Unverified Battle Revolution double final",()=>{
+179: assert.equal(r.status,"held");
+180: assert.equal(r.ownRemaining,0);
+181: assert.equal(r.enemyRemaining,0);
+182: assert.equal(r.battleResultCalculated,false);
+185: test("Provisional non-double-final result",()=>{
+191: assert.equal(r.classification,"win");
+192: assert.equal(r.battleResultCalculated,false);
+194: assert.equal(
+200: test("Invalid reserve counts rejected",()=>{
+207: test("Invalid HP rejected",()=>{
+214: test("Explicit rule required",()=>{
+220: test("Unsupported terminal field rejected",()=>{
+224: test("Probability aggregation",()=>{
+232: assert.equal(r.status,"evaluated");
+233: assert.equal(r.probabilities.win,0.2);
+234: assert.equal(r.probabilities.loss,0.3);
+235: assert.equal(r.probabilities.draw,0.1);
+236: assert.equal(r.probabilities.ongoing,0.4);
+237: assert.equal(r.probabilities.unknown,0);
+238: assert.equal(r.battleResultCalculated,false);
+241: test("Unknown probability preserved",()=>{
+249: assert.equal(r.status,"held");
+250: assert.equal(r.probabilities.win,0.75);
+251: assert.equal(r.probabilities.unknown,0.25);
+252: assert.equal(r.probabilities.draw,0);
+253: assert.equal(r.score,null);
+256: test("Unresolved exchange propagated",()=>{
+261: assert.equal(r.status,"held");
+262: assert.equal(r.probabilities,null);
+265: test("Invalid probabilities rejected",()=>{
+275: test("Authorization guard",()=>{
+287: test("Input immutability and branch preservation",()=>{
+318: assert.equal(r.outcomes[0].enemyItem,"");
+325: test("Existing B-3 exchange core integration",()=>{
+356: assert.equal(e.status,"evaluated");
+364: assert.equal(r.status,"evaluated");
+365: assert.equal(r.probabilities.win,1);
+366: assert.equal(r.battleResultCalculated,true);
+369: test("Diagnostic safety flags",()=>{
+374: assert.equal(r.diagnosticOnly,true);
+375: assert.equal(r.executionAuthorized,false);
+376: assert.equal(r.formalEvidenceAuthorized,false);
+377: assert.equal(r.productionSelectionAuthorized,false);
+378: assert.equal(r.residualCalculated,false);
+379: assert.equal(r.turnOutcomeCalculated,false);
+380: assert.equal(r.replacementExecuted,false);
+381: assert.equal(r.score,null);
+384: test("Deterministic repetitions",()=>{
+402: "Deterministic repetitions: 1000/1000 PASS"
+406: console.log("\n=== TERMINAL TEST SUMMARY ===");
+409: assert.equal(passed,32);
+~~~
+
+
+### Development file manifest
+
+~~~text
+src/gen4_berry_consumption.js | F40DEFB1DDF4E472E4E365FA8A5749C30F4E57DBDE8D3782EAB0066FA888B462
+src/gen4_berry_effect.js | 00A851D10AAFEA819468EC4D135C21AFC0C4B8872482930F9AC04A8D075F594A
+src/gen4_berry_eligibility.js | 001CDB86D804FB4804BF3D631E0CF7E443F434B417DB140CCB1BEDB59F304EF5
+src/gen4_berry_stat_effect.js | 73F3710F1D2D33113B6FBF9266BC55470D7D42FA56A5A73B0CE85D76006430AF
+src/gen4_berry_status_effect.js | 3AF0EC4DC73ED6A3DE901A3A0D338E1A3C4FD82563CA6081307D27D25203D797
+src/gen4_berry_update_boundary.js | 1B3CC4AD8E2D5BF261CEA1673F3EE41008BA36309CB76B4C44AB47344EB8E5E7
+src/gen4_binding_lifecycle.js | B743AD8A9846F92785F1814B1A722F46061C052316B6F68B814AB6A887401BEC
+src/gen4_binding_state.js | 6A8E40D434C59632BD1E104CAC5DE45EB08B43C7EEDC64B8E859BF6CD33542B3
+src/gen4_confusion_lifecycle.js | 3F21F4F2A54AF4BCD394EC2C0FE4E6E59DA205014305A5EEF8BD802FCE71AC28
+src/gen4_residual_binding_event.js | E0077F5DC4CA575BEEE2D9183471FCD66BCEB402A91744F5D11BEAC27ECE6A88
+src/gen4_residual_effective_ability.js | 9F8505FA2B727741042654F500C81D9F880A491B5C70D8A2E3918A7105074917
+src/gen4_residual_embargo_event.js | D027FD64D511999EEA10FB47E48DA9AA0194308FD876C843BF8851F7A5DE4F09
+src/gen4_residual_handler_order.js | 7ECB185563C73669D11C07E37524288F57A47604EE763E7506AE8C3AA2F773B1
+src/gen4_residual_item_event.js | 0AE3B8E625A618FDA53382C8EBDD8723A11AF12A630F52F348506D147E564A64
+src/gen4_residual_orb_event.js | B4B4E8A26BD9CC612C200449FDFFCEC9A1A0816B3013DD17A34D248D3E4B0E7D
+src/gen4_residual_ordered_schedule.js | B3A9575B0E66E8CD82EE0425F58F34B737C91A236E0DB8297D16C071879B3A89
+src/gen4_residual_recovery_event.js | A9C000283D604CB87698AC13CE78A41304CC1AD5F0DA0EE8245D5BF8E83981F1
+src/gen4_residual_scheduler.js | FD0D2BAB530603BBDDBEE964424DEF9E9F5F972486F26B68F7928996CF0C18E3
+src/gen4_residual_status_event.js | 99A1F917404F62F2B52EF663889386F98D777977D91CCF5FCCB7EB7589AEC63D
+src/gen4_residual_update_integration.js | 5279BD1E08912932E239B840798DFC326364A9825BEFA4DDE1BBFF64DB0E2072
+src/gen4_residual_update_projection.js | 29CEA955EA78022EE30C056F533A4C15296AA17586C3A319E5946323443E8F85
+src/gen4_residual_weather_event.js | BC697AF6497B9E5FCA74A08AD3173ED7EAAAF01B84CB4DFF8F0D4062A74DB2EE
+src/gen4_self_faint_terminal.js | 076842628DD75B9026A176A9E71A3EF4D48FBAFAC23E440121EB17940DA3F0B5
+tests/gen4_berry_confusion_integration_reference_test.js | 941C8F1784CF884FA360CD536F1059BA99B4C524E8A91AFF24ECAA939052E76D
+tests/gen4_berry_confusion_integration_test.js | 819B8294B6635D8629E7E5285E6F726C585498030B555E4897D9FF710F43D215
+tests/gen4_berry_consumption_reference_test.js | 8B743FB176A5F97B550F788B783172A0455A0D332D627A95F7BF5E8C23CB597C
+tests/gen4_berry_consumption_test.js | 13B909F6D7F129FE927A0AB708113F51D82F86944331479BB1386738D7F3C614
+tests/gen4_berry_effect_test.js | B360470A7C24AF4213AF7E3371DD00937B5D92DE973C8FDBE9722684E4AF2508
+tests/gen4_berry_eligibility_reference_test.js | 563156C5CFADBA3F5A74FCAACCB429386C7E10E62FF40237C44EC45E68A6167A
+tests/gen4_berry_eligibility_test.js | A94505EEF21DEEA85457A4F2C12E1520AA4C14B3EA7B6A53D2818E6809202C79
+tests/gen4_berry_recovery_reference_test.js | DFBAB6ECED36948DB28D76E0DF2A07C64FA28899F917E6D4CEAAD24601621B6B
+tests/gen4_berry_stat_effect_test.js | 2576DB826598A93F9EAAAFB8291DBC78867C9C3844D4F567657B75E7B5E7375B
+tests/gen4_berry_stat_reference_test.js | D635A41AF03C9C7BE13D0172B85F7E01ABA04229DD80FE6D5439D68689AD21DB
+tests/gen4_berry_status_effect_test.js | F4CE20B03C3BFF1BE2CDB97CB6298BD2FD02E8F775B7B302D092821A972D2A48
+tests/gen4_berry_status_reference_test.js | B558A580E92D9FA68FB530B8E4702961761D3151C1503152D91F86121F097295
+tests/gen4_berry_update_boundary_test.js | AEA00FBB756FDC43C9E87DA49E42A4546B4DACCD004128F1F3FD1ECCAABD7577
+tests/gen4_binding_complex_reference_test.js | 6ED02B3C4F469FFA9FBF1908D13FC542A76A813A0561964EFFFE72B441D2C9C1
+tests/gen4_binding_complex_residual_test.js | 5F66505D9D221EA61D44B3C85D747C642A198337D44A700537DD55531AF84BB5
+tests/gen4_binding_direct_lifecycle_reference_test.js | EDF764257A85E0C3724B9E9E78EFEDE1F5A5C6B3BB6D02E94E17CE3044160433
+tests/gen4_binding_lifecycle_reference_test.js | FCD4D926CEF7F1BA3525E849D8F0254168E03451DC62E56701D3A46D05A40898
+tests/gen4_binding_lifecycle_test.js | EAE15B8CDA5BDBCC542BD68C584D61DFDDC8F523D35F24FA4C74AB0CE450B859
+tests/gen4_binding_mechanics_reference_test.js | FD49AC07E25517C9DF30D5A98CEB4482E542067E94B4760F20423248F68ECBD3
+tests/gen4_binding_reapplication_reference_test.js | EBF038864EF31111AE2C774A2AFC6EF152792E24C34C3B7D862FA6492B2F1705
+tests/gen4_binding_state_test.js | 55ADF432A4403511054A04ADA3C64A73BCEA9E74F86C8FE384366CE5439B0F96
+tests/gen4_confusion_lifecycle_reference_test.js | 777C28701B080B2106FE5531D19A63F41510CA3EF8024E88B31EC6C10D5FA9EF
+tests/gen4_confusion_lifecycle_test.js | 7D3B4E023A7B46D4FFB87584D668548E24876F75EA3CAC430985AD064152734E
+tests/gen4_residual_ability_suppression_test.js | B921D4E495378A042645C7C99AF9C88EA2257124AE5F575F2A77E198F2BE5427
+tests/gen4_residual_berry_compatibility_test.js | 489C17B94CEEC6AEAD2814C793D8EB0A24E0ECD9C53066F309410AC047299AA6
+tests/gen4_residual_binding_event_test.js | 0F6FA611F345B1DBE69264304B3213CC256A70EFD27787FA23E2E8398174EAD9
+tests/gen4_residual_embargo_event_test.js | 81BE7F9B5F7D358A0BB072A89009F7EF10BFA1807327912EA5E2D1F5D10BC038
+tests/gen4_residual_embargo_reference_test.js | DFA74E822D5249F634BF3244AAAB575A20015A04410AF73CFD53C87DFC6C2416
+tests/gen4_residual_handler_order_test.js | 8016DF43DB56342400381025DCEB28C9E5C880D173F2CE6D17978157FF04F0EF
+tests/gen4_residual_item_event_test.js | 68F272512C087984EA2CDDE954E7925128597234F03418582796D54A88A663FA
+tests/gen4_residual_orb_event_test.js | A6AC8CB4D744E43A9E332BFDD567E1BAB44BEBDAED696EF7C14A093AA2A25F07
+tests/gen4_residual_ordered_schedule_reference_test.js | 3982ACE6B461088ABD8F2E2305231FE7ABCA823696C57EE8D37D2AFBDCCE02B1
+tests/gen4_residual_ordered_schedule_test.js | BF6A4BE1B4459992E6579B8AC10A543EED5B83C2CF42BFAF417EB42D4AEF6B6A
+tests/gen4_residual_recovery_event_test.js | F84541D94D6D19A06B60CCB7619AB608014349620FBC8AAFEB1F18C042F7C917
+tests/gen4_residual_recovery_reference_test.js | 0E48DDF0A3A4A545FA73C5610BDE3675E672FC772B77FF39A4FDEBF95AC98207
+tests/gen4_residual_scheduler_test.js | 5924C659B30BD487252E251138CC1380FD7E34D02A66FB348C17EB9CFF0DD6C1
+tests/gen4_residual_status_event_test.js | CBB1FDFC289492BB8D6FC94FBF51B9B38F8866DF50D16C5FFF48077BDFB4EE36
+tests/gen4_residual_update_integration_test.js | 992920AD68C342F48C22E6C0DED039CB8955AA126E296845190579A0940FDF20
+tests/gen4_residual_update_projection_test.js | 1B9168A0131186CF8701A01475978AF4182A2F001D0505C7E100F9CCD088C6A7
+tests/gen4_residual_weather_event_test.js | 8197677E857913C51104D0B04A0CC4549C33E16BA38E9E15364DCDF8D7D3E7AD
+tests/gen4_self_faint_terminal_test.js | 7AD4B58DEEDF0A51254FB55DE12610AC936011B83BD56F0E7EECDD396F27FDB4
+~~~
+
+### Preserved knowledge manifest
+
+~~~text
+pokemon_knowledge/probes/gen4_interaction_probe.js | BE359D2261EAE1B2840AE89E79A4D576BDBD82BE7DCB069EDE90ECAEC6B205D9
+pokemon_knowledge/probes/gen4_residual_order_probe.js | 7CB7F561A1C686AAF430D5B83D10A5362F667919560A8C03857D33DAFB5E42B3
+pokemon_knowledge/probes/gen4_runtime_probe.js | 7A3260393E4A20A85530545D601047C4BCB0A55A2A38B6F925E1CE9D30376BF2
+pokemon_knowledge/reports/regeneration_comparison.json | 0BEBA0B473946630DFE6498BB36B950499C1E282F8DCA2A82B1E2D919554C47D
+pokemon_knowledge/tools/generators/01_inventory.js | 86A531F248BF8239A2DFD09F64D9930ED377A2996405116401E34844755EB0E4
+pokemon_knowledge/tools/generators/02_structure.py | CC60F7B9C09EC50AA996790B4026BBF17E13F56F0053B1A5948D943AB5117F76
+pokemon_knowledge/tools/generators/03_active_effects.py | 2796A433D844B0B4D7BED6A1F3A112AF6FD552010E3E66789C312B0F45AC8198
+pokemon_knowledge/tools/generators/04_engine_index.py | CF8B47E8634DC7BAD34737F4911EC1BD6E2465C1DCB3DA4523A344521889BF19
+pokemon_knowledge/tools/generators/05_effective_mechanics.py | 85A1F96D39AE5E31702F9A8C12C4658094AFF4281CFE96AFBDA73FF1425908A8
+pokemon_knowledge/tools/generators/06_coverage.py | FED575E2BB3BA455D01F79BB65812340641770B98AF6DEBA7A7606CB60AC2314
+pokemon_knowledge/tools/generators/07_event_order.py | 9C1C0AFAC4C6A5DF124C8F0475683ED0A7C6CC17A23834C1CB2D36ADEC8E0E45
+pokemon_knowledge/tools/generators/08_ai_audit.py | 927133D7D07F671F5EEFACB9B70BB5342CA33125AD0E8C62D776D89F89AE768F
+pokemon_knowledge/tools/generators/09_ai_dependencies.py | 2F1799C1F2A163AA5EC136291BE25B655631FD599AE479235A4777402827A536
+pokemon_knowledge/tools/generators/manifest.json | 576C5B7A3A6FC34E44E6F675FA673B60C654C71F61FB5AF1856A9CBE9D534A9A
+pokemon_knowledge/tools/generators/structure_repair_history.ps1.txt | ABC3C5836013EEFFA2C31B0E880442C1ED2A73CE71F543447C45E28A5DA034CD
+pokemon_knowledge/tools/history/BI-003E-1_47.ps1.txt | 278F52D9912AFBE17615F87B7A573DFC0C1B80A9769F6686D570CD6651AEA756
+pokemon_knowledge/tools/history/BI-003E-2_50.ps1.txt | 97C382BF6E36AEB610E3B243E90D8E01C6B23F86C01D61CEE46CED3238BBD887
+pokemon_knowledge/tools/history/BI-003E-3A_51.ps1.txt | 7FBA367249FBDB6A56DA275613DC770712A6B6F2A8A4D483655665B04CA5BCCA
+pokemon_knowledge/tools/history/BI-003E-3B-1_55.ps1.txt | 7DAC139799C8474EB2AACCDD739DB3A2D2CB252E5B738B43D0664A68FB97F69C
+pokemon_knowledge/tools/history/BI-003E-3B-2_56.ps1.txt | 16E0944AA13DF6151455E3591D229B81C99823A526A066DACAC559F139DBE6B7
+pokemon_knowledge/tools/history/BI-003E-3B-3_57.ps1.txt | 2615AF7DFC8124CC45639202B03B3A710D2F874305D24FDB5E6F51B153AA7254
+pokemon_knowledge/tools/history/BI-003E-3C-1_59.ps1.txt | 11A260F2E06BCE36788076FFEA35652ABE84524F8553C65552BCF3072079895F
+pokemon_knowledge/tools/history/BI-003E-3C-2_60.ps1.txt | E739E530947CD1A9C8B7AD862A28A2B0922BA85EA4A3D5629F013C8C10A51D51
+pokemon_knowledge/tools/history/BI-003E-3C-3_61.ps1.txt | DFB2AB3E36940AD3005509B6A5AD9BCDEEDC44558B48DD7EAFA33022C3FB7657
+pokemon_knowledge/tools/history/BI-003E-3D_63.ps1.txt | FEC0C991A5DEF7597A12A3F061CA64B04053D392AC3A710C4FB06EC5DF487768
+pokemon_knowledge/tools/history/BI-003E-4A_64.ps1.txt | E51632D15B1FC65A079A1E034E179C5ED04F7012896D8729A742046D75E33EEF
+pokemon_knowledge/tools/history/BI-003E-4B_65.ps1.txt | F046AC456DFB98786C911DE0256145288AC8787E850073877817FCE50C9423F9
+pokemon_knowledge/tools/history/BI-003E-6A_67.ps1.txt | 36AF078D5D93B855E11988CDFD9106F31B6F61B5DE61B767827CFDFF828C912C
+pokemon_knowledge/tools/history/BI-003E-6B_68.ps1.txt | 0A1D506F7DDAD65616486136A929B7FFF5E975B1160655FCE516A1C2A040BCBC
+pokemon_knowledge/tools/history/manifest.json | E48D3F3A92B0000A1DEA3441CB62DF1383379182BABA7446EF519BB1EC10F25C
+~~~

@@ -3765,3 +3765,396 @@ without a specific regression or defect.
 - Do not modify production execution or persistent
   inference data without explicit authorization.
 - Do not operate Dolphin during diagnostic work.
+
+## B-4 Interim Development Checkpoint
+
+Checkpoint ID: B-4-INTERIM-CHECKPOINT-20261206
+
+Date: 2026-12-06
+
+### 1. Checkpoint status
+
+This checkpoint records the accumulated diagnostic Gen 4
+residual-mechanics development following the completed
+BI010-3-E-4-B-3 self-faint attack exchange checkpoint.
+
+Base branch: develop
+
+Base commit:
+0a1fb08cf7f44c254bc81e4b772bc50a4c4d0a78
+
+The current checkpoint is an intermediate development save.
+It is not a declaration that all B-4 mechanics are complete.
+
+The implementation and test files listed in this checkpoint
+were pending at the time of documentation generation.
+
+Git commit and remote publication require separate verification.
+
+### 2. Verified development inventory
+
+- New diagnostic source files: 23.
+- New persistent test files: 41.
+- Total pending development files: 64.
+- Source and test syntax checks: 64/64 PASS.
+- Pending test suites: 41/41 PASS.
+- Existing regression suites: 7/7 PASS.
+- Total test suites: 48/48 PASS.
+- Test suite failures: 0.
+- Existing production dependency scan hits: 0.
+- Source interface audits: 23/23 PASS.
+- Test coverage audits: 41/41 PASS.
+- Documentation baseline audits: 4/4 PASS.
+- Protected repository files before documentation: 2055.
+- Knowledge files preserved: 30/30.
+- Local and remote base HEAD alignment: PASS.
+
+These results were reported by B-4-INTERIM-SAVE-1 and
+B-4-INTERIM-SAVE-2-A.
+
+The source and test inventory below records the actual files
+and SHA256 hashes present during documentation generation.
+
+### 3. Development architecture
+
+The B-4 work extends the diagnostic battle-mechanics layer
+rather than replacing the existing production decision engine.
+
+The development separates:
+
+1. Attack exchange completion.
+2. Terminal-state assessment.
+3. Remaining-party and replacement requirements.
+4. Residual event scheduling.
+5. Individual residual effect calculation.
+6. Residual ordering and state projection.
+7. Berry eligibility and effect calculation.
+8. Confirmed state transitions.
+9. Reference comparisons and persistent regression tests.
+
+These boundaries must remain separate unless a subsequent
+integration step explicitly establishes their compatibility.
+
+A diagnostic result is not an observed battle event.
+A predicted state is not confirmed live battle information.
+A reference-supported outcome is not automatically authorized
+for production action selection.
+
+### 4. Terminal and residual processing
+
+The accumulated B-4 development includes diagnostic terminal
+assessment and residual scheduling infrastructure.
+
+The scheduler distinguishes individual events from atomic
+events and must not continue applying ordinary residual
+events to a branch after a terminal result has been reached.
+
+The implementation includes development modules for:
+
+- Terminal-state assessment after attack exchange.
+- Weather-related residual processing.
+- Burn, poison and toxic residual processing.
+- Held-item residual effects.
+- Flame Orb and Toxic Orb effects.
+- Ingrain and Aqua Ring recovery.
+- Leech Seed damage and recovery.
+- Binding damage and duration management.
+- Residual handler ordering.
+- Residual Update boundary integration.
+- Embargo-related residual handling.
+- Ability-suppression compatibility.
+
+The exact supported inputs and hold conditions are defined
+by the individual source modules.
+
+Do not infer complete mechanic coverage from this inventory.
+
+Unknown or unsupported state must remain explicitly unresolved.
+Do not silently substitute an assumed ability, item, duration,
+remaining-party count, or event order.
+
+### 5. Binding mechanics
+
+Binding development includes damage calculation, duration
+distribution, application, reapplication, switch restriction,
+and lifecycle reconciliation.
+
+Covered binding move identifiers include:
+
+- bind
+- wrap
+- firespin
+- whirlpool
+- sandtomb
+- magmastorm
+
+The development distinguishes the binding source's identity
+from species identity.
+
+A same-species replacement must not be treated as the same
+battle member.
+
+Binding duration and source activity are separate state
+requirements.
+
+The diagnostic switch lifecycle boundary must not be confused
+with exact internal Showdown event timing.
+
+The implementation must not claim complete switch legality
+from binding restriction alone.
+
+Persistent reference coverage includes basic mechanics,
+duration, switching, reapplication, lifecycle, and combined
+residual interactions.
+
+### 6. Berry mechanics
+
+Berry processing is separated into eligibility, effect
+calculation, and state/update-boundary integration.
+
+The diagnostic development includes:
+
+- HP recovery berries.
+- Major-status recovery berries.
+- Confusion-related recovery.
+- Pinch stat-boost berries.
+- Critical-rate and random-stat effects where supported.
+- Item suppression and ability compatibility.
+- Berry consumption boundaries.
+- Confusion lifecycle handling.
+
+Eligibility does not by itself establish successful
+consumption or completed effect application.
+
+Recovery amount calculation must remain distinct from
+actual state mutation.
+
+Confusion requests must remain distinct from successful
+confusion application and subsequent confusion resolution.
+
+Special-trigger berries must not be treated as ordinary
+HP-threshold Update berries without separate verification.
+
+The actual supported berry inventory and event boundaries
+are defined by the corresponding source modules and tests.
+
+### 7. Residual ordering and Update boundaries
+
+The diagnostic implementation distinguishes residual
+processing from subsequent Update handling.
+
+Berry activation must not be inserted after every individual
+HP change without evidence supporting that boundary.
+
+Weather, continuous recovery, held-item recovery, status
+damage, binding damage, and orb processing must retain
+their verified ordering relationships.
+
+Individual-event ordering and atomic-event handling must
+remain distinguishable.
+
+Where exact ordering probabilities are unavailable, do not
+invent a probability distribution merely to obtain a
+numerical prediction.
+
+Terminal checks, fainted-target handling, replacement
+requirements, and post-residual Update handling must be
+explicitly represented.
+
+### 8. Validation scope and limitations
+
+The completed tests establish the tested behavior of the
+diagnostic modules and their tested reference scenarios.
+
+Showdown reference agreement is not independent validation
+against a Generation IV cartridge or Pokemon Battle
+Revolution.
+
+Independent cartridge validation: NOT COMPLETED.
+
+Dolphin operation during this checkpoint: NONE.
+
+Production integration: NOT AUTHORIZED.
+
+The following must not be inferred from this checkpoint:
+
+- Complete B-4 mechanics coverage.
+- Complete ability coverage.
+- Complete held-item coverage.
+- Complete volatile-condition coverage.
+- Complete event-order probability calibration.
+- Complete switch legality.
+- Complete turn-outcome prediction.
+- Complete battle-result prediction.
+- Authorization to execute Dolphin input.
+- Authorization to create formal live battle evidence.
+- Authorization to modify production action selection.
+
+Existing diagnostic authorization flags must be preserved.
+
+A later integration step must verify every required state
+field and adapter boundary before production use.
+
+### 9. Development workflow
+
+The established development workflow remains mandatory:
+
+1. Verify the current branch and saved checkpoint.
+2. Inspect existing implementation before creating modules.
+3. Reuse existing validated functions where compatible.
+4. Avoid duplicate implementation and duplicate test files.
+5. Begin each uncertain mechanic with read-only investigation.
+6. Validate reference behavior before implementation.
+7. Implement narrowly scoped diagnostic functionality.
+8. Preserve explicit unsupported-state handling.
+9. Add deterministic tests and persistent reference tests.
+10. Run relevant existing regression suites.
+11. Protect all unrelated repository files by SHA256.
+12. Back up approved existing files before modifying them.
+13. Restrict rollback to files modified by the current step.
+14. Do not overwrite existing knowledge or development history.
+15. Use explicit file inventories for staging and commits.
+16. Verify local and remote commit alignment after publication.
+
+PowerShell operations should be consolidated where practical
+to reduce manual paste operations.
+
+The operator should not be required to edit implementation
+source manually.
+
+After a successful execution result, continue to the next
+defined development step without redundant confirmation.
+
+Do not rerun completed development steps unless a regression,
+unresolved defect, or checkpoint inconsistency requires it.
+
+Do not use broad staging commands, destructive repository
+cleanup, force pushes, or uncontrolled source replacement.
+
+Do not create Desktop output unless explicitly requested.
+
+### 10. Resume instructions
+
+At documentation generation time:
+
+- B-4-INTERIM-SAVE-1: COMPLETE.
+- B-4-INTERIM-SAVE-2-A: COMPLETE.
+- B-4-INTERIM-SAVE-2-B: documentation update in progress.
+- B-4-INTERIM-SAVE-3: pending save-preparation verification.
+- B-4-INTERIM-SAVE-4: pending commit and remote publication.
+
+After successful publication, verify the new saved HEAD
+and resume from a remaining B-4 development gap review.
+
+Do not assume that the remaining B-4 work is complete.
+Do not restart the completed B-3 implementation.
+Do not advance to B-5 merely because the intermediate
+checkpoint has been saved.
+
+The next implementation target must be selected from the
+actual remaining coverage gaps and existing source inventory.
+
+
+### Development file manifest
+
+~~~text
+src/gen4_berry_consumption.js | F40DEFB1DDF4E472E4E365FA8A5749C30F4E57DBDE8D3782EAB0066FA888B462
+src/gen4_berry_effect.js | 00A851D10AAFEA819468EC4D135C21AFC0C4B8872482930F9AC04A8D075F594A
+src/gen4_berry_eligibility.js | 001CDB86D804FB4804BF3D631E0CF7E443F434B417DB140CCB1BEDB59F304EF5
+src/gen4_berry_stat_effect.js | 73F3710F1D2D33113B6FBF9266BC55470D7D42FA56A5A73B0CE85D76006430AF
+src/gen4_berry_status_effect.js | 3AF0EC4DC73ED6A3DE901A3A0D338E1A3C4FD82563CA6081307D27D25203D797
+src/gen4_berry_update_boundary.js | 1B3CC4AD8E2D5BF261CEA1673F3EE41008BA36309CB76B4C44AB47344EB8E5E7
+src/gen4_binding_lifecycle.js | B743AD8A9846F92785F1814B1A722F46061C052316B6F68B814AB6A887401BEC
+src/gen4_binding_state.js | 6A8E40D434C59632BD1E104CAC5DE45EB08B43C7EEDC64B8E859BF6CD33542B3
+src/gen4_confusion_lifecycle.js | 3F21F4F2A54AF4BCD394EC2C0FE4E6E59DA205014305A5EEF8BD802FCE71AC28
+src/gen4_residual_binding_event.js | E0077F5DC4CA575BEEE2D9183471FCD66BCEB402A91744F5D11BEAC27ECE6A88
+src/gen4_residual_effective_ability.js | 9F8505FA2B727741042654F500C81D9F880A491B5C70D8A2E3918A7105074917
+src/gen4_residual_embargo_event.js | D027FD64D511999EEA10FB47E48DA9AA0194308FD876C843BF8851F7A5DE4F09
+src/gen4_residual_handler_order.js | 7ECB185563C73669D11C07E37524288F57A47604EE763E7506AE8C3AA2F773B1
+src/gen4_residual_item_event.js | 0AE3B8E625A618FDA53382C8EBDD8723A11AF12A630F52F348506D147E564A64
+src/gen4_residual_orb_event.js | B4B4E8A26BD9CC612C200449FDFFCEC9A1A0816B3013DD17A34D248D3E4B0E7D
+src/gen4_residual_ordered_schedule.js | B3A9575B0E66E8CD82EE0425F58F34B737C91A236E0DB8297D16C071879B3A89
+src/gen4_residual_recovery_event.js | A9C000283D604CB87698AC13CE78A41304CC1AD5F0DA0EE8245D5BF8E83981F1
+src/gen4_residual_scheduler.js | FD0D2BAB530603BBDDBEE964424DEF9E9F5F972486F26B68F7928996CF0C18E3
+src/gen4_residual_status_event.js | 99A1F917404F62F2B52EF663889386F98D777977D91CCF5FCCB7EB7589AEC63D
+src/gen4_residual_update_integration.js | 5279BD1E08912932E239B840798DFC326364A9825BEFA4DDE1BBFF64DB0E2072
+src/gen4_residual_update_projection.js | 29CEA955EA78022EE30C056F533A4C15296AA17586C3A319E5946323443E8F85
+src/gen4_residual_weather_event.js | BC697AF6497B9E5FCA74A08AD3173ED7EAAAF01B84CB4DFF8F0D4062A74DB2EE
+src/gen4_self_faint_terminal.js | 076842628DD75B9026A176A9E71A3EF4D48FBAFAC23E440121EB17940DA3F0B5
+tests/gen4_berry_confusion_integration_reference_test.js | 941C8F1784CF884FA360CD536F1059BA99B4C524E8A91AFF24ECAA939052E76D
+tests/gen4_berry_confusion_integration_test.js | 819B8294B6635D8629E7E5285E6F726C585498030B555E4897D9FF710F43D215
+tests/gen4_berry_consumption_reference_test.js | 8B743FB176A5F97B550F788B783172A0455A0D332D627A95F7BF5E8C23CB597C
+tests/gen4_berry_consumption_test.js | 13B909F6D7F129FE927A0AB708113F51D82F86944331479BB1386738D7F3C614
+tests/gen4_berry_effect_test.js | B360470A7C24AF4213AF7E3371DD00937B5D92DE973C8FDBE9722684E4AF2508
+tests/gen4_berry_eligibility_reference_test.js | 563156C5CFADBA3F5A74FCAACCB429386C7E10E62FF40237C44EC45E68A6167A
+tests/gen4_berry_eligibility_test.js | A94505EEF21DEEA85457A4F2C12E1520AA4C14B3EA7B6A53D2818E6809202C79
+tests/gen4_berry_recovery_reference_test.js | DFBAB6ECED36948DB28D76E0DF2A07C64FA28899F917E6D4CEAAD24601621B6B
+tests/gen4_berry_stat_effect_test.js | 2576DB826598A93F9EAAAFB8291DBC78867C9C3844D4F567657B75E7B5E7375B
+tests/gen4_berry_stat_reference_test.js | D635A41AF03C9C7BE13D0172B85F7E01ABA04229DD80FE6D5439D68689AD21DB
+tests/gen4_berry_status_effect_test.js | F4CE20B03C3BFF1BE2CDB97CB6298BD2FD02E8F775B7B302D092821A972D2A48
+tests/gen4_berry_status_reference_test.js | B558A580E92D9FA68FB530B8E4702961761D3151C1503152D91F86121F097295
+tests/gen4_berry_update_boundary_test.js | AEA00FBB756FDC43C9E87DA49E42A4546B4DACCD004128F1F3FD1ECCAABD7577
+tests/gen4_binding_complex_reference_test.js | 6ED02B3C4F469FFA9FBF1908D13FC542A76A813A0561964EFFFE72B441D2C9C1
+tests/gen4_binding_complex_residual_test.js | 5F66505D9D221EA61D44B3C85D747C642A198337D44A700537DD55531AF84BB5
+tests/gen4_binding_direct_lifecycle_reference_test.js | EDF764257A85E0C3724B9E9E78EFEDE1F5A5C6B3BB6D02E94E17CE3044160433
+tests/gen4_binding_lifecycle_reference_test.js | FCD4D926CEF7F1BA3525E849D8F0254168E03451DC62E56701D3A46D05A40898
+tests/gen4_binding_lifecycle_test.js | EAE15B8CDA5BDBCC542BD68C584D61DFDDC8F523D35F24FA4C74AB0CE450B859
+tests/gen4_binding_mechanics_reference_test.js | FD49AC07E25517C9DF30D5A98CEB4482E542067E94B4760F20423248F68ECBD3
+tests/gen4_binding_reapplication_reference_test.js | EBF038864EF31111AE2C774A2AFC6EF152792E24C34C3B7D862FA6492B2F1705
+tests/gen4_binding_state_test.js | 55ADF432A4403511054A04ADA3C64A73BCEA9E74F86C8FE384366CE5439B0F96
+tests/gen4_confusion_lifecycle_reference_test.js | 777C28701B080B2106FE5531D19A63F41510CA3EF8024E88B31EC6C10D5FA9EF
+tests/gen4_confusion_lifecycle_test.js | 7D3B4E023A7B46D4FFB87584D668548E24876F75EA3CAC430985AD064152734E
+tests/gen4_residual_ability_suppression_test.js | B921D4E495378A042645C7C99AF9C88EA2257124AE5F575F2A77E198F2BE5427
+tests/gen4_residual_berry_compatibility_test.js | 489C17B94CEEC6AEAD2814C793D8EB0A24E0ECD9C53066F309410AC047299AA6
+tests/gen4_residual_binding_event_test.js | 0F6FA611F345B1DBE69264304B3213CC256A70EFD27787FA23E2E8398174EAD9
+tests/gen4_residual_embargo_event_test.js | 81BE7F9B5F7D358A0BB072A89009F7EF10BFA1807327912EA5E2D1F5D10BC038
+tests/gen4_residual_embargo_reference_test.js | DFA74E822D5249F634BF3244AAAB575A20015A04410AF73CFD53C87DFC6C2416
+tests/gen4_residual_handler_order_test.js | 8016DF43DB56342400381025DCEB28C9E5C880D173F2CE6D17978157FF04F0EF
+tests/gen4_residual_item_event_test.js | 68F272512C087984EA2CDDE954E7925128597234F03418582796D54A88A663FA
+tests/gen4_residual_orb_event_test.js | A6AC8CB4D744E43A9E332BFDD567E1BAB44BEBDAED696EF7C14A093AA2A25F07
+tests/gen4_residual_ordered_schedule_reference_test.js | 3982ACE6B461088ABD8F2E2305231FE7ABCA823696C57EE8D37D2AFBDCCE02B1
+tests/gen4_residual_ordered_schedule_test.js | BF6A4BE1B4459992E6579B8AC10A543EED5B83C2CF42BFAF417EB42D4AEF6B6A
+tests/gen4_residual_recovery_event_test.js | F84541D94D6D19A06B60CCB7619AB608014349620FBC8AAFEB1F18C042F7C917
+tests/gen4_residual_recovery_reference_test.js | 0E48DDF0A3A4A545FA73C5610BDE3675E672FC772B77FF39A4FDEBF95AC98207
+tests/gen4_residual_scheduler_test.js | 5924C659B30BD487252E251138CC1380FD7E34D02A66FB348C17EB9CFF0DD6C1
+tests/gen4_residual_status_event_test.js | CBB1FDFC289492BB8D6FC94FBF51B9B38F8866DF50D16C5FFF48077BDFB4EE36
+tests/gen4_residual_update_integration_test.js | 992920AD68C342F48C22E6C0DED039CB8955AA126E296845190579A0940FDF20
+tests/gen4_residual_update_projection_test.js | 1B9168A0131186CF8701A01475978AF4182A2F001D0505C7E100F9CCD088C6A7
+tests/gen4_residual_weather_event_test.js | 8197677E857913C51104D0B04A0CC4549C33E16BA38E9E15364DCDF8D7D3E7AD
+tests/gen4_self_faint_terminal_test.js | 7AD4B58DEEDF0A51254FB55DE12610AC936011B83BD56F0E7EECDD396F27FDB4
+~~~
+
+### Preserved knowledge manifest
+
+~~~text
+pokemon_knowledge/probes/gen4_interaction_probe.js | BE359D2261EAE1B2840AE89E79A4D576BDBD82BE7DCB069EDE90ECAEC6B205D9
+pokemon_knowledge/probes/gen4_residual_order_probe.js | 7CB7F561A1C686AAF430D5B83D10A5362F667919560A8C03857D33DAFB5E42B3
+pokemon_knowledge/probes/gen4_runtime_probe.js | 7A3260393E4A20A85530545D601047C4BCB0A55A2A38B6F925E1CE9D30376BF2
+pokemon_knowledge/reports/regeneration_comparison.json | 0BEBA0B473946630DFE6498BB36B950499C1E282F8DCA2A82B1E2D919554C47D
+pokemon_knowledge/tools/generators/01_inventory.js | 86A531F248BF8239A2DFD09F64D9930ED377A2996405116401E34844755EB0E4
+pokemon_knowledge/tools/generators/02_structure.py | CC60F7B9C09EC50AA996790B4026BBF17E13F56F0053B1A5948D943AB5117F76
+pokemon_knowledge/tools/generators/03_active_effects.py | 2796A433D844B0B4D7BED6A1F3A112AF6FD552010E3E66789C312B0F45AC8198
+pokemon_knowledge/tools/generators/04_engine_index.py | CF8B47E8634DC7BAD34737F4911EC1BD6E2465C1DCB3DA4523A344521889BF19
+pokemon_knowledge/tools/generators/05_effective_mechanics.py | 85A1F96D39AE5E31702F9A8C12C4658094AFF4281CFE96AFBDA73FF1425908A8
+pokemon_knowledge/tools/generators/06_coverage.py | FED575E2BB3BA455D01F79BB65812340641770B98AF6DEBA7A7606CB60AC2314
+pokemon_knowledge/tools/generators/07_event_order.py | 9C1C0AFAC4C6A5DF124C8F0475683ED0A7C6CC17A23834C1CB2D36ADEC8E0E45
+pokemon_knowledge/tools/generators/08_ai_audit.py | 927133D7D07F671F5EEFACB9B70BB5342CA33125AD0E8C62D776D89F89AE768F
+pokemon_knowledge/tools/generators/09_ai_dependencies.py | 2F1799C1F2A163AA5EC136291BE25B655631FD599AE479235A4777402827A536
+pokemon_knowledge/tools/generators/manifest.json | 576C5B7A3A6FC34E44E6F675FA673B60C654C71F61FB5AF1856A9CBE9D534A9A
+pokemon_knowledge/tools/generators/structure_repair_history.ps1.txt | ABC3C5836013EEFFA2C31B0E880442C1ED2A73CE71F543447C45E28A5DA034CD
+pokemon_knowledge/tools/history/BI-003E-1_47.ps1.txt | 278F52D9912AFBE17615F87B7A573DFC0C1B80A9769F6686D570CD6651AEA756
+pokemon_knowledge/tools/history/BI-003E-2_50.ps1.txt | 97C382BF6E36AEB610E3B243E90D8E01C6B23F86C01D61CEE46CED3238BBD887
+pokemon_knowledge/tools/history/BI-003E-3A_51.ps1.txt | 7FBA367249FBDB6A56DA275613DC770712A6B6F2A8A4D483655665B04CA5BCCA
+pokemon_knowledge/tools/history/BI-003E-3B-1_55.ps1.txt | 7DAC139799C8474EB2AACCDD739DB3A2D2CB252E5B738B43D0664A68FB97F69C
+pokemon_knowledge/tools/history/BI-003E-3B-2_56.ps1.txt | 16E0944AA13DF6151455E3591D229B81C99823A526A066DACAC559F139DBE6B7
+pokemon_knowledge/tools/history/BI-003E-3B-3_57.ps1.txt | 2615AF7DFC8124CC45639202B03B3A710D2F874305D24FDB5E6F51B153AA7254
+pokemon_knowledge/tools/history/BI-003E-3C-1_59.ps1.txt | 11A260F2E06BCE36788076FFEA35652ABE84524F8553C65552BCF3072079895F
+pokemon_knowledge/tools/history/BI-003E-3C-2_60.ps1.txt | E739E530947CD1A9C8B7AD862A28A2B0922BA85EA4A3D5629F013C8C10A51D51
+pokemon_knowledge/tools/history/BI-003E-3C-3_61.ps1.txt | DFB2AB3E36940AD3005509B6A5AD9BCDEEDC44558B48DD7EAFA33022C3FB7657
+pokemon_knowledge/tools/history/BI-003E-3D_63.ps1.txt | FEC0C991A5DEF7597A12A3F061CA64B04053D392AC3A710C4FB06EC5DF487768
+pokemon_knowledge/tools/history/BI-003E-4A_64.ps1.txt | E51632D15B1FC65A079A1E034E179C5ED04F7012896D8729A742046D75E33EEF
+pokemon_knowledge/tools/history/BI-003E-4B_65.ps1.txt | F046AC456DFB98786C911DE0256145288AC8787E850073877817FCE50C9423F9
+pokemon_knowledge/tools/history/BI-003E-6A_67.ps1.txt | 36AF078D5D93B855E11988CDFD9106F31B6F61B5DE61B767827CFDFF828C912C
+pokemon_knowledge/tools/history/BI-003E-6B_68.ps1.txt | 0A1D506F7DDAD65616486136A929B7FFF5E975B1160655FCE516A1C2A040BCBC
+pokemon_knowledge/tools/history/manifest.json | E48D3F3A92B0000A1DEA3441CB62DF1383379182BABA7446EF519BB1EC10F25C
+~~~
