@@ -1,4 +1,4 @@
-- Verified custom Generation IV singles 6-to-3 rules.
+ Verified custom Generation IV singles 6-to-3 rules.
 - Completed automated 3v3 battle.
 - Verified forced switching and weather effects.
 - Added local battle log output.
@@ -4158,3 +4158,552 @@ pokemon_knowledge/tools/history/BI-003E-6A_67.ps1.txt | 36AF078D5D93B855E11988CD
 pokemon_knowledge/tools/history/BI-003E-6B_68.ps1.txt | 0A1D506F7DDAD65616486136A929B7FFF5E975B1160655FCE516A1C2A040BCBC
 pokemon_knowledge/tools/history/manifest.json | E48D3F3A92B0000A1DEA3441CB62DF1383379182BABA7446EF519BB1EC10F25C
 ~~~
+
+---
+
+## C-4-D-7-CHECKPOINT-20261206
+
+### Checkpoint identity
+
+- Project: Project U.I. Pokemon
+- Branch: develop
+- Parent checkpoint: b0bc5e18f127dab2774950ddc14985378f9c68c4
+- Scope: BI010-3-E-4-B-4 / C-4-D residual ability processing.
+- Development and coverage audit: COMPLETE.
+- Repository save: requires subsequent commit and remote verification.
+- Overall B-4 completion: NOT CLAIMED.
+- Production integration: NOT AUTHORIZED.
+
+### Development objectives
+
+Implement Generation IV residual ability processing as independent
+diagnostic modules, while reusing the existing residual scheduler,
+effective ability resolver, handler ordering and probability machinery.
+
+Supported newly implemented residual abilities:
+
+- Shed Skin (shedskin).
+- Speed Boost (speedboost).
+- Bad Dreams (baddreams).
+
+Existing weather, status, held-item, recovery, binding, orb,
+berry and replacement-related modules remain separate.
+
+No existing production source was replaced or modified.
+
+### Development history
+
+#### C-4-D-1: Existing implementation inventory
+
+- Target abilities: 3/3 identified.
+- Reuse candidates: 8/8 identified.
+- Integration inventory: 14 entries.
+- Reference callbacks: 3/3 identified.
+- New-file collisions: 0.
+
+#### C-4-D-2: Showdown reference investigation
+
+Natural residual ability reference:
+
+- 47 scenarios.
+- 1632/1632 reference comparisons passed.
+- Shed Skin, Speed Boost and Bad Dreams covered.
+- Both active-side orientations included where applicable.
+
+Initial reference failures were corrected in the reference setup,
+not by weakening the implementation.
+
+Corrections included:
+
+- Avoid poison-immune species when constructing poisoned states.
+- Detect the actual Shed Skin activation and cure evidence.
+- Account for replacement requests after weather-induced fainting.
+
+Runtime handler order reference:
+
+- 12 scenarios.
+- 1536/1536 reference comparisons passed.
+- Normal order, Trick Room, faster, slower and equal-speed cases.
+- Observed Shed Skin cures: 511.
+- Damage before cure: 172.
+- Cure preventing damage: 339.
+
+Handler ordering follows the investigated Showdown comparator:
+
+1. Order ascending.
+2. Priority descending.
+3. Signed speed descending.
+4. SubOrder ascending.
+5. EffectOrder ascending.
+6. Complete ties resolved through random ordering.
+
+Speed evidence is a snapshot used for handler ordering.
+Speed Boost does not retroactively reorder an already collected
+residual handler sequence.
+
+These findings are Showdown reference findings, not independent
+cartridge or Battle Revolution certification.
+
+#### C-4-D-3: Existing interface reuse
+
+Reused modules:
+
+- src/gen4_residual_effective_ability.js
+- src/gen4_residual_scheduler.js
+- Existing handler-order evaluator.
+- Existing ordered residual schedule evaluator.
+
+The public scheduler entry point is:
+
+    evaluateHandlerOrderedResidualSchedule(input, resolveEvent)
+
+The handler-ordered entry point must be used when actual handler
+ordering differs from legacy order/subOrder sorting.
+
+Legacy residual schedule interfaces remain unchanged.
+
+#### C-4-D-4: Residual ability event implementation
+
+New source:
+
+    src/gen4_residual_ability_event.js
+
+Public interfaces:
+
+    createAbilityResidualEvents()
+    resolveAbilityResidualEvent({event,state})
+
+Event inventory:
+
+| Event ID | Order | SubOrder | Mode |
+|---|---:|---:|---|
+| shed_skin_residual_own | 10 | 3 | individual |
+| shed_skin_residual_enemy | 10 | 3 | individual |
+| speed_boost_residual_own | 10 | 3 | individual |
+| speed_boost_residual_enemy | 10 | 3 | individual |
+| bad_dreams_residual_own | 10 | 10 | individual |
+| bad_dreams_residual_enemy | 10 | 10 | individual |
+
+The event side identifies the ability owner.
+Bad Dreams applies its effect to the opposite active member.
+
+State requirements:
+
+- State contains own, enemy and field.
+- HP values must be valid integers within supported bounds.
+- Maximum HP must be within 1..714.
+- Fainted flags, when supplied, must agree with HP.
+- Effective ability is resolved through the existing helper.
+- Unknown or conflicting required evidence causes a held result.
+- Input objects are not modified.
+- Outcome states are independently cloned.
+
+Shed Skin:
+
+- Requires an effective Shed Skin ability.
+- A fainted or explicitly inactive owner does not activate.
+- Supported major status IDs: brn, psn, tox, par, slp, frz.
+- An owner without a major status does not activate.
+- Cure probability: 0.33.
+- Retention probability: 0.67.
+- The Showdown probability is 33/100, not exactly one third.
+- Cure clears major status, toxic counter and sleep state.
+- Existing configuration mirrors are updated where supported.
+- Confusion and held item are preserved.
+- No berry consumption is implied by the ability event.
+
+Speed Boost:
+
+- Requires an effective Speed Boost ability.
+- Requires valid activeTurns evidence.
+- activeTurns equal to zero prevents activation.
+- Speed stage must be a valid integer from -6 to +6.
+- Increase speed stage by one.
+- Cap the stage at +6.
+- Preserve unrelated stat stages.
+- Validate and update supported configuration mirrors.
+- External boost modifiers are not comprehensively integrated.
+
+Bad Dreams:
+
+- Requires an effective Bad Dreams ability.
+- Targets the opposite living active member.
+- Requires confirmed sleep status.
+- A non-sleeping or fainted target receives no damage.
+- Effective Magic Guard prevents indirect damage.
+- Damage uses max(1,floor(baseMaxHP/8)).
+- Damage is clamped to the target's remaining HP.
+- HP, fainted flag and supported HP mirrors are updated.
+- Unknown target ability or required HP evidence is held.
+- Complete target lifecycle validation remains outside this adapter.
+
+Resolver contract:
+
+- Evaluated result contains outcome states, probabilities and reasons.
+- Held result is used when required evidence is unavailable.
+- The event resolver does not authorize battle execution.
+- Terminal classification is delegated to the residual scheduler.
+
+#### C-4-D-5: Persistent unit and reference tests
+
+New tests:
+
+    tests/gen4_residual_ability_event_test.js
+    tests/gen4_residual_effective_ability_test.js
+    tests/gen4_residual_ability_reference_test.js
+
+Effective ability helper verification:
+
+- 35/35 core assertions.
+- 108 suppression combinations.
+- 300 deterministic repetitions.
+
+Persistent ability reference:
+
+- 1072/1072 comparisons passed.
+- Shed Skin: 224 comparisons.
+- Speed Boost: 624 comparisons.
+- Bad Dreams: 224 comparisons.
+- Controlled random checks included in the reference inventory.
+- Two persistent executions passed.
+
+Reference tests use Generation IV Showdown callbacks.
+Controlled random outcomes are used to verify probability branches.
+
+No unsupported reference result is silently converted into a pass.
+
+#### C-4-D-6-A: Ability schedule integration
+
+New source:
+
+    src/gen4_residual_ability_schedule.js
+
+Public interfaces:
+
+    collectAbilityResidualEvents(state)
+    evaluateAbilityResidualSchedule(input, resolveBaseEvent)
+
+Collection rules:
+
+- Inspect both active members.
+- Omit fainted members.
+- Require valid active-member evidence for living members.
+- Resolve effective ability using the existing helper.
+- Suppressed abilities do not register handlers.
+- Unknown effective ability evidence causes a held result.
+- Register only supported abilities currently present.
+
+Schedule input:
+
+- state
+- ownBench
+- enemyBench
+- baseEvents
+- abilityMetadata
+- speeds
+- trickRoom
+- speedEvidenceConfirmed
+- handlerMetadataConfirmed
+- coverageConfirmed
+- maxBranches
+
+Base events contain event, priority and effectOrder.
+Ability metadata is keyed by registered ability event ID.
+
+Required evidence:
+
+- speedEvidenceConfirmed must be true.
+- handlerMetadataConfirmed must be true.
+- coverageConfirmed must be true.
+- Metadata must exist for every selected ability event.
+- Unexpected ability metadata is rejected.
+- Duplicate or reserved event IDs are rejected.
+
+Execution:
+
+1. Collect supported ability events.
+2. Validate caller-supplied base events and metadata.
+3. Combine base and ability handlers.
+4. Delegate ordering and probability branching to the existing
+   handler-ordered residual scheduler.
+5. Dispatch ability events to the ability resolver.
+6. Dispatch other events to the caller-supplied base resolver.
+7. Recheck effective ability at event execution.
+8. Preserve held results and branch-budget restrictions.
+
+Ability acquisition or reactivation after initial handler collection
+is not automatically registered.
+
+The scheduler does not automatically obtain effective speed evidence
+or complete runtime handler metadata.
+
+Diagnostic result flags:
+
+- abilityScheduleCalculated: true on evaluated results.
+- diagnosticOnly: true.
+- executionAuthorized: false.
+- formalEvidenceAuthorized: false.
+- productionSelectionAuthorized: false.
+- turnOutcomeCalculated: false.
+- battleResultCalculated: false.
+
+New test:
+
+    tests/gen4_residual_ability_schedule_test.js
+
+Validation:
+
+- 44/44 core assertions.
+- 300 deterministic repetitions.
+- Existing regression tests passed.
+
+Equal-speed Shed Skin interaction:
+
+- Two possible complete-tie handler orders.
+- Each order has probability 0.5.
+- Each order branches into cure and retention.
+- Four outcomes in total.
+- Aggregated cure probability remains 0.33.
+- Aggregated retention probability remains 0.67.
+
+The earlier incorrect two-branch test expectation was corrected.
+The scheduler implementation was not weakened to satisfy the test.
+
+#### C-4-D-6-B: Complex natural residual reference
+
+Group A:
+
+- 30 scenarios.
+- 960/960 comparisons passed.
+- Weather, status, held items and ability interactions.
+- Burn, poison and toxic damage.
+- Leftovers, Black Sludge and status orbs.
+- Weather-induced fainting.
+- Final faint and replacement cases.
+- Magic Guard.
+- Normal order and Trick Room.
+- Both active members' terminal HP effects.
+
+Group B:
+
+- 24 scenarios.
+- 768/768 comparisons passed.
+- Ingrain and Aqua Ring.
+- Big Root recovery.
+- Leech Seed and Liquid Ooze.
+- Binding residual damage.
+- Binding source fainting.
+- Shed Skin and Bad Dreams interactions.
+- Speed Boost before later residual fainting.
+- Magic Guard and multiple indirect damage effects.
+
+Combined:
+
+- 54 scenarios.
+- 1728/1728 comparisons passed.
+- Mismatches: 0.
+- Held: 0.
+- Errors: 0.
+
+The comparison establishes that observed Showdown outcomes are
+contained in the predicted outcome branches.
+
+It does not independently establish exact empirical probabilities
+for every combined scenario.
+
+#### C-4-D-6-C: Persistent complex reference
+
+New test:
+
+    tests/gen4_residual_ability_complex_reference_test.js
+
+Implementation process:
+
+- Recover the original 30-scenario reference source.
+- Recover the original 24-scenario extension.
+- Recover three literal patch pairs.
+- Merge the verified scenario arrays.
+- Preserve original group-specific random seed indexes.
+- Adjust module imports for the permanent tests directory.
+- Validate syntax and reference results before creating the file.
+- Create the file without replacing existing files.
+
+Verification:
+
+- Recovered patch pairs: 3/3.
+- Unique scenarios: 54/54.
+- In-memory reference: 1728/1728.
+- Persistent run 1: 1728/1728.
+- Persistent run 2: 1728/1728.
+- Total verification executions at this step: 5184 battles.
+- Output reproducibility: PASS.
+- Protected files: 2061/2061.
+- New files: 1.
+
+Persistent complex reference SHA256:
+
+    FF2FCA7EA7004B0DB1063486AE9CCBD84F1ED99E50EF4E8C3CB55AD197B4D53A
+
+The original history search incorrectly counted non-scenario name
+definitions. Recovery was corrected by selecting exact history IDs
+and extracting only the scenario array boundaries.
+
+No arbitrary recovered PowerShell command was executed.
+
+#### C-4-D-7-A: Final regression
+
+- Development file syntax: 7/7 PASS.
+- Previously verified hashes: 4/4 PASS.
+- Related regression suites: 32/32 PASS.
+- Failed suites: 0.
+- Elapsed regression execution: 9.72 seconds.
+- Protected files: 2062/2062 PASS.
+- Original unrelated untracked files: 16 preserved.
+- Local and remote checkpoint alignment: PASS.
+- File modifications during audit: NONE.
+
+#### C-4-D-7-B: Coverage and safety audit
+
+- Coverage assertions: 22/22 PASS.
+- Coverage failures: 0.
+- Existing top-level source references to the new modules: 0.
+- Development files verified: 7/7.
+- Protected files: 2062/2062 PASS.
+- Documented limitations: 8.
+- File modifications during audit: NONE.
+
+Reference evidence summary:
+
+| Reference category | Passed |
+|---|---:|
+| Natural ability reference | 1632/1632 |
+| Runtime handler order reference | 1536/1536 |
+| Persistent ability reference | 1072/1072 |
+| Persistent complex reference | 1728/1728 |
+| Total reference comparisons | 5968/5968 |
+
+Repeated reproducibility runs are excluded from the total.
+These are reference comparisons, not necessarily distinct natural
+battles in every reference category.
+
+### Known limitations and deferred work
+
+1. Berry and ability combined update integration is incomplete.
+2. Ability acquisition or reactivation during residual processing
+   is not automatically registered.
+3. Runtime handler metadata must still be supplied by the caller.
+4. Effective speed evidence must still be supplied by the caller.
+5. External boost modifiers are not comprehensively supported.
+6. Complete volatile and status lifecycle integration is incomplete.
+7. Independent cartridge and Battle Revolution verification is pending.
+8. Production selection and Dolphin integration are not authorized.
+
+Additional restrictions:
+
+- Do not interpret branch-support matching as exact probability
+  validation for every complex scenario.
+- Do not interpret Showdown behavior as independently confirmed
+  Battle Revolution behavior.
+- Do not connect the diagnostic ability schedule to production
+  selection merely because the regression suites passed.
+- Existing berry update integration can require speed reconfirmation
+  after item, status, ability or speed-stage changes.
+- Do not bypass that guard to integrate Speed Boost.
+- Do not register inactive synthetic handlers merely to fill a
+  schedule, because that may create artificial ties and branches.
+- Preserve unresolved mechanics and missing evidence as held.
+
+### Development workflow requirements
+
+- Begin each resumed session by verifying the latest saved checkpoint.
+- Use existing modules and interfaces before creating replacements.
+- Do not repeat completed development steps without a regression,
+  changed evidence or unresolved defect.
+- Prefer read-only audits before implementation.
+- Provide complete PowerShell blocks that can be pasted directly.
+- Do not require manual editing of executable source files.
+- Do not require downloading separate PowerShell scripts.
+- Combine compatible operations to reduce paste frequency.
+- Keep execution summaries compact.
+- Continue to the next safe development step after a passing result.
+- Avoid redundant confirmation requests.
+- Verify exact approved file inventories.
+- Protect unrelated tracked and untracked files.
+- Use SHA256 manifests and strict UTF-8 source/document handling.
+- Create new files without overwriting existing files.
+- Back up approved documents before modifying them.
+- Append development knowledge rather than replacing history.
+- Keep production, desktop output and Dolphin operation separate.
+- Save explicit checkpoints to GitHub and verify remote alignment.
+
+### Next development entry
+
+After this checkpoint is committed and verified remotely:
+
+    C-4-D: COMPLETE within documented diagnostic scope.
+    B-4: INCOMPLETE.
+    NEXT: B-4-POST-D-GAP-REVIEW
+
+The next step is a read-only gap review of the existing B-4 inventory.
+
+Review priorities:
+
+- Existing berry update and ability schedule compatibility.
+- Residual effects not yet covered by the integrated scheduler.
+- Remaining volatile duration and terminal-event mechanics.
+- Perish Song and other terminal residual effects.
+- Replacement timing and lifecycle evidence.
+- Runtime ordering and speed evidence acquisition.
+- Probability coverage and held-result propagation.
+- Existing modules that can be reused without replacement.
+
+The next step identifier is a review entry point, not a claim that
+the remaining implementation order has already been finalized.
+
+Do not restart C-4-D-1 through C-4-D-7 unless new evidence or
+a regression requires a targeted review.
+
+### Development file SHA256 manifest
+
+- `src/gen4_residual_ability_event.js` : `11C8BB215B322330489A527ABCAFDD8EB37B05679FFED0CEA5F4A3163E685B09`
+- `src/gen4_residual_ability_schedule.js` : `E867615CD25AD7CA7EA9EC3614BE6A7FEC06BC582CDD575A95D0784B796CAA9A`
+- `tests/gen4_residual_ability_event_test.js` : `F694256CA68FD62C8FDBCC34CAE46A7B893B4A21BC8923E20FA0FEBA4C923633`
+- `tests/gen4_residual_effective_ability_test.js` : `EBEF3CD6F4245002DC87C4DD317E939C9F06AB89B8EABA4E6458A67DCCB96E6B`
+- `tests/gen4_residual_ability_reference_test.js` : `A370F0284BEE549411AA5173FA1FDE81EB2E33BC0E382FC354FB6D01A079D259`
+- `tests/gen4_residual_ability_schedule_test.js` : `DAE7B78370E577D627479CBD742EBFC2873A151E9DE1ABCAC8B155EDB28156AC`
+- `tests/gen4_residual_ability_complex_reference_test.js` : `FF2FCA7EA7004B0DB1063486AE9CCBD84F1ED99E50EF4E8C3CB55AD197B4D53A`
+
+### Final regression suite inventory
+
+- `tests/gen4_berry_confusion_integration_test.js` : PASS
+- `tests/gen4_berry_consumption_test.js` : PASS
+- `tests/gen4_berry_effect_test.js` : PASS
+- `tests/gen4_berry_eligibility_test.js` : PASS
+- `tests/gen4_berry_stat_effect_test.js` : PASS
+- `tests/gen4_berry_status_effect_test.js` : PASS
+- `tests/gen4_berry_update_boundary_test.js` : PASS
+- `tests/gen4_binding_complex_residual_test.js` : PASS
+- `tests/gen4_binding_lifecycle_test.js` : PASS
+- `tests/gen4_binding_state_test.js` : PASS
+- `tests/gen4_residual_ability_event_test.js` : PASS
+- `tests/gen4_residual_ability_schedule_test.js` : PASS
+- `tests/gen4_residual_ability_suppression_test.js` : PASS
+- `tests/gen4_residual_berry_compatibility_test.js` : PASS
+- `tests/gen4_residual_binding_event_test.js` : PASS
+- `tests/gen4_residual_effective_ability_test.js` : PASS
+- `tests/gen4_residual_embargo_event_test.js` : PASS
+- `tests/gen4_residual_handler_order_test.js` : PASS
+- `tests/gen4_residual_item_event_test.js` : PASS
+- `tests/gen4_residual_orb_event_test.js` : PASS
+- `tests/gen4_residual_order_test.js` : PASS
+- `tests/gen4_residual_ordered_schedule_test.js` : PASS
+- `tests/gen4_residual_recovery_event_test.js` : PASS
+- `tests/gen4_residual_scheduler_test.js` : PASS
+- `tests/gen4_residual_status_event_test.js` : PASS
+- `tests/gen4_residual_update_integration_test.js` : PASS
+- `tests/gen4_residual_update_projection_test.js` : PASS
+- `tests/gen4_residual_weather_event_test.js` : PASS
+- `tests/gen4_self_faint_action_test.js` : PASS
+- `tests/gen4_self_faint_attack_turn_test.js` : PASS
+- `tests/gen4_self_faint_terminal_test.js` : PASS
+- `tests/gen4_self_faint_turn_adapter_test.js` : PASS
