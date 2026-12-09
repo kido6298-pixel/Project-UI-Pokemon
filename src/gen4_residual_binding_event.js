@@ -150,39 +150,8 @@ function validIdentity(value) {
 }
 
 function effectiveAbility(pokemon) {
-    if (
-        pokemon.abilityKnown === false ||
-        pokemon.abilitySuppressed === true ||
-        pokemon.abilitySuppressed === "unknown" ||
-        pokemon.volatiles?.gastroacid
-    ) {
-        return null;
-    }
-
-    const direct = pokemon.ability;
-    const configured = pokemon.config?.ability;
-
-    if (
-        direct !== undefined &&
-        configured !== undefined &&
-        id(direct) !== id(configured)
-    ) {
-        return null;
-    }
-
-    const ability = id(direct ?? configured);
-
-    if (!ability) {
-        return null;
-    }
-
-    const entry = dex.abilities.get(ability);
-
-    if (!entry.exists || entry.gen > 4) {
-        return null;
-    }
-
-    return ability;
+    return require("./gen4_residual_effective_ability")
+        .resolveResidualEffectiveAbility(pokemon);
 }
 
 function clearBinding(pokemon) {

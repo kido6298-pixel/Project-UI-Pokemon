@@ -5457,3 +5457,261 @@ a regression requires a targeted review.
 - `tests/gen4_self_faint_attack_turn_test.js` : PASS
 - `tests/gen4_self_faint_terminal_test.js` : PASS
 - `tests/gen4_self_faint_turn_adapter_test.js` : PASS
+
+
+## C4-E-RECOVERY-CHECKPOINT-20261209
+
+### Checkpoint classification
+
+- Date: 2026-12-09.
+- Branch: develop.
+- Parent checkpoint:
+  87a8b20485065f468fe2642b1ae9a8f9cb4ce59e.
+- Scope: BI010-3-E-4-B-4-C-4-E.
+- Classification: intermediate development recovery checkpoint.
+- C-4-E is not complete.
+- B-4 is not complete.
+- Production battle selection and Dolphin execution remain unauthorized.
+
+### Nightmare and Curse residual implementation
+
+The following diagnostic modules are preserved:
+
+- src/gen4_residual_volatile_damage_event.js
+- src/gen4_volatile_damage_lifecycle.js
+- src/gen4_residual_volatile_damage_integration.js
+
+Nightmare and Curse use generation-four residual damage
+of one quarter of base maximum HP, with integer rounding
+and a minimum damage of one when damage is applicable.
+
+Magic Guard prevents applicable indirect damage.
+Confirmed ability suppression disables that protection.
+
+Nightmare status lifecycle and Curse transfer lifecycle
+are handled separately from direct residual callbacks.
+
+The raw Nightmare callback intentionally does not infer
+sleep-state validity from the callback invocation alone.
+Status transitions and lifecycle reconciliation are
+separate evidence boundaries.
+
+Normal switching removes Nightmare and Curse from the
+incoming active state unless a supported transfer applies.
+Curse can be transferred through confirmed Baton Pass.
+Nightmare is not transferred through Baton Pass.
+
+The implemented switch reconciliation does not constitute
+complete outgoing bench-state lifecycle reconciliation.
+
+Confirmed faint transitions clear the supported volatile
+damage effects. Other volatile lifecycle effects require
+their own validated reconciliation.
+
+### Handler-ordered diagnostic integration
+
+The integration reuses the existing handler-order scheduler,
+effective-ability resolution and ability residual adapters.
+
+The supported volatile events are collected from confirmed
+initial active states.
+
+The current implementation does not establish complete
+dynamic registration of newly acquired residual effects
+during a residual phase.
+
+Handler ordering uses supplied speed and metadata evidence.
+Neutral priority/effect-order values used by historical
+comparison fixtures are test assumptions, not general
+production metadata verification.
+
+The integration remains diagnostic-only.
+
+### Persistent test assets
+
+The following test modules are included:
+
+- tests/gen4_residual_volatile_damage_event_test.js
+- tests/gen4_volatile_damage_lifecycle_test.js
+- tests/gen4_residual_volatile_damage_integration_test.js
+- tests/gen4_residual_volatile_damage_reference_test.js
+- tests/gen4_volatile_damage_lifecycle_reference_test.js
+- tests/gen4_residual_volatile_damage_complex_reference_test.js
+
+Historical reference work included direct callback,
+natural lifecycle, complex interaction and lethal
+boundary comparisons against Pokemon Showdown Gen 4.
+
+### Historical combined residual evidence
+
+The historical combined reference inventory consisted of:
+
+- Group A: 33 scenarios, 1056 observations.
+- Group B: 42 scenarios, 1344 observations.
+- Total: 75 scenarios, 2400 observations.
+
+Historical comparisons covered weather, burn, poison,
+toxic poison, held items, recovery effects, Leech Seed,
+binding, Nightmare, Curse and selected ability effects.
+
+The historical replay classified 224 observations as
+requiring berry-boundary integration.
+
+Of the remaining 2176 observations, 2112 initially matched
+and 64 were held by older effective-ability adapters.
+
+The 64 held observations consisted of:
+
+- magic_guard_suppressed: 32.
+- binding_magic_guard_suppressed: 32.
+
+The historical in-memory candidate replay matched
+2176 of 2176 non-berry observations after the adapter fix.
+
+IMPORTANT:
+The full 2400-observation runtime dataset and its original
+PowerShell session objects were not recovered in the
+current session. The historical 2176/2176 result has not
+been independently replayed after session recovery.
+
+The historical result must not be promoted to current
+full integration acceptance evidence.
+
+### Effective-ability adapter correction
+
+The following existing modules were minimally corrected:
+
+- src/gen4_residual_weather_event.js
+- src/gen4_residual_binding_event.js
+
+Both now reuse the shared effective-ability resolution
+contract rather than treating confirmed suppression as
+an unknown effective ability.
+
+The shared contract distinguishes:
+
+- A known active ability: normalized ability identifier.
+- Confirmed suppression: empty string.
+- Unknown or contradictory evidence: null.
+
+Confirmed suppression must not be conflated with
+missing ability evidence.
+
+Unknown and contradictory suppression evidence continues
+to require a held result.
+
+The following existing tests were updated to reflect
+the corrected contract:
+
+- tests/gen4_residual_weather_event_test.js
+- tests/gen4_residual_binding_event_test.js
+
+The old tests required all confirmed suppression states
+to be held. That obsolete requirement was replaced by
+the validated suppression behavior.
+
+### Recovery validation
+
+RECOVERY-1 recovered the nine pending source/test files
+and the existing related regression inventory.
+
+RECOVERY-2 reconstructed the four minimal patch candidates.
+
+RECOVERY-3 identified and corrected a UTF-8 BOM handling
+defect in the PowerShell development harness.
+
+A culture-sensitive StartsWith comparison treated
+the BOM character as ignorable even when the file had
+no BOM. Subsequent Substring(1) removed the first
+double quote from the strict-mode directive.
+
+The corrected process uses byte-level BOM detection
+and ordinal string comparisons.
+
+All four candidates were reconstructed from the original
+file bytes and verified against their exact replacement
+anchors.
+
+RECOVERY-4 initially passed all on-disk implementation
+tests but was rolled back because Git newline warnings
+were treated as terminating PowerShell errors.
+
+RECOVERY-4-R1 corrected native command handling.
+Only recognized LF/CRLF warnings for approved files
+were accepted. Git configuration was not changed.
+
+Confirmed recovery results:
+
+- Candidate verification: 4/4.
+- On-disk syntax: 4/4.
+- Shared ability guards: 10/10.
+- Related regression suites: 50/50.
+- Direct tests: 2/2.
+- Direct reproducibility: 2/2.
+- Unchanged protected files: 2067/2067.
+- Pending new files preserved: 9/9.
+- Unrelated untracked files preserved: 16/16.
+
+### Development workflow requirements
+
+1. Start each resumed session with read-only validation.
+2. Verify branch, local HEAD, remote HEAD and file scope.
+3. Reuse existing modules before introducing new modules.
+4. Keep diagnostic evidence separate from production state.
+5. Combine safe PowerShell operations into one paste.
+6. Do not request repeated approval between routine steps.
+7. Return the next executable development step after
+   receiving the compact execution summary.
+8. Capture native exit codes immediately.
+9. Do not treat all native stderr output as a failure.
+10. Accept only explicitly recognized benign warnings.
+11. Never suppress genuine Git, Node or test failures.
+12. Detect UTF-8 BOM by bytes, not culture-sensitive
+    string comparison.
+13. Preserve source encoding and newline convention.
+14. Verify exact replacement anchors and candidate hashes.
+15. Back up approved files before writing.
+16. Do not modify unrelated files or untracked assets.
+17. Never use blanket git add or destructive Git cleanup.
+18. Persist important checkpoints outside volatile
+    PowerShell session variables.
+19. Preserve executable reference generators, inputs,
+    outputs, hashes and scenario inventories when available.
+20. Keep historical results distinct from current replayed
+    results.
+21. Do not claim completion from a historical test count
+    alone.
+22. Keep production execution and Dolphin disabled during
+    diagnostic development.
+23. Use compact FINAL SUMMARY output, with detailed
+    diagnostics limited to the first relevant failures.
+
+### Next development step
+
+RECOVERY-SAVE is an intermediate preservation checkpoint.
+
+NEXT: C-4-E-5-C-3-A-RECOVERY-REFERENCE.
+
+Reconstruct and persist the original 75-scenario,
+2400-observation reference inventory.
+
+Recover the reference generators and conversion contracts
+from persistent tests and available development evidence.
+
+Verify the reconstructed inventory rather than assuming
+that the previous session data is still available.
+
+Revalidate the 2176 non-berry observations using the
+corrected on-disk weather and binding adapters.
+
+After successful replay:
+
+- C-4-E-5-C-3-B: berry update-boundary integration.
+- C-4-E-5-C-4: complete combined reference comparison.
+- C-4-E-5-C-5: probability, terminal, replacement and
+  invalid-evidence boundary verification.
+- C-4-E-5-C-6: persistent combined regression tests.
+- C-4-E-6: documentation and intermediate save.
+
+The remaining residual mechanics and full B-4 integration
+must be evaluated separately.

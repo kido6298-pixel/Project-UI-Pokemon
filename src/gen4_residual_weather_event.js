@@ -65,38 +65,8 @@ function createWeatherResidualEvent() {
 }
 
 function effectiveAbility(p) {
-    const direct = p.ability;
-    const configured = p.config?.ability;
-
-    if (
-        direct !== undefined &&
-        configured !== undefined &&
-        id(direct) !== id(configured)
-    ) {
-        return null;
-    }
-
-    if (
-        p.abilitySuppressed === true ||
-        p.abilitySuppressed === "unknown" ||
-        p.gastroacid === true
-    ) {
-        return null;
-    }
-
-    const value = direct ?? configured;
-
-    if (typeof value !== "string" || !id(value)) {
-        return null;
-    }
-
-    const ability = dex.abilities.get(value);
-
-    if (!ability.exists || ability.gen > 4) {
-        return null;
-    }
-
-    return ability.id;
+    return require("./gen4_residual_effective_ability")
+        .resolveResidualEffectiveAbility(p);
 }
 
 function effectiveTypes(p) {

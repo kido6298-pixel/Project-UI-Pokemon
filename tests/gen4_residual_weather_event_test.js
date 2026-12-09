@@ -361,13 +361,21 @@ test("unknown ability holds",() => {
     );
 });
 
-test("ability suppression holds",() => {
-    assert.equal(
-        evaluate("hail",{
-            abilitySuppressed:true
-        }).status,
-        "held"
-    );
+test("confirmed ability suppression permits weather damage",() => {
+    const result = evaluate("hail",{
+        abilitySuppressed:true
+    });
+
+    assert.equal(result.status,"evaluated");
+    assert.equal(result.outcomes.length,1);
+
+    const outcome = result.outcomes[0];
+
+    assert.equal(outcome.probability,1);
+    assert.equal(outcome.state.own.currentHP,91);
+    assert.equal(outcome.state.enemy.currentHP,91);
+    assert.equal(outcome.state.own.abilitySuppressed,true);
+    assert.equal(outcome.state.own.ability,"torrent");
 });
 
 test("weather expiration holds",() => {

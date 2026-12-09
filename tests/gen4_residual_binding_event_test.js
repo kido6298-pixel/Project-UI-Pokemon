@@ -440,15 +440,39 @@ test("ability conflict", () => {
     );
 });
 
-test("suppressed ability held", () => {
+test("confirmed ability suppression permits binding damage", () => {
     const state = fixture();
 
     state.own.abilitySuppressed = true;
 
-    expectHeld(
-        state,
-        "binding_target_ability_unknown"
-    );
+    const event = {
+        id:"binding_residual_own",
+        order:10,
+        subOrder:9,
+        mode:"individual",
+        side:"own"
+    };
+
+    const resolver = require(
+        "../src/gen4_residual_binding_event"
+    ).resolveBindingResidualEvent;
+
+    const original = structuredClone(state);
+
+    const result = resolver({event,state});
+
+    assert.equal(result.status,"evaluated");
+    assert.equal(result.outcomes.length,1);
+
+    const outcome = result.outcomes[0];
+
+    assert.equal(outcome.probability,1);
+    assert.equal(outcome.reason,"binding_damage");
+    assert.equal(outcome.state.own.currentHP,91);
+    assert.equal(outcome.state.enemy.currentHP,100);
+    assert.equal(outcome.state.own.abilitySuppressed,true);
+    assert.equal(outcome.state.own.ability,"torrent");
+    assert.deepEqual(state,original);
 });
 
 test("base max HP unknown", () => {
